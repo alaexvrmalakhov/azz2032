@@ -76,7 +76,6 @@ object frmMain: TfrmMain
     Top = 52
     object mnZahodi: TMenuItem
       Caption = #1047#1072#1093#1086#1076#1080
-      Hint = #1056#1077#1076#1072#1075#1091#1074#1072#1085#1085#1103' '#1078#1091#1088#1085#1072#1083#1110#1074' '#1079#1072#1093#1086#1076#1110#1074
       object mnZahodiShtrafi: TMenuItem
         Caption = #1064#1090#1088#1072#1092#1080
         object mnZahodiShtrafiShtrafi: TMenuItem
@@ -128,159 +127,6 @@ object frmMain: TfrmMain
           Action = frmShtrafi.aRozdilT23F18
         end
       end
-      object mnZahodiAdmin_Zapobizh_Zahodi: TMenuItem
-        Caption = #1040#1076#1084#1110#1085#1110#1089#1090#1088#1072#1090#1080#1074#1085#1086'-'#1079#1072#1087#1086#1073#1110#1078#1085#1110' '#1079#1072#1093#1086#1076#1080
-        object mnZahodiAdmin_Zapobizh_ZahodiAdminZapobizhZahodi: TMenuItem
-          Action = aAdminZahodi
-        end
-        object mnAdminChoices: TMenuItem
-          Caption = '-'
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiNeVrucheni: TMenuItem
-          Action = frmAdminZapobizhZahodi.aNeVrucheni
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiNeZnytiZKontrolu: TMenuItem
-          Action = frmAdminZapobizhZahodi.aNeZnytiZKontrolu
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiOskarzheni: TMenuItem
-          Action = frmAdminZapobizhZahodi.aOskarzheni
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiNePovidomleni: TMenuItem
-          Action = frmAdminZapobizhZahodi.aNePovidomleni
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiPovidomleni: TMenuItem
-          Action = frmAdminZapobizhZahodi.aPovidomleni
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiOpechatani: TMenuItem
-          Action = frmAdminZapobizhZahodi.aOpechatani
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiNeVidnovleni: TMenuItem
-          Action = frmAdminZapobizhZahodi.aNeVidnovleni
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiObmezhennyAsortimentu: TMenuItem
-          Action = frmAdminZapobizhZahodi.aObmezhennyAsortimentu
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiNazvaObjektu: TMenuItem
-          Action = frmAdminZapobizhZahodi.aNazvaObjektu
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiAdresaObjektu: TMenuItem
-          Action = frmAdminZapobizhZahodi.aAdresaObjektu
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiPIBPredstavnikaSES: TMenuItem
-          Action = frmAdminZapobizhZahodi.aPIBPredstavnikaSES
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiTipPostanovi: TMenuItem
-          Action = frmAdminZapobizhZahodi.aTipPostanovi
-        end
-        object mnZahodiAdmin_Zapobizh_ZahodiRozdilT23F18: TMenuItem
-          Action = frmAdminZapobizhZahodi.aRozdilT23F18
-        end
-      end
-      object mnZahodiViluchenny_Z_Realizacii: TMenuItem
-        Caption = #1042#1080#1083#1091#1095#1077#1085#1085#1103' '#1079' '#1088#1077#1072#1083#1110#1079#1072#1094#1110#1111
-        object mnZahodiViluchenny_Z_RealizaciiViluchennyZRealizacii: TMenuItem
-          Action = aViluchennyZRealizacii
-        end
-        object mnVibir_Viluchenny_Choices: TMenuItem
-          Caption = '-'
-        end
-        object mnZahodiViluchenny_Z_RealizaciiNeVrucheni: TMenuItem
-          Action = frmViluchennyZRealizacii.aViluchennyNeVrucheni
-        end
-        object mnZahodiViluchenny_Z_RealizaciiOskarzheni: TMenuItem
-          Action = frmViluchennyZRealizacii.aViluchennyOskarzheni
-        end
-        object mnZahodiViluchenny_Z_RealizaciiNazvaObjektu: TMenuItem
-          Action = frmViluchennyZRealizacii.aViluchennyNazvaObjektu
-        end
-        object mnZahodiViluchenny_Z_RealizaciiAdresaObjektu: TMenuItem
-          Action = frmViluchennyZRealizacii.aViluchennyAdresaObjektu
-        end
-        object mnZahodiViluchenny_Z_RealizaciiTipPostanovi: TMenuItem
-          Action = frmViluchennyZRealizacii.aViluchennyTipPostanovi
-        end
-        object mnZahodiViluchenny_Z_RealizaciiPIBOsobiSES: TMenuItem
-          Action = frmViluchennyZRealizacii.aViluchennyPIB_SES
-        end
-        object mnZahodiViluchenny_Z_RealizaciiPosadaOsobiSES: TMenuItem
-          Action = frmViluchennyZRealizacii.aViluchennyPosadaSES
-        end
-        object mnZahodiViluchenny_Z_RealizaciiTipProdukcii: TMenuItem
-          Action = frmViluchennyZRealizacii.aViluchennyTipProdukcii
-        end
-        object mnZahodiViluchenny_Z_RealizaciilRozdilT23F18: TMenuItem
-          Action = frmViluchennyZRealizacii.aViluchennyT23F18
-        end
-      end
-      object mnZahodiFinansovi_Sankcii: TMenuItem
-        Caption = #1060#1110#1085#1072#1085#1089#1086#1074#1110' '#1089#1072#1085#1082#1094#1110#1111
-        object mnZahodiFinansovi_SankciiFinansoviSankcii: TMenuItem
-          Action = aFinansoviSankcii
-        end
-        object N13: TMenuItem
-          Caption = '-'
-        end
-        object mnZahodiFinansovi_SankciiNeVrucheni: TMenuItem
-          Action = frmFinansoviSankcii.aNeVrucheni
-        end
-        object mnZahodiFinansovi_SankciiNeSplacheni: TMenuItem
-          Action = frmFinansoviSankcii.aNeSplacheni
-        end
-        object mnZahodiFinansovi_SankciiOskarzheni: TMenuItem
-          Action = frmFinansoviSankcii.aOskarzheni
-        end
-        object mnZahodiFinansovi_SankciiObjekt: TMenuItem
-          Caption = #1054#1073#39#1108#1082#1090
-          object mnZahodiFinansovi_SankciiObjektNazvaObjektu: TMenuItem
-            Action = frmFinansoviSankcii.aNazvaObjektu
-          end
-          object mnZahodiFinansovi_SankciiObjektAdresaObjektu: TMenuItem
-            Action = frmFinansoviSankcii.aAdresaObjektu
-          end
-        end
-        object mnZahodiFinansovi_SankciiSES: TMenuItem
-          Caption = #1057#1045#1057
-          object mnZahodiFinansovi_SankciiSESPIBPredstavnika: TMenuItem
-            Action = frmFinansoviSankcii.aPIB_SES
-          end
-          object mnZahodiFinansovi_SankciiSESPosadaPredstavnika: TMenuItem
-            Action = frmFinansoviSankcii.aPosada_SES
-          end
-        end
-        object mnZahodiFinansovi_SankciiTipProdukcii: TMenuItem
-          Action = frmFinansoviSankcii.aTipProdukcii
-        end
-        object mnZahodiFinansovi_SankciiRozdilT23F18: TMenuItem
-          Action = frmFinansoviSankcii.aRozdilT23F18
-        end
-      end
-      object mnRishennyRVK: TMenuItem
-        Caption = #1056#1110#1096#1077#1085#1085#1103' '#1056#1042#1050
-        Enabled = False
-        Hint = #1055#1077#1088#1077#1083#1110#1082' '#1088#1110#1096#1077#1085#1100' '#1056#1042#1050
-        RadioItem = True
-        Visible = False
-      end
-      object mnVidstoronennyVidRoboti: TMenuItem
-        Caption = #1042#1110#1076#1089#1090#1086#1088#1086#1085#1077#1085#1085#1103' '#1074#1110#1076' '#1088#1086#1073#1086#1090#1080
-        Enabled = False
-        Hint = #1042#1110#1076#1086#1084#1086#1089#1090#1110' '#1087#1088#1086' '#1074#1110#1076#1089#1090#1086#1088#1086#1085#1077#1085#1085#1103' '#1087#1088#1072#1094#1110#1074#1085#1080#1082#1110#1074' '#1074#1110#1076' '#1088#1086#1073#1086#1090#1080
-        Visible = False
-      end
-      object mnPeredachaDoProkuraturi: TMenuItem
-        Caption = #1055#1077#1088#1077#1076#1072#1095#1072' '#1076#1086' '#1087#1088#1086#1082#1091#1088#1072#1090#1091#1088#1080
-        Enabled = False
-        Hint = #1042#1110#1076#1086#1084#1086#1089#1090#1110' '#1087#1088#1086' '#1087#1077#1088#1077#1076#1072#1095#1110' '#1089#1087#1088#1072#1074' '#1076#1086' '#1087#1088#1086#1082#1091#1088#1072#1090#1091#1088#1080
-        Visible = False
-      end
-      object mnPropozicii: TMenuItem
-        Caption = #1055#1088#1086#1087#1086#1079#1080#1094#1110#1111
-        Enabled = False
-        Hint = 
-          #1055#1077#1088#1077#1083#1110#1082' '#1088#1086#1079#1087#1086#1088#1103#1076#1078#1077#1085#1100' '#1097#1086#1076#1086' '#1087#1086#1082#1088#1072#1097#1077#1085#1085#1103' '#1077#1087#1110#1076#1077#1084#1110#1086#1083#1086#1075#1110#1095#1085#1086#1111' '#1089#1080#1090#1091#1072#1094#1110#1111' '#1085 +
-          #1072' '#1086#1073#39#1108#1082#1090#1110
-        Visible = False
-      end
       object N18: TMenuItem
         Caption = '-'
       end
@@ -290,240 +136,13 @@ object frmMain: TfrmMain
     end
     object mnDovidniki: TMenuItem
       Caption = #1044#1086#1074#1110#1076#1085#1080#1082#1080
-      Hint = #1044#1086#1074#1110#1076#1085#1080#1082#1080' '#1076#1083#1103' '#1088#1086#1073#1086#1090#1080' '#1087#1088#1086#1075#1088#1072#1084#1080
       object mnDovidnikiTeritory: TMenuItem
         Caption = #1058#1077#1088#1080#1090#1086#1088#1110#1103
-        Hint = #1044#1086#1074#1110#1076#1085#1080#1082#1080' '#1076#1083#1103' '#1074#1080#1079#1085#1072#1095#1077#1085#1085#1103' '#1090#1077#1088#1080#1090#1086#1088#1110#1111' '#1086#1073#1089#1083#1091#1075#1086#1074#1091#1074#1072#1085#1085#1103' '#1057#1045#1057
-        object mnDovidnikiTeritoryMinistry: TMenuItem
-          Action = aMinistry
+        object mnDovidnikiTeritoryMinistry_: TMenuItem
+          Caption = #1052#1110#1085#1110#1089#1090#1077#1088#1089#1090#1074#1072
+          Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1084#1110#1085#1110#1089#1090#1077#1088#1089#1090#1074
+          OnClick = mnDovidnikiTeritoryMinistry_Click
         end
-        object mnDovidnikiTeritoryTeritory: TMenuItem
-          Action = aTeritory
-        end
-        object mnDovidnikiTeritoryRajoni: TMenuItem
-          Action = aDistrict
-        end
-      end
-      object mnDovidnikiPidkontrolniObjekti: TMenuItem
-        Caption = #1055#1110#1076#1082#1086#1085#1090#1088#1086#1083#1100#1085#1110' '#1086#1073#39#1108#1082#1090#1080
-        object mnDovidnikiPidkontrolniObjektiVidomchaPidporydkovanist: TMenuItem
-          Action = aVidomchaPidporydkovanist
-        end
-        object mnDovidnikiPidkontrolniObjektiObjekti: TMenuItem
-          Action = aObjekti
-        end
-      end
-      object mnDovidnikiOrganizaciy: TMenuItem
-        Caption = #1054#1088#1075#1072#1085#1110#1079#1072#1094#1110#1103
-        Hint = #1044#1086#1074#1110#1076#1085#1080#1082#1080' '#1076#1083#1103' '#1085#1072#1083#1072#1096#1090#1091#1074#1072#1085#1085#1103' '#1088#1086#1073#1086#1090#1080' '#1086#1088#1075#1072#1085#1110#1079#1072#1094#1110#1111
-        object mnDovidnikiOrganizaciyViddilenny: TMenuItem
-          Action = aViddilenny
-        end
-        object mnDovidnikiOrganizaciyPosadi: TMenuItem
-          Action = aPosadi
-        end
-        object mnDovidnikiOrganizaciySpivrobitniki: TMenuItem
-          Action = aSpivrobitniki
-        end
-      end
-      object mnDovidnikiNormativnaBaza: TMenuItem
-        Caption = #1053#1086#1088#1084#1072#1090#1080#1074#1085#1072' '#1073#1072#1079#1072
-        Hint = 
-          #1044#1086#1074#1110#1076#1085#1080#1082' '#1085#1086#1088#1084#1072#1090#1080#1074#1085#1086#1111' '#1073#1072#1079#1080', '#1097#1086' '#1088#1077#1075#1091#1083#1102#1108' '#1088#1086#1073#1086#1090#1091' '#1089#1072#1085#1110#1090#1072#1088#1085#1086'-'#1077#1087#1110#1076#1077#1084#1110#1086#1083 +
-          #1086#1075#1110#1095#1085#1086#1111' '#1089#1083#1091#1078#1073#1080
-        object mnDovidnikiNormativnaBazaStatti: TMenuItem
-          Action = aStatti
-        end
-        object mnDovidnikiNormativnaBazaNormativniAkti: TMenuItem
-          Action = aNormativniAkti
-        end
-      end
-      object mnDovidnikiDatas: TMenuItem
-        Caption = #1044#1072#1085#1085#1110
-        object mnDovidnikiDatasDataTables: TMenuItem
-          Action = aDataTables
-        end
-        object mnDovidnikiDatasDataTypes: TMenuItem
-          Action = aDataTypes
-        end
-      end
-      object mnDovidnikiSumiShtrafu: TMenuItem
-        Action = aSumiShtrafu
-      end
-      object mnDovidnikiViznatiVinnim: TMenuItem
-        Action = aViznatiVinnim
-      end
-      object mnDovidnikiRozdil_T23_F18: TMenuItem
-        Action = aRozdil_t23_f18
-      end
-      object mnDovidnikiTipShtrafu: TMenuItem
-        Action = aTipShtrafu
-      end
-      object mnDovidnikiLaboratorniDoslidzhenny: TMenuItem
-        Action = aLaboratorniDoslidzhenny
-      end
-      object mnDovidnikiKudiOskarzheno: TMenuItem
-        Action = aKudiOskarzheno
-      end
-      object mnDovidnikiRezultatOskargenny: TMenuItem
-        Action = aOskarzhenny
-      end
-      object mnDovidnikiNapravlenny: TMenuItem
-        Action = aNapravlenny
-      end
-      object mnDovidnikiVidPostanovi: TMenuItem
-        Action = aVidPostanovi
-      end
-      object mnDovidnikiSutPostanovi: TMenuItem
-        Action = aVidObmezhen
-      end
-      object mnDovidnikiUmoviVidnovlenny: TMenuItem
-        Action = aUmoviVidnovlenny
-      end
-      object mnDovidnikiOrganizacii: TMenuItem
-        Action = aOrganizacii
-      end
-      object mnDovidnikiTipiProdukcii: TMenuItem
-        Action = aTipProdukcii
-      end
-      object mnDovidnikiVirobniki: TMenuItem
-        Action = aVirobniki
-      end
-      object mnDovidnikiOdiniciVimiru: TMenuItem
-        Caption = #1054#1076#1080#1085#1080#1094#1110' '#1074#1080#1084#1110#1088#1091
-        Hint = #1055#1077#1088#1077#1083#1110#1082' '#1086#1076#1080#1085#1080#1094#1100' '#1074#1080#1084#1110#1088#1091', '#1111#1093' '#1084#1085#1086#1078#1085#1080#1082#1080' '#1090#1072' '#1085#1072#1083#1072#1096#1090#1091#1074#1072#1085#1085#1103
-        OnClick = mnDovidnikiOdiniciVimiruClick
-      end
-      object mnDovidnikiRivniSES: TMenuItem
-        Action = aRivniSES
-      end
-      object mnDovidnikiRozdiliInicializacii: TMenuItem
-        Action = aRozdiliInicializacii
-        Visible = False
-      end
-    end
-    object mnZvit: TMenuItem
-      Caption = #1047#1074#1110#1090
-      Hint = #1047#1074#1110#1090#1080', '#1097#1086' '#1092#1086#1088#1084#1091#1102#1090#1100#1089#1103' '#1087#1088#1086#1075#1088#1072#1084#1086#1102
-      object mnZvitSchomisychnij: TMenuItem
-        Action = aZvitSchomisychnij
-      end
-      object mnZvitT23F18: TMenuItem
-        Action = aZvitT23F18
-      end
-      object N5: TMenuItem
-        Caption = '-'
-      end
-      object mnZvitZvyzki: TMenuItem
-        Caption = #1047#1074#1103#1079#1082#1080
-        object mnZvitZvyzkiZSchomisychnim: TMenuItem
-          Action = aNalashtuvanny_ZvyazokZSchomicyachnim
-        end
-        object mnZvitZvyzkiZSchokvartalnim: TMenuItem
-          Action = aZvitSchokvartalnij
-        end
-        object mnZvitZvyzkiZRezultatamiOskarzhenny: TMenuItem
-          Action = aNalashtuvanny_ZvyazokZRezultatamiOskarzhenny
-        end
-      end
-      object mnZvitReports: TMenuItem
-        Action = aReports
-        Visible = False
-      end
-    end
-    object mnNalashtuvanny: TMenuItem
-      Caption = #1053#1072#1083#1072#1096#1090#1091#1074#1072#1085#1085#1103
-      Hint = #1053#1072#1083#1072#1096#1090#1091#1074#1072#1085#1085#1103' '#1087#1088#1086#1075#1088#1072#1084#1080
-      object mnNalashtuvannyOrganizaciy: TMenuItem
-        Action = aOrganizaciya
-      end
-      object mnNalashtuvannyNalashtuvannySistemi: TMenuItem
-        Action = aNalashtuvannySistemy
-      end
-      object N7: TMenuItem
-        Caption = '-'
-      end
-      object mnNalashtuvannyVidPostanovi: TMenuItem
-        Action = aNalashtuvannyViduPostanovi
-      end
-      object N2: TMenuItem
-        Caption = '-'
-      end
-      object mnNalashtuvannyKoristuvachi: TMenuItem
-        Caption = #1050#1086#1088#1080#1089#1090#1091#1074#1072#1095#1110
-        Hint = #1056#1086#1073#1086#1090#1072' '#1079' '#1082#1086#1088#1080#1089#1090#1091#1074#1072#1095#1072#1084#1080' '#1110' '#1087#1088#1072#1074#1072#1084#1080' '#1076#1086#1089#1090#1091#1087#1091' '#1076#1086' '#1074#1110#1076#1086#1084#1086#1089#1090#1077#1081
-        object mnNalashtuvannyKoristuvachiGlobalUsers: TMenuItem
-          Action = aNalashtuvannyGlobalUsers
-        end
-        object N4: TMenuItem
-          Caption = '-'
-        end
-        object mnNalashtuvannyKoristuvachiFunkciiDostupu: TMenuItem
-          Caption = #1060#1091#1085#1082#1094#1110#1111' '#1076#1086#1089#1090#1091#1087#1091
-          Hint = #1055#1077#1088#1077#1083#1110#1082' '#1087#1088#1072#1074' '#1076#1086#1089#1090#1091#1087#1091' '#1076#1086' '#1077#1083#1077#1084#1077#1085#1090#1110#1074' '#1082#1077#1088#1091#1074#1072#1085#1085#1103
-          object mnNalashtuvannyKoristuvachiFunkciiDostupuVikna: TMenuItem
-            Action = aNalashtuvanny_Vikna
-          end
-          object mnNalashtuvannyKoristuvachiFunkciiDostupuElementiVikon: TMenuItem
-            Action = aNalashtuvanny_ElementiVikon
-          end
-          object N17: TMenuItem
-            Caption = '-'
-            Enabled = False
-            Visible = False
-          end
-          object mnFunkciiDostupu: TMenuItem
-            Action = aNalashtuvanny_FunkciiDostupu
-            Enabled = False
-            Visible = False
-          end
-        end
-        object N1: TMenuItem
-          Caption = '-'
-        end
-        object mnNalashtuvannyKoristuvachiGrupi: TMenuItem
-          Action = aNalashtuvannyGroups
-        end
-        object mnNalashtuvannyKoristuvachiKoristuvachi: TMenuItem
-          Action = aNalashtuvannyKoristuvachi
-        end
-        object mnNalashtuvannyKoristuvachiPravaKoristuvachiv: TMenuItem
-          Action = aNalashtuvanny_PravaKoristuvachiv
-        end
-      end
-    end
-    object mnAdministruvanny: TMenuItem
-      Caption = #1040#1076#1084#1110#1085#1110#1089#1090#1088#1091#1074#1072#1085#1085#1103
-      Visible = False
-      object mnAdministruvannyArchiving: TMenuItem
-        Action = aArchiving
-      end
-      object mnAdministruvannyRestore: TMenuItem
-        Action = aRestore
-      end
-      object mnAdministruvannyCleaning: TMenuItem
-        Action = aCleaning
-      end
-      object N3: TMenuItem
-        Caption = '-'
-      end
-      object mnAdministruvannyUsers: TMenuItem
-        Action = aUsers
-      end
-      object N6: TMenuItem
-        Caption = '-'
-      end
-      object mnAdministruvannyImport: TMenuItem
-        Action = aImport
-      end
-      object mnAdministruvannyExport: TMenuItem
-        Action = aExport
-      end
-      object N8: TMenuItem
-        Caption = '-'
-      end
-      object mnAdministruvannyProtokol: TMenuItem
-        Action = aProtokol
       end
     end
     object mnVikna: TMenuItem
@@ -553,6 +172,403 @@ object frmMain: TfrmMain
       Hint = #1044#1086#1087#1086#1084#1086#1075#1072' '#1076#1083#1103' '#1088#1086#1073#1086#1090#1080' '#1079' '#1087#1088#1086#1075#1088#1072#1084#1086#1102
       object mnHelpAbout: TMenuItem
         Action = aProProgramu
+      end
+    end
+    object OLD1: TMenuItem
+      Caption = 'OLD'
+      object mnZahodi_: TMenuItem
+        Caption = #1047#1072#1093#1086#1076#1080
+        Hint = #1056#1077#1076#1072#1075#1091#1074#1072#1085#1085#1103' '#1078#1091#1088#1085#1072#1083#1110#1074' '#1079#1072#1093#1086#1076#1110#1074
+        object mnZahodiAdmin_Zapobizh_Zahodi: TMenuItem
+          Caption = #1040#1076#1084#1110#1085#1110#1089#1090#1088#1072#1090#1080#1074#1085#1086'-'#1079#1072#1087#1086#1073#1110#1078#1085#1110' '#1079#1072#1093#1086#1076#1080
+          object mnZahodiAdmin_Zapobizh_ZahodiAdminZapobizhZahodi: TMenuItem
+            Action = aAdminZahodi
+          end
+          object mnAdminChoices: TMenuItem
+            Caption = '-'
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiNeVrucheni: TMenuItem
+            Action = frmAdminZapobizhZahodi.aNeVrucheni
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiNeZnytiZKontrolu: TMenuItem
+            Action = frmAdminZapobizhZahodi.aNeZnytiZKontrolu
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiOskarzheni: TMenuItem
+            Action = frmAdminZapobizhZahodi.aOskarzheni
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiNePovidomleni: TMenuItem
+            Action = frmAdminZapobizhZahodi.aNePovidomleni
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiPovidomleni: TMenuItem
+            Action = frmAdminZapobizhZahodi.aPovidomleni
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiOpechatani: TMenuItem
+            Action = frmAdminZapobizhZahodi.aOpechatani
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiNeVidnovleni: TMenuItem
+            Action = frmAdminZapobizhZahodi.aNeVidnovleni
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiObmezhennyAsortimentu: TMenuItem
+            Action = frmAdminZapobizhZahodi.aObmezhennyAsortimentu
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiNazvaObjektu: TMenuItem
+            Action = frmAdminZapobizhZahodi.aNazvaObjektu
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiAdresaObjektu: TMenuItem
+            Action = frmAdminZapobizhZahodi.aAdresaObjektu
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiPIBPredstavnikaSES: TMenuItem
+            Action = frmAdminZapobizhZahodi.aPIBPredstavnikaSES
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiTipPostanovi: TMenuItem
+            Action = frmAdminZapobizhZahodi.aTipPostanovi
+          end
+          object mnZahodiAdmin_Zapobizh_ZahodiRozdilT23F18: TMenuItem
+            Action = frmAdminZapobizhZahodi.aRozdilT23F18
+          end
+        end
+        object mnZahodiViluchenny_Z_Realizacii: TMenuItem
+          Caption = #1042#1080#1083#1091#1095#1077#1085#1085#1103' '#1079' '#1088#1077#1072#1083#1110#1079#1072#1094#1110#1111
+          object mnZahodiViluchenny_Z_RealizaciiViluchennyZRealizacii: TMenuItem
+            Action = aViluchennyZRealizacii
+          end
+          object mnVibir_Viluchenny_Choices: TMenuItem
+            Caption = '-'
+          end
+          object mnZahodiViluchenny_Z_RealizaciiNeVrucheni: TMenuItem
+            Action = frmViluchennyZRealizacii.aViluchennyNeVrucheni
+          end
+          object mnZahodiViluchenny_Z_RealizaciiOskarzheni: TMenuItem
+            Action = frmViluchennyZRealizacii.aViluchennyOskarzheni
+          end
+          object mnZahodiViluchenny_Z_RealizaciiNazvaObjektu: TMenuItem
+            Action = frmViluchennyZRealizacii.aViluchennyNazvaObjektu
+          end
+          object mnZahodiViluchenny_Z_RealizaciiAdresaObjektu: TMenuItem
+            Action = frmViluchennyZRealizacii.aViluchennyAdresaObjektu
+          end
+          object mnZahodiViluchenny_Z_RealizaciiTipPostanovi: TMenuItem
+            Action = frmViluchennyZRealizacii.aViluchennyTipPostanovi
+          end
+          object mnZahodiViluchenny_Z_RealizaciiPIBOsobiSES: TMenuItem
+            Action = frmViluchennyZRealizacii.aViluchennyPIB_SES
+          end
+          object mnZahodiViluchenny_Z_RealizaciiPosadaOsobiSES: TMenuItem
+            Action = frmViluchennyZRealizacii.aViluchennyPosadaSES
+          end
+          object mnZahodiViluchenny_Z_RealizaciiTipProdukcii: TMenuItem
+            Action = frmViluchennyZRealizacii.aViluchennyTipProdukcii
+          end
+          object mnZahodiViluchenny_Z_RealizaciilRozdilT23F18: TMenuItem
+            Action = frmViluchennyZRealizacii.aViluchennyT23F18
+          end
+        end
+        object mnZahodiFinansovi_Sankcii: TMenuItem
+          Caption = #1060#1110#1085#1072#1085#1089#1086#1074#1110' '#1089#1072#1085#1082#1094#1110#1111
+          object mnZahodiFinansovi_SankciiFinansoviSankcii: TMenuItem
+            Action = aFinansoviSankcii
+          end
+          object N13: TMenuItem
+            Caption = '-'
+          end
+          object mnZahodiFinansovi_SankciiNeVrucheni: TMenuItem
+            Action = frmFinansoviSankcii.aNeVrucheni
+          end
+          object mnZahodiFinansovi_SankciiNeSplacheni: TMenuItem
+            Action = frmFinansoviSankcii.aNeSplacheni
+          end
+          object mnZahodiFinansovi_SankciiOskarzheni: TMenuItem
+            Action = frmFinansoviSankcii.aOskarzheni
+          end
+          object mnZahodiFinansovi_SankciiObjekt: TMenuItem
+            Caption = #1054#1073#39#1108#1082#1090
+            object mnZahodiFinansovi_SankciiObjektNazvaObjektu: TMenuItem
+              Action = frmFinansoviSankcii.aNazvaObjektu
+            end
+            object mnZahodiFinansovi_SankciiObjektAdresaObjektu: TMenuItem
+              Action = frmFinansoviSankcii.aAdresaObjektu
+            end
+          end
+          object mnZahodiFinansovi_SankciiSES: TMenuItem
+            Caption = #1057#1045#1057
+            object mnZahodiFinansovi_SankciiSESPIBPredstavnika: TMenuItem
+              Action = frmFinansoviSankcii.aPIB_SES
+            end
+            object mnZahodiFinansovi_SankciiSESPosadaPredstavnika: TMenuItem
+              Action = frmFinansoviSankcii.aPosada_SES
+            end
+          end
+          object mnZahodiFinansovi_SankciiTipProdukcii: TMenuItem
+            Action = frmFinansoviSankcii.aTipProdukcii
+          end
+          object mnZahodiFinansovi_SankciiRozdilT23F18: TMenuItem
+            Action = frmFinansoviSankcii.aRozdilT23F18
+          end
+        end
+        object mnRishennyRVK: TMenuItem
+          Caption = #1056#1110#1096#1077#1085#1085#1103' '#1056#1042#1050
+          Enabled = False
+          Hint = #1055#1077#1088#1077#1083#1110#1082' '#1088#1110#1096#1077#1085#1100' '#1056#1042#1050
+          RadioItem = True
+          Visible = False
+        end
+        object mnVidstoronennyVidRoboti: TMenuItem
+          Caption = #1042#1110#1076#1089#1090#1086#1088#1086#1085#1077#1085#1085#1103' '#1074#1110#1076' '#1088#1086#1073#1086#1090#1080
+          Enabled = False
+          Hint = #1042#1110#1076#1086#1084#1086#1089#1090#1110' '#1087#1088#1086' '#1074#1110#1076#1089#1090#1086#1088#1086#1085#1077#1085#1085#1103' '#1087#1088#1072#1094#1110#1074#1085#1080#1082#1110#1074' '#1074#1110#1076' '#1088#1086#1073#1086#1090#1080
+          Visible = False
+        end
+        object mnPeredachaDoProkuraturi: TMenuItem
+          Caption = #1055#1077#1088#1077#1076#1072#1095#1072' '#1076#1086' '#1087#1088#1086#1082#1091#1088#1072#1090#1091#1088#1080
+          Enabled = False
+          Hint = #1042#1110#1076#1086#1084#1086#1089#1090#1110' '#1087#1088#1086' '#1087#1077#1088#1077#1076#1072#1095#1110' '#1089#1087#1088#1072#1074' '#1076#1086' '#1087#1088#1086#1082#1091#1088#1072#1090#1091#1088#1080
+          Visible = False
+        end
+        object mnPropozicii: TMenuItem
+          Caption = #1055#1088#1086#1087#1086#1079#1080#1094#1110#1111
+          Enabled = False
+          Hint = 
+            #1055#1077#1088#1077#1083#1110#1082' '#1088#1086#1079#1087#1086#1088#1103#1076#1078#1077#1085#1100' '#1097#1086#1076#1086' '#1087#1086#1082#1088#1072#1097#1077#1085#1085#1103' '#1077#1087#1110#1076#1077#1084#1110#1086#1083#1086#1075#1110#1095#1085#1086#1111' '#1089#1080#1090#1091#1072#1094#1110#1111' '#1085 +
+            #1072' '#1086#1073#39#1108#1082#1090#1110
+          Visible = False
+        end
+      end
+      object mnDovidniki_: TMenuItem
+        Caption = #1044#1086#1074#1110#1076#1085#1080#1082#1080
+        Hint = #1044#1086#1074#1110#1076#1085#1080#1082#1080' '#1076#1083#1103' '#1088#1086#1073#1086#1090#1080' '#1087#1088#1086#1075#1088#1072#1084#1080
+        object mnDovidnikiTeritory_: TMenuItem
+          Caption = #1058#1077#1088#1080#1090#1086#1088#1110#1103
+          Hint = #1044#1086#1074#1110#1076#1085#1080#1082#1080' '#1076#1083#1103' '#1074#1080#1079#1085#1072#1095#1077#1085#1085#1103' '#1090#1077#1088#1080#1090#1086#1088#1110#1111' '#1086#1073#1089#1083#1091#1075#1086#1074#1091#1074#1072#1085#1085#1103' '#1057#1045#1057
+          object N9: TMenuItem
+            Action = aMinistry
+          end
+          object mnDovidnikiTeritoryTeritory_: TMenuItem
+            Action = aTeritory
+          end
+          object mnDovidnikiTeritoryRajoni_: TMenuItem
+            Action = aDistrict
+          end
+        end
+        object mnDovidnikiPidkontrolniObjekti_: TMenuItem
+          Caption = #1055#1110#1076#1082#1086#1085#1090#1088#1086#1083#1100#1085#1110' '#1086#1073#39#1108#1082#1090#1080
+          object mnDovidnikiPidkontrolniObjektiVidomchaPidporydkovanist_: TMenuItem
+            Action = aVidomchaPidporydkovanist
+          end
+          object mnDovidnikiPidkontrolniObjektiObjekti_: TMenuItem
+            Action = aObjekti
+          end
+        end
+        object mnDovidnikiOrganizaciy_: TMenuItem
+          Caption = #1054#1088#1075#1072#1085#1110#1079#1072#1094#1110#1103
+          Hint = #1044#1086#1074#1110#1076#1085#1080#1082#1080' '#1076#1083#1103' '#1085#1072#1083#1072#1096#1090#1091#1074#1072#1085#1085#1103' '#1088#1086#1073#1086#1090#1080' '#1086#1088#1075#1072#1085#1110#1079#1072#1094#1110#1111
+          object mnDovidnikiOrganizaciyViddilenny_: TMenuItem
+            Action = aViddilenny
+          end
+          object mnDovidnikiOrganizaciyPosadi_: TMenuItem
+            Action = aPosadi
+          end
+          object mnDovidnikiOrganizaciySpivrobitniki_: TMenuItem
+            Action = aSpivrobitniki
+          end
+        end
+        object mnDovidnikiNormativnaBaza_: TMenuItem
+          Caption = #1053#1086#1088#1084#1072#1090#1080#1074#1085#1072' '#1073#1072#1079#1072
+          Hint = 
+            #1044#1086#1074#1110#1076#1085#1080#1082' '#1085#1086#1088#1084#1072#1090#1080#1074#1085#1086#1111' '#1073#1072#1079#1080', '#1097#1086' '#1088#1077#1075#1091#1083#1102#1108' '#1088#1086#1073#1086#1090#1091' '#1089#1072#1085#1110#1090#1072#1088#1085#1086'-'#1077#1087#1110#1076#1077#1084#1110#1086#1083 +
+            #1086#1075#1110#1095#1085#1086#1111' '#1089#1083#1091#1078#1073#1080
+          object mnDovidnikiNormativnaBazaStatti_: TMenuItem
+            Action = aStatti
+          end
+          object mnDovidnikiNormativnaBazaNormativniAkti_: TMenuItem
+            Action = aNormativniAkti
+          end
+        end
+        object mnDovidnikiDatas_: TMenuItem
+          Caption = #1044#1072#1085#1085#1110
+          object mnDovidnikiDatasDataTables_: TMenuItem
+            Action = aDataTables
+          end
+          object mnDovidnikiDatasDataTypes_: TMenuItem
+            Action = aDataTypes
+          end
+        end
+        object mnDovidnikiSumiShtrafu_: TMenuItem
+          Action = aSumiShtrafu
+        end
+        object mnDovidnikiViznatiVinnim_: TMenuItem
+          Action = aViznatiVinnim
+        end
+        object mnDovidnikiRozdil_T23_F18_: TMenuItem
+          Action = aRozdil_t23_f18
+        end
+        object mnDovidnikiTipShtrafu_: TMenuItem
+          Action = aTipShtrafu
+        end
+        object mnDovidnikiLaboratorniDoslidzhenny_: TMenuItem
+          Action = aLaboratorniDoslidzhenny
+        end
+        object mnDovidnikiKudiOskarzheno_: TMenuItem
+          Action = aKudiOskarzheno
+        end
+        object mnDovidnikiRezultatOskargenny_: TMenuItem
+          Action = aOskarzhenny
+        end
+        object mnDovidnikiNapravlenny_: TMenuItem
+          Action = aNapravlenny
+        end
+        object mnDovidnikiVidPostanovi_: TMenuItem
+          Action = aVidPostanovi
+        end
+        object mnDovidnikiSutPostanovi_: TMenuItem
+          Action = aVidObmezhen
+        end
+        object mnDovidnikiUmoviVidnovlenny_: TMenuItem
+          Action = aUmoviVidnovlenny
+        end
+        object mnDovidnikiOrganizacii_: TMenuItem
+          Action = aOrganizacii
+        end
+        object mnDovidnikiTipiProdukcii_: TMenuItem
+          Action = aTipProdukcii
+        end
+        object mnDovidnikiVirobniki_: TMenuItem
+          Action = aVirobniki
+        end
+        object mnDovidnikiOdiniciVimiru_: TMenuItem
+          Caption = #1054#1076#1080#1085#1080#1094#1110' '#1074#1080#1084#1110#1088#1091
+          Hint = #1055#1077#1088#1077#1083#1110#1082' '#1086#1076#1080#1085#1080#1094#1100' '#1074#1080#1084#1110#1088#1091', '#1111#1093' '#1084#1085#1086#1078#1085#1080#1082#1080' '#1090#1072' '#1085#1072#1083#1072#1096#1090#1091#1074#1072#1085#1085#1103
+          OnClick = mnDovidnikiOdiniciVimiru_Click
+        end
+        object mnDovidnikiRivniSES_: TMenuItem
+          Action = aRivniSES
+        end
+        object mnDovidnikiRozdiliInicializacii_: TMenuItem
+          Action = aRozdiliInicializacii
+          Visible = False
+        end
+      end
+      object mnZvit: TMenuItem
+        Caption = #1047#1074#1110#1090
+        Hint = #1047#1074#1110#1090#1080', '#1097#1086' '#1092#1086#1088#1084#1091#1102#1090#1100#1089#1103' '#1087#1088#1086#1075#1088#1072#1084#1086#1102
+        object mnZvitSchomisychnij: TMenuItem
+          Action = aZvitSchomisychnij
+        end
+        object mnZvitT23F18: TMenuItem
+          Action = aZvitT23F18
+        end
+        object N5: TMenuItem
+          Caption = '-'
+        end
+        object mnZvitZvyzki: TMenuItem
+          Caption = #1047#1074#1103#1079#1082#1080
+          object mnZvitZvyzkiZSchomisychnim: TMenuItem
+            Action = aNalashtuvanny_ZvyazokZSchomicyachnim
+          end
+          object mnZvitZvyzkiZSchokvartalnim: TMenuItem
+            Action = aZvitSchokvartalnij
+          end
+          object mnZvitZvyzkiZRezultatamiOskarzhenny: TMenuItem
+            Action = aNalashtuvanny_ZvyazokZRezultatamiOskarzhenny
+          end
+        end
+        object mnZvitReports: TMenuItem
+          Action = aReports
+          Visible = False
+        end
+      end
+      object mnNalashtuvanny: TMenuItem
+        Caption = #1053#1072#1083#1072#1096#1090#1091#1074#1072#1085#1085#1103
+        Hint = #1053#1072#1083#1072#1096#1090#1091#1074#1072#1085#1085#1103' '#1087#1088#1086#1075#1088#1072#1084#1080
+        object mnNalashtuvannyOrganizaciy: TMenuItem
+          Action = aOrganizaciya
+        end
+        object mnNalashtuvannyNalashtuvannySistemi: TMenuItem
+          Action = aNalashtuvannySistemy
+        end
+        object N7: TMenuItem
+          Caption = '-'
+        end
+        object mnNalashtuvannyVidPostanovi: TMenuItem
+          Action = aNalashtuvannyViduPostanovi
+        end
+        object N2: TMenuItem
+          Caption = '-'
+        end
+        object mnNalashtuvannyKoristuvachi: TMenuItem
+          Caption = #1050#1086#1088#1080#1089#1090#1091#1074#1072#1095#1110
+          Hint = #1056#1086#1073#1086#1090#1072' '#1079' '#1082#1086#1088#1080#1089#1090#1091#1074#1072#1095#1072#1084#1080' '#1110' '#1087#1088#1072#1074#1072#1084#1080' '#1076#1086#1089#1090#1091#1087#1091' '#1076#1086' '#1074#1110#1076#1086#1084#1086#1089#1090#1077#1081
+          object mnNalashtuvannyKoristuvachiGlobalUsers: TMenuItem
+            Action = aNalashtuvannyGlobalUsers
+          end
+          object N4: TMenuItem
+            Caption = '-'
+          end
+          object mnNalashtuvannyKoristuvachiFunkciiDostupu: TMenuItem
+            Caption = #1060#1091#1085#1082#1094#1110#1111' '#1076#1086#1089#1090#1091#1087#1091
+            Hint = #1055#1077#1088#1077#1083#1110#1082' '#1087#1088#1072#1074' '#1076#1086#1089#1090#1091#1087#1091' '#1076#1086' '#1077#1083#1077#1084#1077#1085#1090#1110#1074' '#1082#1077#1088#1091#1074#1072#1085#1085#1103
+            object mnNalashtuvannyKoristuvachiFunkciiDostupuVikna: TMenuItem
+              Action = aNalashtuvanny_Vikna
+            end
+            object mnNalashtuvannyKoristuvachiFunkciiDostupuElementiVikon: TMenuItem
+              Action = aNalashtuvanny_ElementiVikon
+            end
+            object N17: TMenuItem
+              Caption = '-'
+              Enabled = False
+              Visible = False
+            end
+            object mnFunkciiDostupu: TMenuItem
+              Action = aNalashtuvanny_FunkciiDostupu
+              Enabled = False
+              Visible = False
+            end
+          end
+          object N1: TMenuItem
+            Caption = '-'
+          end
+          object mnNalashtuvannyKoristuvachiGrupi: TMenuItem
+            Action = aNalashtuvannyGroups
+          end
+          object mnNalashtuvannyKoristuvachiKoristuvachi: TMenuItem
+            Action = aNalashtuvannyKoristuvachi
+          end
+          object mnNalashtuvannyKoristuvachiPravaKoristuvachiv: TMenuItem
+            Action = aNalashtuvanny_PravaKoristuvachiv
+          end
+        end
+      end
+      object mnAdministruvanny_: TMenuItem
+        Caption = #1040#1076#1084#1110#1085#1110#1089#1090#1088#1091#1074#1072#1085#1085#1103
+        object mnAdministruvannyArchiving_: TMenuItem
+          Action = aArchiving
+        end
+        object mnAdministruvannyRestore_: TMenuItem
+          Action = aRestore
+        end
+        object mnAdministruvannyCleaning_: TMenuItem
+          Action = aCleaning
+        end
+        object N3: TMenuItem
+          Caption = '-'
+        end
+        object mnAdministruvannyUsers_: TMenuItem
+          Action = aUsers
+        end
+        object N6: TMenuItem
+          Caption = '-'
+        end
+        object mnAdministruvannyImport_: TMenuItem
+          Action = aImport
+        end
+        object mnAdministruvannyExport_: TMenuItem
+          Action = aExport
+        end
+        object N8: TMenuItem
+          Caption = '-'
+        end
+        object mnAdministruvannyProtokol_: TMenuItem
+          Action = aProtokol
+        end
       end
     end
   end

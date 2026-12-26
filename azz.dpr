@@ -107,7 +107,10 @@ uses
   ChoiceVariable in 'ChoiceVariable.pas' {frmChoiceVariable},
   Initialize in 'Initialize.pas' {frmInitialize},
   InitializeEdit in 'InitializeEdit.pas' {frmInitializeEdit},
-  splash in 'splash.pas' {frmSplash};
+  splash in 'splash.pas' {frmSplash},
+  uDatabase in 'uDatabase.pas',
+  uDictionaries in 'uDictionaries.pas',
+  uMinistryMigration in 'uMinistryMigration.pas';
 
 {$R *.res}
 

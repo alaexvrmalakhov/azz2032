@@ -15,7 +15,8 @@ interface
 uses
   Forms, OleServer, {Word2000, }IBDatabase, DB, StdActns, Classes, ActnList,
   IBServices, Menus, Controls, ComCtrls, Windows, INIFiles, Messages, SysUtils,
-  Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls, WordXP;
+  Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls, WordXP, 
+  uDictionaries, uMinistryMigration, IBQuery;
 //, StdCtrls;
 //  , IBCustomDataSet, IBQuery, Graphics, DateUtils, Variants, IBSQL,
 //  , Gauges, DBTables, DBCtrls, ShellApi, ToolWin,
@@ -28,55 +29,55 @@ type
   TfrmMain = class(TForm)
     StatusBar: TStatusBar;
     MainMenu1: TMainMenu;
-    mnZahodi: TMenuItem;
+    mnZahodi_: TMenuItem;
     mnZahodiShtrafiShtrafi: TMenuItem;
     mnZvit: TMenuItem;
     mnNalashtuvanny: TMenuItem;
-    mnDovidniki: TMenuItem;
-    mnDovidnikiOrganizaciyViddilenny: TMenuItem;
-    mnDovidnikiOrganizaciySpivrobitniki: TMenuItem;
-    mnDovidnikiPidkontrolniObjektiObjekti: TMenuItem;
-    mnDovidnikiNormativnaBazaStatti: TMenuItem;
+    mnDovidniki_: TMenuItem;
+    mnDovidnikiOrganizaciyViddilenny_: TMenuItem;
+    mnDovidnikiOrganizaciySpivrobitniki_: TMenuItem;
+    mnDovidnikiPidkontrolniObjektiObjekti_: TMenuItem;
+    mnDovidnikiNormativnaBazaStatti_: TMenuItem;
     mnNalashtuvannyOrganizaciy: TMenuItem;
     mnVihod: TMenuItem;
-    mnDovidnikiOrganizaciyPosadi: TMenuItem;
-    mnDovidnikiSumiShtrafu: TMenuItem;
-    mnDovidnikiRezultatOskargenny: TMenuItem;
+    mnDovidnikiOrganizaciyPosadi_: TMenuItem;
+    mnDovidnikiSumiShtrafu_: TMenuItem;
+    mnDovidnikiRezultatOskargenny_: TMenuItem;
     mnNalashtuvannyNalashtuvannySistemi: TMenuItem;
-    mnDovidnikiNormativnaBazaNormativniAkti: TMenuItem;
-    mnDovidnikiRozdil_T23_F18: TMenuItem;
-    mnDovidnikiKudiOskarzheno: TMenuItem;
+    mnDovidnikiNormativnaBazaNormativniAkti_: TMenuItem;
+    mnDovidnikiRozdil_T23_F18_: TMenuItem;
+    mnDovidnikiKudiOskarzheno_: TMenuItem;
     mnHelp: TMenuItem;
     mnHelpAbout: TMenuItem;
-    mnDovidnikiViznatiVinnim: TMenuItem;
-    mnDovidnikiLaboratorniDoslidzhenny: TMenuItem;
+    mnDovidnikiViznatiVinnim_: TMenuItem;
+    mnDovidnikiLaboratorniDoslidzhenny_: TMenuItem;
     mnZvitSchomisychnij: TMenuItem;
     mnZvitT23F18: TMenuItem;
     mnZvitZvyzkiZSchomisychnim: TMenuItem;
     mnZvitZvyzkiZSchokvartalnim: TMenuItem;
     mnZvitZvyzkiZRezultatamiOskarzhenny: TMenuItem;
-    mnDovidnikiTipShtrafu: TMenuItem;
+    mnDovidnikiTipShtrafu_: TMenuItem;
     N2: TMenuItem;
     mnZahodiAdmin_Zapobizh_ZahodiAdminZapobizhZahodi: TMenuItem;
-    mnDovidnikiVidPostanovi: TMenuItem;
+    mnDovidnikiVidPostanovi_: TMenuItem;
     mnNalashtuvannyVidPostanovi: TMenuItem;
-    mnDovidnikiPidkontrolniObjektiVidomchaPidporydkovanist: TMenuItem;
-    mnDovidnikiSutPostanovi: TMenuItem;
+    mnDovidnikiPidkontrolniObjektiVidomchaPidporydkovanist_: TMenuItem;
+    mnDovidnikiSutPostanovi_: TMenuItem;
     mnZahodiFinansovi_SankciiFinansoviSankcii: TMenuItem;
     mnVidstoronennyVidRoboti: TMenuItem;
     mnPeredachaDoProkuraturi: TMenuItem;
-    mnDovidnikiOrganizacii: TMenuItem;
-    mnDovidnikiNapravlenny: TMenuItem;
+    mnDovidnikiOrganizacii_: TMenuItem;
+    mnDovidnikiNapravlenny_: TMenuItem;
     mnZahodiViluchenny_Z_RealizaciiViluchennyZRealizacii: TMenuItem;
-    mnDovidnikiVirobniki: TMenuItem;
-    mnDovidnikiUmoviVidnovlenny: TMenuItem;
-    mnDovidnikiOdiniciVimiru: TMenuItem;
+    mnDovidnikiVirobniki_: TMenuItem;
+    mnDovidnikiUmoviVidnovlenny_: TMenuItem;
+    mnDovidnikiOdiniciVimiru_: TMenuItem;
     mnZahodiViluchenny_Z_RealizaciiNeVrucheni: TMenuItem;
     mnZahodiViluchenny_Z_RealizaciiOskarzheni: TMenuItem;
     mnZahodiFinansovi_SankciiNeVrucheni: TMenuItem;
     mnZahodiFinansovi_SankciiNeSplacheni: TMenuItem;
     N7: TMenuItem;
-    mnDovidnikiTipiProdukcii: TMenuItem;
+    mnDovidnikiTipiProdukcii_: TMenuItem;
     mnZahodiViluchenny_Z_RealizaciiNazvaObjektu: TMenuItem;
     mnZahodiViluchenny_Z_RealizaciiAdresaObjektu: TMenuItem;
     mnZahodiViluchenny_Z_RealizaciiTipPostanovi: TMenuItem;
@@ -104,14 +105,14 @@ type
     ssUsers: TIBSecurityService;
     mnNalashtuvannyKoristuvachiFunkciiDostupuElementiVikon: TMenuItem;
     mnNalashtuvannyKoristuvachiFunkciiDostupuVikna: TMenuItem;
-    mnDovidnikiTeritoryRajoni: TMenuItem;
-    mnDovidnikiTeritoryTeritory: TMenuItem;
-    mnDovidnikiTeritoryMinistry: TMenuItem;
-    mnDovidnikiTeritory: TMenuItem;
-    mnDovidnikiNormativnaBaza: TMenuItem;
-    mnDovidnikiOrganizaciy: TMenuItem;
+    mnDovidnikiTeritoryRajoni_: TMenuItem;
+    mnDovidnikiTeritoryTeritory_: TMenuItem;
+    mnDovidnikiTeritoryMinistry_: TMenuItem;
+    mnDovidnikiTeritory_: TMenuItem;
+    mnDovidnikiNormativnaBaza_: TMenuItem;
+    mnDovidnikiOrganizaciy_: TMenuItem;
     N18: TMenuItem;
-    mnDovidnikiPidkontrolniObjekti: TMenuItem;
+    mnDovidnikiPidkontrolniObjekti_: TMenuItem;
     alMain: TActionList;
     aProProgramu: TAction;
     aWindowClose: TWindowClose;
@@ -219,42 +220,47 @@ type
     Timer: TTimer;
     N5: TMenuItem;
     mnZvitZvyzki: TMenuItem;
-    mnAdministruvanny: TMenuItem;
+    mnAdministruvanny_: TMenuItem;
     aArchiving: TAction;
     aRestore: TAction;
     aUsers: TAction;
     aImport: TAction;
     aExport: TAction;
-    mnAdministruvannyArchiving: TMenuItem;
-    mnAdministruvannyRestore: TMenuItem;
-    mnAdministruvannyUsers: TMenuItem;
-    mnAdministruvannyImport: TMenuItem;
-    mnAdministruvannyExport: TMenuItem;
+    mnAdministruvannyArchiving_: TMenuItem;
+    mnAdministruvannyRestore_: TMenuItem;
+    mnAdministruvannyUsers_: TMenuItem;
+    mnAdministruvannyImport_: TMenuItem;
+    mnAdministruvannyExport_: TMenuItem;
     aProtokol: TAction;
-    mnAdministruvannyProtokol: TMenuItem;
+    mnAdministruvannyProtokol_: TMenuItem;
     N3: TMenuItem;
     N6: TMenuItem;
     N8: TMenuItem;
     aRivniSES: TAction;
-    mnDovidnikiRivniSES: TMenuItem;
+    mnDovidnikiRivniSES_: TMenuItem;
     aDataTypes: TAction;
-    mnDovidnikiDatasDataTypes: TMenuItem;
-    mnDovidnikiDatas: TMenuItem;
+    mnDovidnikiDatasDataTypes_: TMenuItem;
+    mnDovidnikiDatas_: TMenuItem;
     aCleaning: TAction;
-    mnAdministruvannyCleaning: TMenuItem;
-    mnDovidnikiDatasDataTables: TMenuItem;
+    mnAdministruvannyCleaning_: TMenuItem;
+    mnDovidnikiDatasDataTables_: TMenuItem;
     aDataTables: TAction;
     aReports: TAction;
     mnZvitReports: TMenuItem;
     aRozdiliInicializacii: TAction;
-    mnDovidnikiRozdiliInicializacii: TMenuItem;
+    mnDovidnikiRozdiliInicializacii_: TMenuItem;
+    OLD1: TMenuItem;
+    mnZahodi: TMenuItem;
+    mnDovidniki: TMenuItem;
+    mnDovidnikiTeritory: TMenuItem;
+    N9: TMenuItem;
     procedure ReadInit;
     procedure SaveInit;
     function IsFormOpen(const FormName : string): Boolean;
     procedure ShowHint(Sender: Tobject);
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
-    procedure mnDovidnikiOdiniciVimiruClick(Sender: TObject);
+    procedure mnDovidnikiOdiniciVimiru_Click(Sender: TObject);
     procedure aProProgramuExecute(Sender: TObject);
     procedure aShtrafiExecute(Sender: TObject);
     procedure aNalashtuvannySistemyExecute(Sender: TObject);
@@ -309,8 +315,10 @@ type
     procedure aDataTablesExecute(Sender: TObject);
     procedure aReportsExecute(Sender: TObject);
     procedure aRozdiliInicializaciiExecute(Sender: TObject);
+    procedure mnDovidnikiTeritoryMinistry_Click(Sender: TObject);
   private
     FIBSecurityService: TIBSecurityService;
+//    frmDictMinistry: TDictionaries;
   public
     Shlyh: string;
     function GetPathToNode(Node: TTreeNode; Separator: Char): string;
@@ -323,6 +331,8 @@ var
   frmMain: TfrmMain;
   INIAZZ: TIniFile;
 
+  frmDictMinistry: TDictionaries;
+  
 function GetMyVersion:string;
 
 implementation
@@ -336,7 +346,8 @@ uses
   Organizacii, ViluchennyZRealizacii, TipiProdukcii, Virobniki,
   FinansoviSankcii, VidomostiProOrganizaciju, NalashnuvannySistemi, Zvyzok,
   ZvitShtrafi, GlobalUsers, Groups, Koristuvachi, Vikna, ElementiVikon,
-  PravaKoristuvachiv, RivniSES, DataTypes, DataTables, Reports, Initialize;
+  PravaKoristuvachiv, RivniSES, DataTypes, DataTables, Reports, Initialize;//,
+//  IBQuery ;
 
 {$R *.dfm}
 
@@ -478,6 +489,25 @@ begin
     dbAzz.Params.Add('user_name='+UserName);
     dbAzz.Params.Add('password='+Password);
     INIAZZ.Free;
+
+    try
+      TMinistryMigration.Execute(
+        srvname + ':' + path,
+        UserName,
+        Password
+      );
+    except
+      on E: Exception do
+      begin
+        ShowMessage(
+          'Помилка ініціалізації бази даних:' +
+          #13#10 + E.Message
+        );
+        Application.Terminate;
+        Exit;
+      end;
+    end;
+    
   finally
     if not frmMain.IsFormOpen('frmLogOn') then frmLogOn:=TfrmLogOn.Create(Self);
     frmLogOn.Show;
@@ -675,7 +705,7 @@ begin
   Action:=caFree;
 end;
 
-procedure TfrmMain.mnDovidnikiOdiniciVimiruClick(Sender: TObject);
+procedure TfrmMain.mnDovidnikiOdiniciVimiru_Click(Sender: TObject);
 begin
   if not frmMain.IsFormOpen('frmOdiniciVimiru') then frmOdiniciVimiru:=TfrmOdiniciVimiru.Create(self);
   frmOdiniciVimiru.Show;
@@ -2137,6 +2167,32 @@ begin
 //    cbxTreeViewClick(sender);
     Show;
   end;
+end;
+
+procedure TfrmMain.mnDovidnikiTeritoryMinistry_Click(Sender: TObject);
+begin
+  if frmDictMinistry=nil then
+  begin
+    frmDictMinistry:=TDictionaries.Create(Application);
+    with frmDictMinistry do
+    begin
+      Caption:='Довідник міністерств';
+      btSelect.Enabled:=false;
+      UpdateAction(application);
+      Show;
+    end;
+  end;
+{
+  if not frmMain.IsFormOpen('frmMinistry') then frmMinistry:=TfrmMinistry.Create(self);
+  frmMinistry.Show;
+  frmMinistry.FormStyle:=fsMDIChild;
+  frmMinistry.Caption:='Міністерства';
+  frmMinistry.DBGrid1.Align:=alClient;
+  frmMinistry.aChoice.Enabled:=false;
+  frmMinistry.aUpdateExecute(sender);
+  frmMinistry.qMinistry.Last;
+  frmMinistry.qMinistry.First;
+}
 end;
 
 end.
