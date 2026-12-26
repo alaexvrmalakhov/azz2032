@@ -3,21 +3,23 @@ unit ProProgramu;
 interface
 
 uses
-  Forms, StdCtrls, Controls, Classes;
+  Forms, StdCtrls, Controls, Classes, ExtCtrls, Graphics, SysUtils, Dialogs;
 
 type
   TfrmProProgramu = class(TForm)
     Label1: TLabel;
     Label2: TLabel;
     Label3: TLabel;
-    Memo1: TMemo;
     Label4: TLabel;
     Label5: TLabel;
     Label6: TLabel;
     Label7: TLabel;
-    btnZakriti: TButton;
+    iLogoSES: TImage;
+    Bevel1: TBevel;
+    btnClose: TButton;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
-    procedure btnZakritiClick(Sender: TObject);
+    procedure btnCloseClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
   end;
 
 var
@@ -37,9 +39,14 @@ begin
   Action:=caFree;
 end;
 
-procedure TfrmProProgramu.btnZakritiClick(Sender: TObject);
+procedure TfrmProProgramu.btnCloseClick(Sender: TObject);
 begin
   frmProProgramu.Close;
+end;
+
+procedure TfrmProProgramu.FormActivate(Sender: TObject);
+begin
+  frmProProgramu.Label3.Caption:='Версія програми '+GetMyVersion;
 end;
 
 end.

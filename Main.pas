@@ -323,6 +323,8 @@ var
   frmMain: TfrmMain;
   INIAZZ: TIniFile;
 
+function GetMyVersion:string;
+
 implementation
 
 uses
@@ -337,6 +339,29 @@ uses
   PravaKoristuvachiv, RivniSES, DataTypes, DataTables, Reports, Initialize;
 
 {$R *.dfm}
+
+function GetMyVersion: string;
+type
+  TVerInfo=packed record
+    Nevazhno: array[0..47] of byte; // не нужные нам первые 48 байт
+    Minor,Major,Build,Release: word; // а тут версия
+  end;
+var
+  s:TResourceStream;
+  v:TVerInfo;
+begin
+  result:='';
+  try
+    s:=TResourceStream.Create(HInstance,'#1',RT_VERSION); // достаем ресурс
+    if s.Size>0 then
+    begin
+      s.Read(v,SizeOf(v)); // читаем нужные нам байты
+      result:=Format('%d.%d.%d.%d', [v.Major, v.Minor, v.Release, v.Build]);
+    end;
+    s.Free;
+  except;
+  end;
+end;
 
 function TfrmMain.GetPathToNode(Node: TTreeNode;Separator: Char): string;
 begin

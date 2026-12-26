@@ -1,6 +1,6 @@
 object frmMain: TfrmMain
-  Left = 835
-  Top = 105
+  Left = 1106
+  Top = 107
   Width = 445
   Height = 167
   Caption = 'frmMain'
