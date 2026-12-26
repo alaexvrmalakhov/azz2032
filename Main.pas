@@ -13,9 +13,9 @@ unit Main;
 interface
 
 uses
-  Forms, OleServer, Word2000, IBDatabase, DB, StdActns, Classes, ActnList,
+  Forms, OleServer, {Word2000, }IBDatabase, DB, StdActns, Classes, ActnList,
   IBServices, Menus, Controls, ComCtrls, Windows, INIFiles, Messages, SysUtils,
-  Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls;
+  Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls, WordXP;
 //, StdCtrls;
 //  , IBCustomDataSet, IBQuery, Graphics, DateUtils, Variants, IBSQL,
 //  , Gauges, DBTables, DBCtrls, ShellApi, ToolWin,

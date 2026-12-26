@@ -22,7 +22,7 @@ object frmMain: TfrmMain
   TextHeight = 13
   object StatusBar: TStatusBar
     Left = 0
-    Top = 94
+    Top = 97
     Width = 437
     Height = 19
     Panels = <
@@ -38,7 +38,6 @@ object frmMain: TfrmMain
       item
         Width = 100
       end>
-    SimplePanel = False
   end
   object cbMain: TCoolBar
     Left = 0
@@ -49,11 +48,11 @@ object frmMain: TfrmMain
       item
         Control = DBNavigator1
         ImageIndex = -1
-        Width = 433
+        Width = 431
       end>
     Images = ilMain
     object DBNavigator1: TDBNavigator
-      Left = 9
+      Left = 11
       Top = 0
       Width = 420
       Height = 25
@@ -559,6 +558,7 @@ object frmMain: TfrmMain
   end
   object ssUsers: TIBSecurityService
     ServerName = 'localhost'
+    Protocol = TCP
     LoginPrompt = False
     TraceFlags = []
     SecurityAction = ActionAddUser
@@ -949,16 +949,11 @@ object frmMain: TfrmMain
   object dbAzz: TIBDatabase
     LoginPrompt = False
     DefaultTransaction = trAzz
-    IdleTimer = 0
-    SQLDialect = 3
-    TraceFlags = []
     Left = 68
     Top = 52
   end
   object trAzz: TIBTransaction
-    Active = False
     DefaultDatabase = dbAzz
-    AutoStopAction = saNone
     Left = 96
     Top = 52
   end
