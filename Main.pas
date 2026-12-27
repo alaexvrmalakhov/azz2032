@@ -16,7 +16,7 @@ uses
   Forms, OleServer, {Word2000, }IBDatabase, DB, StdActns, Classes, ActnList,
   IBServices, Menus, Controls, ComCtrls, Windows, INIFiles, Messages, SysUtils,
   Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls, WordXP, IBQuery,
-  uDictionaries, uMinistryMigration, uRivenSesMigration;
+  uDictionaries, uMinistryMigration, uRivenSesMigration, uTeritoryMigration, uDict1DropDownFilter;
 //, StdCtrls;
 //  , IBCustomDataSet, IBQuery, Graphics, DateUtils, Variants, IBSQL,
 //  , Gauges, DBTables, DBCtrls, ShellApi, ToolWin,
@@ -255,6 +255,7 @@ type
     mnDovidnikiTeritory: TMenuItem;
     N9: TMenuItem;
     mnDovidnikiRivniSES: TMenuItem;
+    mnDovidnikiTeritoryTeritory: TMenuItem;
     procedure ReadInit;
     procedure SaveInit;
     function IsFormOpen(const FormName : string): Boolean;
@@ -318,6 +319,7 @@ type
     procedure aRozdiliInicializaciiExecute(Sender: TObject);
     procedure mnDovidnikiTeritoryMinistry_Click(Sender: TObject);
     procedure mnDovidnikiRivniSESClick(Sender: TObject);
+    procedure mnDovidnikiTeritoryTeritoryClick(Sender: TObject);
   private
     FIBSecurityService: TIBSecurityService;
 //    frmDictMinistry: TDictionaries;
@@ -334,6 +336,7 @@ var
   INIAZZ: TIniFile;
 
   frmDictMinistry: TDictionaries; //довідник міністерств
+  frmDictTeritory: TDictDropDownFilter; //довідник територій
   frmDictRivniSES: TDictionaries; //довідник рівнів СЕС
   
 function GetMyVersion:string;
@@ -353,29 +356,6 @@ uses
 //  IBQuery ;
 
 {$R *.dfm}
-
-function GetMyVersion: string;
-type
-  TVerInfo=packed record
-    Nevazhno: array[0..47] of byte; // не нужные нам первые 48 байт
-    Minor,Major,Build,Release: word; // а тут версия
-  end;
-var
-  s:TResourceStream;
-  v:TVerInfo;
-begin
-  result:='';
-  try
-    s:=TResourceStream.Create(HInstance,'#1',RT_VERSION); // достаем ресурс
-    if s.Size>0 then
-    begin
-      s.Read(v,SizeOf(v)); // читаем нужные нам байты
-      result:=Format('%d.%d.%d.%d', [v.Major, v.Minor, v.Release, v.Build]);
-    end;
-    s.Free;
-  except;
-  end;
-end;
 
 function TfrmMain.GetPathToNode(Node: TTreeNode;Separator: Char): string;
 begin
@@ -511,7 +491,7 @@ begin
       end;
     end;
 
-    try
+    try //міграція рівнів СЕС
       TRivenSesMigration.Execute(
         srvname + ':' + path,
         UserName,
@@ -529,6 +509,25 @@ begin
         Exit;
       end;
     end;
+
+    try
+  TTeritoryMigration.Execute(
+    srvname + ':' + path,
+    UserName,
+    Password
+  );
+except
+  on E: Exception do
+  begin
+    ShowMessage(
+      'Помилка міграції TERITORY:' +
+      #13#10 + E.Message
+    );
+
+    Application.Terminate;
+    Exit;
+  end;
+end;
 
   finally
     if not frmMain.IsFormOpen('frmLogOn') then frmLogOn:=TfrmLogOn.Create(Self);
@@ -2191,6 +2190,33 @@ begin
   end;
 end;
 
+{
+================================================================================
+}
+
+function GetMyVersion: string;
+type
+  TVerInfo=packed record
+    Nevazhno: array[0..47] of byte; // не нужные нам первые 48 байт
+    Minor,Major,Build,Release: word; // а тут версия
+  end;
+var
+  s:TResourceStream;
+  v:TVerInfo;
+begin
+  result:='';
+  try
+    s:=TResourceStream.Create(HInstance,'#1',RT_VERSION); // достаем ресурс
+    if s.Size>0 then
+    begin
+      s.Read(v,SizeOf(v)); // читаем нужные нам байты
+      result:=Format('%d.%d.%d.%d', [v.Major, v.Minor, v.Release, v.Build]);
+    end;
+    s.Free;
+  except;
+  end;
+end;
+
 procedure TfrmMain.mnDovidnikiTeritoryMinistry_Click(Sender: TObject);
 begin
   if frmDictMinistry=nil then
@@ -2205,17 +2231,6 @@ begin
       Show;
     end;
   end;
-{
-  if not frmMain.IsFormOpen('frmMinistry') then frmMinistry:=TfrmMinistry.Create(self);
-  frmMinistry.Show;
-  frmMinistry.FormStyle:=fsMDIChild;
-  frmMinistry.Caption:='Міністерства';
-  frmMinistry.DBGrid1.Align:=alClient;
-  frmMinistry.aChoice.Enabled:=false;
-  frmMinistry.aUpdateExecute(sender);
-  frmMinistry.qMinistry.Last;
-  frmMinistry.qMinistry.First;
-}
 end;
 
 procedure TfrmMain.mnDovidnikiRivniSESClick(Sender: TObject);
@@ -2227,6 +2242,22 @@ begin
     begin
       TableName:='RIVEN_SES';
       Caption:='Довідник рівнів СЕС';
+      btSelect.Enabled:=false;
+      UpdateAction(application);
+      Show;
+    end;
+  end;
+end;
+
+procedure TfrmMain.mnDovidnikiTeritoryTeritoryClick(Sender: TObject);
+begin
+  if frmDictTeritory=nil then
+  begin
+    frmDictTeritory:=TDictDropDownFilter.Create(Application);
+    with frmDictTeritory do
+    begin
+      TableName:='TERITORY';
+      Caption:='Довідник територій';
       btSelect.Enabled:=false;
       UpdateAction(application);
       Show;

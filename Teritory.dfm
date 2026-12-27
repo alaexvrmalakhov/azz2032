@@ -1,6 +1,6 @@
 object frmTeritory: TfrmTeritory
-  Left = 186
-  Top = 111
+  Left = 1052
+  Top = 105
   Width = 360
   Height = 254
   Caption = 'frmTeritory'
@@ -25,6 +25,7 @@ object frmTeritory: TfrmTeritory
     Width = 245
     Height = 73
     DataSource = dsTeritory
+    ImeName = 'Ukrainian'
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
     TabOrder = 0
     TitleFont.Charset = DEFAULT_CHARSET
@@ -50,10 +51,11 @@ object frmTeritory: TfrmTeritory
     Left = 277
     Top = 21
     Width = 75
-    Height = 206
+    Height = 202
     Align = alRight
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 1
     object btnDodati: TButton
       Left = 0
@@ -113,12 +115,14 @@ object frmTeritory: TfrmTeritory
     Align = alTop
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 2
     object cbMinistry: TComboBox
       Left = 0
       Top = 0
       Width = 141
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 0
       Text = 'cbMinistry'
@@ -232,16 +236,12 @@ object frmTeritory: TfrmTeritory
   object qTeritory: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 140
     Top = 120
   end
   object qMinistry: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 216
     Top = 116
   end

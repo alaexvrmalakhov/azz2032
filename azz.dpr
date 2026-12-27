@@ -113,7 +113,9 @@ uses
   uMinistryMigration in 'uMinistryMigration.pas',
   uDictionariesEdit in 'uDictionariesEdit.pas',
   uRivenSesMigration in 'uRivenSesMigration.pas',
-  uDictEdit2EdtFlds in 'uDictEdit2EdtFlds.pas';
+  uDictEdit2EdtFlds in 'uDictEdit2EdtFlds.pas',
+  uDict1DropDownFilter in 'uDict1DropDownFilter.pas',
+  uTeritoryMigration in 'uTeritoryMigration.pas';
 
 {$R *.res}
 

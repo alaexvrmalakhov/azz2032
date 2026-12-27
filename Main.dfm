@@ -76,57 +76,6 @@ object frmMain: TfrmMain
     Top = 52
     object mnZahodi: TMenuItem
       Caption = #1047#1072#1093#1086#1076#1080
-      object mnZahodiShtrafi: TMenuItem
-        Caption = #1064#1090#1088#1072#1092#1080
-        object mnZahodiShtrafiShtrafi: TMenuItem
-          Action = aShtrafi
-        end
-        object mnShtrafiChoices: TMenuItem
-          Caption = '-'
-        end
-        object mnZahodiShtrafiNeSplacheni: TMenuItem
-          Action = frmShtrafi.aNeSplacheni
-        end
-        object mnZahodiShtrafiNeVrucheni: TMenuItem
-          Action = frmShtrafi.aNeVrucheni
-        end
-        object mnZahodiShtrafiPeredaniDoVDVS: TMenuItem
-          Caption = #1055#1077#1088#1077#1076#1072#1085#1110' '#1076#1086' '#1042#1044#1042#1057
-          object mnZahodiShtrafiPeredaniDoVDVSPeredani: TMenuItem
-            Action = frmShtrafi.aPeredaniDoVDVSPeredani
-          end
-          object mnZahodiShtrafiPeredaniDoVDVSSplacheni: TMenuItem
-            Action = frmShtrafi.aPeredaniDoVDVSSplacheni
-          end
-        end
-        object mnZahodiShtrafiNePeredaniDoVDVS: TMenuItem
-          Action = frmShtrafi.aNePeredaniDoVDVS
-        end
-        object mnZahodiShtrafiPrimusovoStygneni: TMenuItem
-          Action = frmShtrafi.aPrimusovoStygneni
-        end
-        object mnZahodiShtrafiSkasovani: TMenuItem
-          Action = frmShtrafi.aSkasovani
-        end
-        object mnZahodiShtrafiSpivrobitnik: TMenuItem
-          Action = frmShtrafi.aSpivrobitnik
-        end
-        object mnZahodiShtrafiTipShtrafu: TMenuItem
-          Action = frmShtrafi.aTipShtrafu
-        end
-        object mnZahodiShtrafiObjekt: TMenuItem
-          Caption = #1054#1073#39#1108#1082#1090
-          object mnZahodiShtrafiObjektAdresa: TMenuItem
-            Action = frmShtrafi.aObjekt_Adresa
-          end
-          object mnZahodiShtrafiObjektNazva: TMenuItem
-            Action = frmShtrafi.aObjekt_Nazva
-          end
-        end
-        object mnZahodiShtrafiRozdilT23F18: TMenuItem
-          Action = frmShtrafi.aRozdilT23F18
-        end
-      end
       object N18: TMenuItem
         Caption = '-'
       end
@@ -142,6 +91,10 @@ object frmMain: TfrmMain
           Caption = #1052#1110#1085#1110#1089#1090#1077#1088#1089#1090#1074#1072
           Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1084#1110#1085#1110#1089#1090#1077#1088#1089#1090#1074
           OnClick = mnDovidnikiTeritoryMinistry_Click
+        end
+        object mnDovidnikiTeritoryTeritory: TMenuItem
+          Caption = #1058#1077#1088#1080#1090#1086#1088#1110#1103
+          OnClick = mnDovidnikiTeritoryTeritoryClick
         end
       end
       object mnDovidnikiRivniSES: TMenuItem
@@ -183,6 +136,57 @@ object frmMain: TfrmMain
       object mnZahodi_: TMenuItem
         Caption = #1047#1072#1093#1086#1076#1080
         Hint = #1056#1077#1076#1072#1075#1091#1074#1072#1085#1085#1103' '#1078#1091#1088#1085#1072#1083#1110#1074' '#1079#1072#1093#1086#1076#1110#1074
+        object mnZahodiShtrafi: TMenuItem
+          Caption = #1064#1090#1088#1072#1092#1080
+          object mnZahodiShtrafiShtrafi: TMenuItem
+            Action = aShtrafi
+          end
+          object mnShtrafiChoices: TMenuItem
+            Caption = '-'
+          end
+          object mnZahodiShtrafiNeSplacheni: TMenuItem
+            Action = frmShtrafi.aNeSplacheni
+          end
+          object mnZahodiShtrafiNeVrucheni: TMenuItem
+            Action = frmShtrafi.aNeVrucheni
+          end
+          object mnZahodiShtrafiPeredaniDoVDVS: TMenuItem
+            Caption = #1055#1077#1088#1077#1076#1072#1085#1110' '#1076#1086' '#1042#1044#1042#1057
+            object mnZahodiShtrafiPeredaniDoVDVSPeredani: TMenuItem
+              Action = frmShtrafi.aPeredaniDoVDVSPeredani
+            end
+            object mnZahodiShtrafiPeredaniDoVDVSSplacheni: TMenuItem
+              Action = frmShtrafi.aPeredaniDoVDVSSplacheni
+            end
+          end
+          object mnZahodiShtrafiNePeredaniDoVDVS: TMenuItem
+            Action = frmShtrafi.aNePeredaniDoVDVS
+          end
+          object mnZahodiShtrafiPrimusovoStygneni: TMenuItem
+            Action = frmShtrafi.aPrimusovoStygneni
+          end
+          object mnZahodiShtrafiSkasovani: TMenuItem
+            Action = frmShtrafi.aSkasovani
+          end
+          object mnZahodiShtrafiSpivrobitnik: TMenuItem
+            Action = frmShtrafi.aSpivrobitnik
+          end
+          object mnZahodiShtrafiTipShtrafu: TMenuItem
+            Action = frmShtrafi.aTipShtrafu
+          end
+          object mnZahodiShtrafiObjekt: TMenuItem
+            Caption = #1054#1073#39#1108#1082#1090
+            object mnZahodiShtrafiObjektAdresa: TMenuItem
+              Action = frmShtrafi.aObjekt_Adresa
+            end
+            object mnZahodiShtrafiObjektNazva: TMenuItem
+              Action = frmShtrafi.aObjekt_Nazva
+            end
+          end
+          object mnZahodiShtrafiRozdilT23F18: TMenuItem
+            Action = frmShtrafi.aRozdilT23F18
+          end
+        end
         object mnZahodiAdmin_Zapobizh_Zahodi: TMenuItem
           Caption = #1040#1076#1084#1110#1085#1110#1089#1090#1088#1072#1090#1080#1074#1085#1086'-'#1079#1072#1087#1086#1073#1110#1078#1085#1110' '#1079#1072#1093#1086#1076#1080
           object mnZahodiAdmin_Zapobizh_ZahodiAdminZapobizhZahodi: TMenuItem
@@ -446,6 +450,7 @@ object frmMain: TfrmMain
         end
         object mnDovidnikiRivniSES_: TMenuItem
           Action = aRivniSES
+          Enabled = False
         end
         object mnDovidnikiRozdiliInicializacii_: TMenuItem
           Action = aRozdiliInicializacii
