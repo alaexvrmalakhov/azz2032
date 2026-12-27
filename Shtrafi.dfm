@@ -1,6 +1,6 @@
 object frmShtrafi: TfrmShtrafi
-  Left = 181
-  Top = 111
+  Left = 255
+  Top = 120
   Width = 563
   Height = 225
   Caption = 'frmShtrafi'
@@ -20,12 +20,13 @@ object frmShtrafi: TfrmShtrafi
   TextHeight = 13
   object Panel1: TPanel
     Left = 0
-    Top = 114
+    Top = 117
     Width = 555
     Height = 77
     Align = alBottom
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 0
     object Label1: TLabel
       Left = 4
@@ -142,6 +143,7 @@ object frmShtrafi: TfrmShtrafi
       Top = 56
       Width = 121
       Height = 21
+      ImeName = 'Ukrainian'
       TabOrder = 11
       Text = '2000'
     end
@@ -156,7 +158,6 @@ object frmShtrafi: TfrmShtrafi
       Position = 2000
       TabOrder = 12
       Thousands = False
-      Wrap = False
     end
     object btnRik: TButton
       Left = 164
@@ -198,6 +199,7 @@ object frmShtrafi: TfrmShtrafi
     Width = 257
     Height = 77
     DataSource = dsShtrafi
+    ImeName = 'Ukrainian'
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
     TabOrder = 1
     TitleFont.Charset = DEFAULT_CHARSET
@@ -341,12 +343,14 @@ object frmShtrafi: TfrmShtrafi
     Align = alTop
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 2
     object cbMinistry: TComboBox
       Left = 4
       Top = 0
       Width = 145
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 0
       Text = 'cbMinistry'
@@ -357,6 +361,7 @@ object frmShtrafi: TfrmShtrafi
       Top = 0
       Width = 145
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 1
       Text = 'cbTeritory'
@@ -367,6 +372,7 @@ object frmShtrafi: TfrmShtrafi
       Top = 0
       Width = 145
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 2
       Text = 'cbRajon'
@@ -386,6 +392,7 @@ object frmShtrafi: TfrmShtrafi
     Top = 72
     Width = 45
     Height = 21
+    ImeName = 'Ukrainian'
     Lines.Strings = (
       'memKo'
       'muNapr'
@@ -401,8 +408,6 @@ object frmShtrafi: TfrmShtrafi
   object qTeritory: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 456
     Top = 28
   end
@@ -410,8 +415,6 @@ object frmShtrafi: TfrmShtrafi
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
     AfterScroll = qShtrafiAfterScroll
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 372
     Top = 28
   end

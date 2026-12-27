@@ -48,7 +48,8 @@ type
     procedure aCloseExecute(Sender: TObject);
     procedure aSortByKodExecute(Sender: TObject);
     procedure aSortByNazvaExecute(Sender: TObject);
-    procedure FormActivate(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+  public
   end;
 
 var
@@ -61,6 +62,11 @@ uses
   TeritoryEdit, MinistryEdit;
 
 {$R *.dfm}
+
+procedure TfrmMinistry.FormShow(Sender: TObject);
+begin
+  frmMain.DBNavigator1.DataSource:=frmMinistry.dsMinistry;
+end;
 
 procedure TfrmMinistry.FormClose(Sender: TObject;
   var Action: TCloseAction);
@@ -239,11 +245,6 @@ begin
     aSortByKod.Checked:=false;
     aSortByNazva.Checked:=true;
   end;
-end;
-
-procedure TfrmMinistry.FormActivate(Sender: TObject);
-begin
-  frmMain.DBNavigator1.DataSource:=frmMinistry.dsMinistry;
 end;
 
 end.

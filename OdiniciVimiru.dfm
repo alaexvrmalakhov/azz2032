@@ -1,6 +1,6 @@
 object frmOdiniciVimiru: TfrmOdiniciVimiru
-  Left = 198
-  Top = 109
+  Left = 752
+  Top = 92
   Width = 342
   Height = 224
   Caption = 'frmOdiniciVimiru'
@@ -20,10 +20,11 @@ object frmOdiniciVimiru: TfrmOdiniciVimiru
     Left = 259
     Top = 0
     Width = 75
-    Height = 197
+    Height = 193
     Align = alRight
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 0
     object btnDodati: TButton
       Left = 0
@@ -81,6 +82,7 @@ object frmOdiniciVimiru: TfrmOdiniciVimiru
     Width = 221
     Height = 97
     DataSource = dsOdiniciVimiru
+    ImeName = 'Ukrainian'
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
     TabOrder = 1
     TitleFont.Charset = DEFAULT_CHARSET
@@ -111,8 +113,6 @@ object frmOdiniciVimiru: TfrmOdiniciVimiru
   object qOdiniciVimiru: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 48
     Top = 108
   end

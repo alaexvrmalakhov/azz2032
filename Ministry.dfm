@@ -1,6 +1,6 @@
 object frmMinistry: TfrmMinistry
-  Left = 189
-  Top = 107
+  Left = 979
+  Top = 109
   Width = 383
   Height = 233
   Caption = 'frmMinistry'
@@ -14,8 +14,8 @@ object frmMinistry: TfrmMinistry
   Font.Style = []
   OldCreateOrder = False
   PopupMenu = PopupMenu
-  OnActivate = FormActivate
   OnClose = FormClose
+  OnShow = FormShow
   PixelsPerInch = 96
   TextHeight = 13
   object DBGrid1: TDBGrid
@@ -24,6 +24,7 @@ object frmMinistry: TfrmMinistry
     Width = 157
     Height = 97
     DataSource = dsMinistry
+    ImeName = 'Ukrainian'
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
     TabOrder = 0
     TitleFont.Charset = DEFAULT_CHARSET
@@ -49,10 +50,11 @@ object frmMinistry: TfrmMinistry
     Left = 300
     Top = 0
     Width = 75
-    Height = 199
+    Height = 202
     Align = alRight
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 1
     object btnDodati: TButton
       Left = 0
@@ -199,8 +201,6 @@ object frmMinistry: TfrmMinistry
   object qMinistry: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 204
     Top = 64
   end

@@ -1,6 +1,6 @@
 object frmRivniSES: TfrmRivniSES
-  Left = 185
-  Top = 110
+  Left = 412
+  Top = 112
   Width = 377
   Height = 212
   Caption = 'frmRivniSES'
@@ -19,9 +19,10 @@ object frmRivniSES: TfrmRivniSES
     Left = 292
     Top = 0
     Width = 77
-    Height = 185
+    Height = 181
     Align = alRight
     AutoSize = True
+    ParentBackground = True
     TabOrder = 0
     object btnAdd: TButton
       Left = 1
@@ -78,6 +79,7 @@ object frmRivniSES: TfrmRivniSES
     Width = 133
     Height = 120
     DataSource = dsRivniSES
+    ImeName = 'Ukrainian'
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
     TabOrder = 1
     TitleFont.Charset = DEFAULT_CHARSET
@@ -172,8 +174,6 @@ object frmRivniSES: TfrmRivniSES
   object qRivniSES: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 180
     Top = 72
   end

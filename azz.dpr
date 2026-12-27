@@ -110,7 +110,8 @@ uses
   splash in 'splash.pas' {frmSplash},
   uDatabase in 'uDatabase.pas',
   uDictionaries in 'uDictionaries.pas',
-  uMinistryMigration in 'uMinistryMigration.pas';
+  uMinistryMigration in 'uMinistryMigration.pas',
+  uDictionariesEdit in 'uDictionariesEdit.pas';
 
 {$R *.res}
 
