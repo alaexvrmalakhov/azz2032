@@ -322,13 +322,33 @@ type
     procedure mnDovidnikiTeritoryTeritoryClick(Sender: TObject);
   private
     FIBSecurityService: TIBSecurityService;
+
+    FTeritory_Level: string;
+    FTertitory_LevelID: integer;
+    FTeritory_Ministry: string;
+    FTeritory_MinistryID: integer;
+    FTeritory_Teritory: string;
+    FTeritory_TeritoryID: integer;
+    FTeritory_District: string;
+    FTeritory_DistrictID: integer;
+
 //    frmDictMinistry: TDictionaries;
   public
     Shlyh: string;
     function GetPathToNode(Node: TTreeNode; Separator: Char): string;
     procedure AppMessage(var Msg: TMsg; var Handled: Boolean);
     function PosN(Substring, Mainstring: string; n: Integer): Integer;
+
     property SecurityService : TIBSecurityService read FIBSecurityService write FIBSecurityService;
+
+    property Teritory_Level: string       read FTeritory_Level      write FTeritory_Level;
+    property Tertitory_LevelID: integer   read FTertitory_LevelID   write FTertitory_LevelID;
+    property Teritory_Ministry: string    read FTeritory_Ministry   write FTeritory_Ministry;
+    property Teritory_MinistryID: integer read FTeritory_MinistryID write FTeritory_MinistryID;
+    property Teritory_Teritory: string    read FTeritory_Teritory   write FTeritory_Teritory;
+    property Teritory_TeritoryID: integer read FTeritory_TeritoryID write FTeritory_TeritoryID;
+    property Teritory_District: string    read FTeritory_District   write FTeritory_District;
+    property Teritory_DistrictID: integer read FTeritory_DistrictID write FTeritory_DistrictID;
   end;
 
 var
@@ -352,7 +372,8 @@ uses
   Organizacii, ViluchennyZRealizacii, TipiProdukcii, Virobniki,
   FinansoviSankcii, VidomostiProOrganizaciju, NalashnuvannySistemi, Zvyzok,
   ZvitShtrafi, GlobalUsers, Groups, Koristuvachi, Vikna, ElementiVikon,
-  PravaKoristuvachiv, RivniSES, DataTypes, DataTables, Reports, Initialize;//,
+  PravaKoristuvachiv, RivniSES, DataTypes, DataTables, Reports, Initialize,
+  IBCustomDataSet;//,
 //  IBQuery ;
 
 {$R *.dfm}
@@ -430,274 +451,6 @@ begin
 //  frmMain.StatusBar.SimpleText:=Application.Hint;
   frmMain.StatusBar.Panels[0].Text:=Application.Hint;
   frmMain.StatusBar.Panels[2].Text:=DateToStr(date);
-end;
-
-procedure TfrmMain.FormCreate(Sender: TObject);
-var
-  ws: integer;
-  Path, srvname: string;
-  UserName, Password: string;
-begin
-  ws:=0;
-  //начальные параметры окна
-  try
-    Application.OnMessage:=frmMain.AppMessage;
-    Application.OnHint:=ShowHint;
-
-    frmMain.Caption:='Адміністративно-запобіжні заходи';
-    INIAZZ:=TIniFile.Create(ExtractFilePath(Application.ExeName)+'AZZ.INI');
-    frmMain.Width:=INIAZZ.ReadInteger('Main','Width',Width);
-    frmMain.Height:=INIAZZ.ReadInteger('Main','Height',Height);
-    frmMain.Left:=INIAZZ.ReadInteger('Main','Left',Left);
-    frmMain.Top:=INIAZZ.ReadInteger('Main','Top',Top);
-    ws:=INIAZZ.ReadInteger('Main','WindowState',ws);
-    case ws of
-      0: frmMain.WindowState:=wsNormal;
-      1: frmMain.WindowState:=wsNormal;
-      2: frmMain.WindowState:=wsMaximized;
-    end;
-    Path:=INIAZZ.ReadString('DataBase','AliasName',Path);
-    srvname:=INIAZZ.ReadString('DataBase','ServerName',srvname);
-
-    if frmMain.dbAzz.Connected then frmMain.dbAzz.Connected:=false;
-    if frmMain.trAzz.Active then frmMain.trAzz.Active:=false;
-    frmMain.dbAzz.DatabaseName:=srvname+':'+path;
-    trAzz.Params.Clear;
-    trAzz.Params.Add('read_committed');
-    trAzz.Params.Add('rec_version');
-    trAzz.Params.Add('nowait');
-    UserName:=INIAZZ.ReadString('DataBase','UserName',UserName);
-    Password:=INIAZZ.ReadString('DataBase','Password',Password);
-    dbAzz.Params.Clear;
-    dbAzz.Params.Add('user_name='+UserName);
-    dbAzz.Params.Add('password='+Password);
-    INIAZZ.Free;
-
-    try //міграція міністерств
-      TMinistryMigration.Execute(
-        srvname + ':' + path,
-        UserName,
-        Password
-      );
-    except
-      on E: Exception do
-      begin
-        ShowMessage(
-          'Помилка ініціалізації бази даних:' +
-          #13#10 + E.Message
-        );
-        Application.Terminate;
-        Exit;
-      end;
-    end;
-
-    try //міграція рівнів СЕС
-      TRivenSesMigration.Execute(
-        srvname + ':' + path,
-        UserName,
-        Password
-      );
-    except
-      on E: Exception do
-      begin
-        ShowMessage(
-          'Помилка міграції RIVEN_SES:' +
-          #13#10 + E.Message
-        );
-
-        Application.Terminate;
-        Exit;
-      end;
-    end;
-
-    try
-  TTeritoryMigration.Execute(
-    srvname + ':' + path,
-    UserName,
-    Password
-  );
-except
-  on E: Exception do
-  begin
-    ShowMessage(
-      'Помилка міграції TERITORY:' +
-      #13#10 + E.Message
-    );
-
-    Application.Terminate;
-    Exit;
-  end;
-end;
-
-  finally
-    if not frmMain.IsFormOpen('frmLogOn') then frmLogOn:=TfrmLogOn.Create(Self);
-    frmLogOn.Show;
-    frmLogOn.FormStyle:=fsStayOnTop;
-    frmLogOn.BorderStyle:=bsDialog;
-    frmLogOn.Caption:='Підключення до ДБ';
-    frmLogOn.Position:=poMainFormCenter;
-    frmLogOn.edtServer.Text:=frmMain.dbAzz.DatabaseName;
-    frmLogOn.edtUser_Name.Text:='';
-    frmLogOn.edtPassword.Text:='';
-    frmMain.Enabled:=false;
-    frmLogOn.edtUser_Name.SetFocus;
-  end;
-  frmMain.cbMain.AutoSize:=true;
-  ShowMessage('доделать проверку пользователя и пароля');
-
-  if frmMain.IsFormOpen('frmFinansoviSankcii') then
-  begin
-    with frmMain do
-    begin
-      N13.Visible:=true;
-      mnZahodiFinansovi_SankciiNeVrucheni.Visible:=true;
-      mnZahodiFinansovi_SankciiNeSplacheni.Visible:=true;
-      mnZahodiFinansovi_SankciiOskarzheni.Visible:=true;
-      mnZahodiFinansovi_SankciiObjekt.Visible:=true;
-      mnZahodiFinansovi_SankciiObjektNazvaObjektu.Visible:=true;
-      mnZahodiFinansovi_SankciiObjektAdresaObjektu.Visible:=true;
-      mnZahodiFinansovi_SankciiSES.Visible:=true;
-      mnZahodiFinansovi_SankciiSESPIBPredstavnika.Visible:=true;
-      mnZahodiFinansovi_SankciiSESPosadaPredstavnika.Visible:=true;
-      mnZahodiFinansovi_SankciiTipProdukcii.Visible:=true;
-      mnZahodiFinansovi_SankciiRozdilT23F18.Visible:=true;
-    end;
-  end
-  else
-  begin
-    with frmMain do
-    begin
-      N13.Visible:=true;
-      mnZahodiFinansovi_SankciiNeVrucheni.Visible:=false;
-      mnZahodiFinansovi_SankciiNeSplacheni.Visible:=false;
-      mnZahodiFinansovi_SankciiOskarzheni.Visible:=false;
-      mnZahodiFinansovi_SankciiObjekt.Visible:=false;
-      mnZahodiFinansovi_SankciiObjektNazvaObjektu.Visible:=false;
-      mnZahodiFinansovi_SankciiObjektAdresaObjektu.Visible:=false;
-      mnZahodiFinansovi_SankciiSES.Visible:=false;
-      mnZahodiFinansovi_SankciiSESPIBPredstavnika.Visible:=false;
-      mnZahodiFinansovi_SankciiSESPosadaPredstavnika.Visible:=false;
-      mnZahodiFinansovi_SankciiTipProdukcii.Visible:=false;
-      mnZahodiFinansovi_SankciiRozdilT23F18.Visible:=false;
-    end;
-  end;
-
-  if frmMain.IsFormOpen('frmViluchennyZRealizacii') then
-  begin
-    with frmMain do
-    begin
-      mnVibir_Viluchenny_Choices.Visible:=true;
-      mnZahodiViluchenny_Z_RealizaciiNeVrucheni.Visible:=true;
-      mnZahodiViluchenny_Z_RealizaciiOskarzheni.Visible:=true;
-      mnZahodiViluchenny_Z_RealizaciiNazvaObjektu.Visible:=true;
-      mnZahodiViluchenny_Z_RealizaciiAdresaObjektu.Visible:=true;
-      mnZahodiViluchenny_Z_RealizaciiTipPostanovi.Visible:=true;
-      mnZahodiViluchenny_Z_RealizaciiPIBOsobiSES.Visible:=true;
-      mnZahodiViluchenny_Z_RealizaciiPosadaOsobiSES.Visible:=true;
-      mnZahodiViluchenny_Z_RealizaciiTipProdukcii.Visible:=true;
-      mnZahodiViluchenny_Z_RealizaciilRozdilT23F18.Visible:=true;
-    end;
-  end
-  else
-  begin
-    with frmMain do
-    begin
-      mnVibir_Viluchenny_Choices.Visible:=false;
-      mnZahodiViluchenny_Z_RealizaciiNeVrucheni.Visible:=false;
-      mnZahodiViluchenny_Z_RealizaciiOskarzheni.Visible:=false;
-      mnZahodiViluchenny_Z_RealizaciiNazvaObjektu.Visible:=false;
-      mnZahodiViluchenny_Z_RealizaciiAdresaObjektu.Visible:=false;
-      mnZahodiViluchenny_Z_RealizaciiTipPostanovi.Visible:=false;
-      mnZahodiViluchenny_Z_RealizaciiPIBOsobiSES.Visible:=false;
-      mnZahodiViluchenny_Z_RealizaciiPosadaOsobiSES.Visible:=false;
-      mnZahodiViluchenny_Z_RealizaciiTipProdukcii.Visible:=false;
-      mnZahodiViluchenny_Z_RealizaciilRozdilT23F18.Visible:=false;
-    end;
-  end;
-
-  if frmMain.IsFormOpen('frmAdminZapobizhZahodi') then
-  begin
-    with frmMain do
-    begin
-      mnAdminChoices.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiNeVrucheni.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiNeZnytiZKontrolu.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiOskarzheni.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiNePovidomleni.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiPovidomleni.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiOpechatani.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiNeVidnovleni.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiObmezhennyAsortimentu.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiNazvaObjektu.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiAdresaObjektu.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiPIBPredstavnikaSES.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiTipPostanovi.Visible:=true;
-      mnZahodiAdmin_Zapobizh_ZahodiRozdilT23F18.Visible:=true;
-    end;
-  end
-  else
-  begin
-    with frmMain do
-    begin
-      mnAdminChoices.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiNeVrucheni.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiNeZnytiZKontrolu.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiOskarzheni.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiNePovidomleni.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiPovidomleni.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiOpechatani.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiNeVidnovleni.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiObmezhennyAsortimentu.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiNazvaObjektu.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiAdresaObjektu.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiPIBPredstavnikaSES.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiTipPostanovi.Visible:=false;
-      mnZahodiAdmin_Zapobizh_ZahodiRozdilT23F18.Visible:=false;
-    end;
-  end;
-
-  if frmMain.IsFormOpen('frmShtrafi') then
-  begin
-    with frmMain do
-    begin
-      mnShtrafiChoices.Visible:=true;
-      mnZahodiShtrafiNeSplacheni.Visible:=true;
-      mnZahodiShtrafiNeVrucheni.Visible:=true;
-      mnZahodiShtrafiPeredaniDoVDVS.Visible:=true;
-      mnZahodiShtrafiPeredaniDoVDVSPeredani.Visible:=true;
-      mnZahodiShtrafiPeredaniDoVDVSSplacheni.Visible:=true;
-      mnZahodiShtrafiNePeredaniDoVDVS.Visible:=true;
-      mnZahodiShtrafiPrimusovoStygneni.Visible:=true;
-      mnZahodiShtrafiSkasovani.Visible:=true;
-      mnZahodiShtrafiSpivrobitnik.Visible:=true;
-      mnZahodiShtrafiTipShtrafu.Visible:=true;
-      mnZahodiShtrafiObjekt.Visible:=true;
-      mnZahodiShtrafiObjektAdresa.Visible:=true;
-      mnZahodiShtrafiObjektNazva.Visible:=true;
-      mnZahodiShtrafiRozdilT23F18.Visible:=true;
-    end;
-  end
-  else
-  begin
-    with frmMain do
-    begin
-      mnShtrafiChoices.Visible:=false;
-      mnZahodiShtrafiNeSplacheni.Visible:=false;
-      mnZahodiShtrafiNeVrucheni.Visible:=false;
-      mnZahodiShtrafiPeredaniDoVDVS.Visible:=false;
-      mnZahodiShtrafiPeredaniDoVDVSPeredani.Visible:=false;
-      mnZahodiShtrafiPeredaniDoVDVSSplacheni.Visible:=false;
-      mnZahodiShtrafiNePeredaniDoVDVS.Visible:=false;
-      mnZahodiShtrafiPrimusovoStygneni.Visible:=false;
-      mnZahodiShtrafiSkasovani.Visible:=false;
-      mnZahodiShtrafiSpivrobitnik.Visible:=false;
-      mnZahodiShtrafiTipShtrafu.Visible:=false;
-      mnZahodiShtrafiObjekt.Visible:=false;
-      mnZahodiShtrafiObjektAdresa.Visible:=false;
-      mnZahodiShtrafiObjektNazva.Visible:=false;
-      mnZahodiShtrafiRozdilT23F18.Visible:=false;
-    end;
-  end;
 end;
 
 procedure TfrmMain.FormClose(Sender: TObject; var Action: TCloseAction);
@@ -2194,6 +1947,323 @@ end;
 ================================================================================
 }
 
+procedure TfrmMain.FormCreate(Sender: TObject);
+var
+  ws: integer;
+  Path, srvname: string;
+  UserName, Password: string;
+begin
+  Teritory_Level:='';
+  Tertitory_LevelID:=0;
+  Teritory_Ministry:='';
+  Teritory_MinistryID:=0;
+  Teritory_Teritory:='';
+  Teritory_TeritoryID:=0;
+  Teritory_District:='';
+  Teritory_DistrictID:=0;
+
+  ws:=0;
+  //начальные параметры окна
+  try
+    Application.OnMessage:=frmMain.AppMessage;
+    Application.OnHint:=ShowHint;
+
+    frmMain.Caption:='Адміністративно-запобіжні заходи';
+    INIAZZ:=TIniFile.Create(ExtractFilePath(Application.ExeName)+'AZZ.INI');
+
+    frmMain.Width:=INIAZZ.ReadInteger('Main','Width',Width);
+    frmMain.Height:=INIAZZ.ReadInteger('Main','Height',Height);
+    frmMain.Left:=INIAZZ.ReadInteger('Main','Left',Left);
+    frmMain.Top:=INIAZZ.ReadInteger('Main','Top',Top);
+    ws:=INIAZZ.ReadInteger('Main','WindowState',ws);
+    case ws of
+      0: frmMain.WindowState:=wsNormal;
+      1: frmMain.WindowState:=wsNormal;
+      2: frmMain.WindowState:=wsMaximized;
+    end;
+    Path:=INIAZZ.ReadString('DataBase','AliasName',Path);
+    srvname:=INIAZZ.ReadString('DataBase','ServerName',srvname);
+
+    if frmMain.dbAzz.Connected then frmMain.dbAzz.Connected:=false;
+    if frmMain.trAzz.Active then frmMain.trAzz.Active:=false;
+    frmMain.dbAzz.DatabaseName:=srvname+':'+path;
+    trAzz.Params.Clear;
+    trAzz.Params.Add('read_committed');
+    trAzz.Params.Add('rec_version');
+    trAzz.Params.Add('nowait');
+    UserName:=INIAZZ.ReadString('DataBase','UserName',UserName);
+    Password:=INIAZZ.ReadString('DataBase','Password',Password);
+    dbAzz.Params.Clear;
+    dbAzz.Params.Add('user_name='+UserName);
+    dbAzz.Params.Add('password='+Password);
+
+    with TIBQuery.Create(Application) do
+    try
+      Database:=frmMain.dbAzz;
+      Tertitory_LevelID:=INIAZZ.ReadInteger('Teritory','Level',Tertitory_LevelID);
+      SQL.Clear;
+      SQL.Text:='select RIVEN from RIVEN_SES where KOD=:KOD';
+      ParamByName('KOD').AsInteger:=Tertitory_LevelID;
+      Open;
+      if not IsEmpty then
+        Teritory_Level:=FieldByName('RIVEN').AsString;
+
+      Teritory_MinistryID:=INIAZZ.ReadInteger('Teritory','Ministry',Teritory_MinistryID);
+      SQL.Clear;
+      SQL.Text:='select MINISTRY from MINISTRY where KOD=:KOD';
+      ParamByName('KOD').AsInteger:=Teritory_MinistryID;
+      Open;
+      if not IsEmpty then
+        Teritory_Ministry:=FieldByName('MINISTRY').AsString;
+
+      Teritory_TeritoryID:=INIAZZ.ReadInteger('Teritory','Teritory',Teritory_TeritoryID);
+      SQL.Clear;
+      SQL.Text:='select TERITORY from TERITORY where KOD=:KOD';
+      ParamByName('KOD').AsInteger:=Teritory_MinistryID;
+      Open;
+      if not IsEmpty then
+        Teritory_Teritory:=FieldByName('TERITORY').AsString;
+
+      Teritory_DistrictID:=INIAZZ.ReadInteger('Teritory','District',Teritory_DistrictID);
+      SQL.Clear;
+      SQL.Text:='select RAJON from RAJONI where KOD=:KOD';
+      ParamByName('KOD').AsInteger:=Teritory_MinistryID;
+      Open;
+      if not IsEmpty then
+        Teritory_District:=FieldByName('RAJON').AsString;
+    finally
+      free;
+    end;
+
+    INIAZZ.Free;
+
+    try //міграція міністерств
+      TMinistryMigration.Execute(
+        srvname + ':' + path,
+        UserName,
+        Password
+      );
+    except
+      on E: Exception do
+      begin
+        ShowMessage(
+          'Помилка ініціалізації бази даних:' +
+          #13#10 + E.Message
+        );
+        Application.Terminate;
+        Exit;
+      end;
+    end;
+
+    try //міграція рівнів СЕС
+      TRivenSesMigration.Execute(
+        srvname + ':' + path,
+        UserName,
+        Password
+      );
+    except
+      on E: Exception do
+      begin
+        ShowMessage(
+          'Помилка міграції RIVEN_SES:' +
+          #13#10 + E.Message
+        );
+
+        Application.Terminate;
+        Exit;
+      end;
+    end;
+
+    try //міграція територій
+      TTeritoryMigration.Execute(
+        srvname + ':' + path,
+        UserName,
+        Password
+      );
+    except
+      on E: Exception do
+      begin
+        ShowMessage(
+          'Помилка міграції TERITORY:' +
+          #13#10 + E.Message
+        );
+
+    Application.Terminate;
+    Exit;
+  end;
+end;
+
+  finally
+    if not frmMain.IsFormOpen('frmLogOn') then frmLogOn:=TfrmLogOn.Create(Self);
+    frmLogOn.Show;
+    frmLogOn.FormStyle:=fsStayOnTop;
+    frmLogOn.BorderStyle:=bsDialog;
+    frmLogOn.Caption:='Підключення до ДБ';
+    frmLogOn.Position:=poMainFormCenter;
+    frmLogOn.edtServer.Text:=frmMain.dbAzz.DatabaseName;
+    frmLogOn.edtUser_Name.Text:='';
+    frmLogOn.edtPassword.Text:='';
+    frmMain.Enabled:=false;
+    frmLogOn.edtUser_Name.SetFocus;
+  end;
+  frmMain.cbMain.AutoSize:=true;
+  ShowMessage('доделать проверку пользователя и пароля');
+
+  if frmMain.IsFormOpen('frmFinansoviSankcii') then
+  begin
+    with frmMain do
+    begin
+      N13.Visible:=true;
+      mnZahodiFinansovi_SankciiNeVrucheni.Visible:=true;
+      mnZahodiFinansovi_SankciiNeSplacheni.Visible:=true;
+      mnZahodiFinansovi_SankciiOskarzheni.Visible:=true;
+      mnZahodiFinansovi_SankciiObjekt.Visible:=true;
+      mnZahodiFinansovi_SankciiObjektNazvaObjektu.Visible:=true;
+      mnZahodiFinansovi_SankciiObjektAdresaObjektu.Visible:=true;
+      mnZahodiFinansovi_SankciiSES.Visible:=true;
+      mnZahodiFinansovi_SankciiSESPIBPredstavnika.Visible:=true;
+      mnZahodiFinansovi_SankciiSESPosadaPredstavnika.Visible:=true;
+      mnZahodiFinansovi_SankciiTipProdukcii.Visible:=true;
+      mnZahodiFinansovi_SankciiRozdilT23F18.Visible:=true;
+    end;
+  end
+  else
+  begin
+    with frmMain do
+    begin
+      N13.Visible:=true;
+      mnZahodiFinansovi_SankciiNeVrucheni.Visible:=false;
+      mnZahodiFinansovi_SankciiNeSplacheni.Visible:=false;
+      mnZahodiFinansovi_SankciiOskarzheni.Visible:=false;
+      mnZahodiFinansovi_SankciiObjekt.Visible:=false;
+      mnZahodiFinansovi_SankciiObjektNazvaObjektu.Visible:=false;
+      mnZahodiFinansovi_SankciiObjektAdresaObjektu.Visible:=false;
+      mnZahodiFinansovi_SankciiSES.Visible:=false;
+      mnZahodiFinansovi_SankciiSESPIBPredstavnika.Visible:=false;
+      mnZahodiFinansovi_SankciiSESPosadaPredstavnika.Visible:=false;
+      mnZahodiFinansovi_SankciiTipProdukcii.Visible:=false;
+      mnZahodiFinansovi_SankciiRozdilT23F18.Visible:=false;
+    end;
+  end;
+
+  if frmMain.IsFormOpen('frmViluchennyZRealizacii') then
+  begin
+    with frmMain do
+    begin
+      mnVibir_Viluchenny_Choices.Visible:=true;
+      mnZahodiViluchenny_Z_RealizaciiNeVrucheni.Visible:=true;
+      mnZahodiViluchenny_Z_RealizaciiOskarzheni.Visible:=true;
+      mnZahodiViluchenny_Z_RealizaciiNazvaObjektu.Visible:=true;
+      mnZahodiViluchenny_Z_RealizaciiAdresaObjektu.Visible:=true;
+      mnZahodiViluchenny_Z_RealizaciiTipPostanovi.Visible:=true;
+      mnZahodiViluchenny_Z_RealizaciiPIBOsobiSES.Visible:=true;
+      mnZahodiViluchenny_Z_RealizaciiPosadaOsobiSES.Visible:=true;
+      mnZahodiViluchenny_Z_RealizaciiTipProdukcii.Visible:=true;
+      mnZahodiViluchenny_Z_RealizaciilRozdilT23F18.Visible:=true;
+    end;
+  end
+  else
+  begin
+    with frmMain do
+    begin
+      mnVibir_Viluchenny_Choices.Visible:=false;
+      mnZahodiViluchenny_Z_RealizaciiNeVrucheni.Visible:=false;
+      mnZahodiViluchenny_Z_RealizaciiOskarzheni.Visible:=false;
+      mnZahodiViluchenny_Z_RealizaciiNazvaObjektu.Visible:=false;
+      mnZahodiViluchenny_Z_RealizaciiAdresaObjektu.Visible:=false;
+      mnZahodiViluchenny_Z_RealizaciiTipPostanovi.Visible:=false;
+      mnZahodiViluchenny_Z_RealizaciiPIBOsobiSES.Visible:=false;
+      mnZahodiViluchenny_Z_RealizaciiPosadaOsobiSES.Visible:=false;
+      mnZahodiViluchenny_Z_RealizaciiTipProdukcii.Visible:=false;
+      mnZahodiViluchenny_Z_RealizaciilRozdilT23F18.Visible:=false;
+    end;
+  end;
+
+  if frmMain.IsFormOpen('frmAdminZapobizhZahodi') then
+  begin
+    with frmMain do
+    begin
+      mnAdminChoices.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiNeVrucheni.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiNeZnytiZKontrolu.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiOskarzheni.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiNePovidomleni.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiPovidomleni.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiOpechatani.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiNeVidnovleni.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiObmezhennyAsortimentu.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiNazvaObjektu.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiAdresaObjektu.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiPIBPredstavnikaSES.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiTipPostanovi.Visible:=true;
+      mnZahodiAdmin_Zapobizh_ZahodiRozdilT23F18.Visible:=true;
+    end;
+  end
+  else
+  begin
+    with frmMain do
+    begin
+      mnAdminChoices.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiNeVrucheni.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiNeZnytiZKontrolu.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiOskarzheni.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiNePovidomleni.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiPovidomleni.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiOpechatani.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiNeVidnovleni.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiObmezhennyAsortimentu.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiNazvaObjektu.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiAdresaObjektu.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiPIBPredstavnikaSES.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiTipPostanovi.Visible:=false;
+      mnZahodiAdmin_Zapobizh_ZahodiRozdilT23F18.Visible:=false;
+    end;
+  end;
+
+  if frmMain.IsFormOpen('frmShtrafi') then
+  begin
+    with frmMain do
+    begin
+      mnShtrafiChoices.Visible:=true;
+      mnZahodiShtrafiNeSplacheni.Visible:=true;
+      mnZahodiShtrafiNeVrucheni.Visible:=true;
+      mnZahodiShtrafiPeredaniDoVDVS.Visible:=true;
+      mnZahodiShtrafiPeredaniDoVDVSPeredani.Visible:=true;
+      mnZahodiShtrafiPeredaniDoVDVSSplacheni.Visible:=true;
+      mnZahodiShtrafiNePeredaniDoVDVS.Visible:=true;
+      mnZahodiShtrafiPrimusovoStygneni.Visible:=true;
+      mnZahodiShtrafiSkasovani.Visible:=true;
+      mnZahodiShtrafiSpivrobitnik.Visible:=true;
+      mnZahodiShtrafiTipShtrafu.Visible:=true;
+      mnZahodiShtrafiObjekt.Visible:=true;
+      mnZahodiShtrafiObjektAdresa.Visible:=true;
+      mnZahodiShtrafiObjektNazva.Visible:=true;
+      mnZahodiShtrafiRozdilT23F18.Visible:=true;
+    end;
+  end
+  else
+  begin
+    with frmMain do
+    begin
+      mnShtrafiChoices.Visible:=false;
+      mnZahodiShtrafiNeSplacheni.Visible:=false;
+      mnZahodiShtrafiNeVrucheni.Visible:=false;
+      mnZahodiShtrafiPeredaniDoVDVS.Visible:=false;
+      mnZahodiShtrafiPeredaniDoVDVSPeredani.Visible:=false;
+      mnZahodiShtrafiPeredaniDoVDVSSplacheni.Visible:=false;
+      mnZahodiShtrafiNePeredaniDoVDVS.Visible:=false;
+      mnZahodiShtrafiPrimusovoStygneni.Visible:=false;
+      mnZahodiShtrafiSkasovani.Visible:=false;
+      mnZahodiShtrafiSpivrobitnik.Visible:=false;
+      mnZahodiShtrafiTipShtrafu.Visible:=false;
+      mnZahodiShtrafiObjekt.Visible:=false;
+      mnZahodiShtrafiObjektAdresa.Visible:=false;
+      mnZahodiShtrafiObjektNazva.Visible:=false;
+      mnZahodiShtrafiRozdilT23F18.Visible:=false;
+    end;
+  end;
+end;
+
 function GetMyVersion: string;
 type
   TVerInfo=packed record
@@ -2259,6 +2329,8 @@ begin
       TableName:='TERITORY';
       Caption:='Довідник територій';
       btSelect.Enabled:=false;
+      UpdateDictDropDownAction(Application);
+      cbDropDwn.Text:=frmMain.Teritory_Ministry;
       UpdateAction(application);
       Show;
     end;

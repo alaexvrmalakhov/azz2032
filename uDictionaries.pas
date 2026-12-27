@@ -124,6 +124,8 @@ begin
   btUpdate := nil;
   btClose := nil;
   dbg := nil;
+  dsDict:=nil;
+  qDict:=nil;
 
   inherited Destroy;
 end;
