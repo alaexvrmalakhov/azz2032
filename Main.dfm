@@ -341,6 +341,7 @@ object frmMain: TfrmMain
           Hint = #1044#1086#1074#1110#1076#1085#1080#1082#1080' '#1076#1083#1103' '#1074#1080#1079#1085#1072#1095#1077#1085#1085#1103' '#1090#1077#1088#1080#1090#1086#1088#1110#1111' '#1086#1073#1089#1083#1091#1075#1086#1074#1091#1074#1072#1085#1085#1103' '#1057#1045#1057
           object N9: TMenuItem
             Action = aMinistry
+            Enabled = False
           end
           object mnDovidnikiTeritoryTeritory_: TMenuItem
             Action = aTeritory

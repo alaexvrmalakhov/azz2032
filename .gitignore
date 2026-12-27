@@ -1,9 +1,11 @@
 *.dcu
+*.ddp
+*.zip
+*.dll
+*.exe
 azz.cfg
 azz.dof
 azz.dsk
 azz.exe
 azz.res
-*.ddp
-*.zip
-*.dll
+Unusable forms/*
