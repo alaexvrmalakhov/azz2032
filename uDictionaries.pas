@@ -3,7 +3,8 @@ unit uDictionaries;
 interface
 
 uses
-  Forms, ExtCtrls, StdCtrls, DBGrids, Controls, Classes, DB, IBQuery, uDictionariesEdit;
+  Forms, ExtCtrls, StdCtrls, DBGrids, Controls, Classes, DB, IBQuery,
+  uDictionariesEdit, uDictEdit2EdtFlds;
 
 type
   TDictionaries = class (TForm)
@@ -20,18 +21,22 @@ type
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormResize(Sender: TObject);
     procedure FormCloseAction(Sender: TObject);
-    procedure AddMinistry(Sender: TObject);
-    procedure EditMinistry(Sender: TObject);
-    procedure DeleteMinistry(Sender: TObject);
+    procedure AddAction(Sender: TObject);
+    procedure EditAction(Sender: TObject);
+    procedure DeleteAction(Sender: TObject);
     procedure UpdateAction(Sender: TObject);
+  private
+    FTableName: String;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
+    property TableName: string read FTableName write FTableName;
   end;
 
 var
   frmDictionariesEdit: TDictionariesEdit;
-  
+  frmDictionary2EditFlds: TDictionaryEdit2EditFields;
+
 implementation
 
 uses
@@ -40,6 +45,8 @@ uses
 constructor TDictionaries.Create(AOwner: TComponent);
 begin
   inherited CreateNew(AOwner);
+
+  TableName:='';
 
   OnClose:=FormClose;
   OnResize:=FormResize;
@@ -55,9 +62,9 @@ begin
   if btClose = nil then btClose:=TButton.Create(self);
   if dbg = nil then dbg:=TDBGrid.Create(self);
 
-  btAdd.OnClick:=AddMinistry;
-  btEdit.OnClick:=EditMinistry;
-  btDelete.OnClick:=DeleteMinistry;
+  btAdd.OnClick:=AddAction;
+  btEdit.OnClick:=EditAction;
+  btDelete.OnClick:=DeleteAction;
   btUpdate.OnClick:=UpdateAction;
   btClose.OnClick:=FormCloseAction;
 
@@ -109,6 +116,15 @@ end;
 
 destructor TDictionaries.Destroy;
 begin
+  pnl:= nil;
+  btAdd := nil;
+  btEdit := nil;
+  btDelete := nil;
+  btSelect := nil;
+  btUpdate := nil;
+  btClose := nil;
+  dbg := nil;
+
   inherited Destroy;
 end;
 
@@ -117,6 +133,9 @@ procedure TDictionaries.FormClose(Sender: TObject;
 begin
   if Sender = frmDictMinistry then
     frmDictMinistry := nil;
+
+  if Sender = frmDictRivniSES then
+    frmDictRivniSES := nil;
 
   Action := caFree;
 end;
@@ -210,46 +229,112 @@ begin
   self.Close;
 end;
 
-procedure TDictionaries.AddMinistry(Sender: TObject);
+procedure TDictionaries.AddAction(Sender: TObject);
 begin
-  if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
-  if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self);
-  frmDictionariesEdit.ShowModal;
+  if TableName = 'MINISTRY' then
+  begin
+    if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+    if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self);
+    frmDictionariesEdit.ShowModal;
+    exit;
+  end
+  else
+    if TableName = 'RIVEN_SES' then
+    begin
+      if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
+      if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
+      frmDictionary2EditFlds.ShowModal;
+      exit;
+    end;
 end;
 
-procedure TDictionaries.EditMinistry(Sender: TObject);
+procedure TDictionaries.EditAction(Sender: TObject);
 begin
-  if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
-  if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self);
-  frmDictionariesEdit.ShowModal;
+  if TableName = 'MINISTRY' then
+  begin
+    if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+    if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self);
+    frmDictionariesEdit.ShowModal;
+    exit;
+  end
+  else
+    if TableName = 'RIVEN_SES' then
+    begin
+      if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
+      if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
+      frmDictionary2EditFlds.ShowModal;
+      exit;
+    end;
 end;
 
-procedure TDictionaries.DeleteMinistry(Sender: TObject);
+procedure TDictionaries.DeleteAction(Sender: TObject);
 begin
-  if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
-  if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self);
-  frmDictionariesEdit.ShowModal;
+  if TableName = 'MINISTRY' then
+  begin
+    if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+    if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self);
+    frmDictionariesEdit.ShowModal;
+    exit;
+  end
+  else
+    if TableName = 'RIVEN_SES' then
+    begin
+      if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
+      if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
+      frmDictionary2EditFlds.ShowModal;
+      exit;
+    end;
 end;
 
 procedure TDictionaries.UpdateAction(Sender: TObject);
 begin
-  if qDict.Active then qDict.Active:=false;
-  with dbg do
+  if TableName = 'MINISTRY' then
   begin
-    Columns.Clear;
-    Columns.Add;
-    Columns[0].FieldName:='KOD';
-    Columns[0].Title.Caption:='Код';
-    Columns.Add;
-    Columns[1].FieldName:='MINISTRY';
-    Columns[1].Title.Caption:='Міністерство';
-  end;
+    if qDict.Active then qDict.Active:=false;
+    with dbg do
+    begin
+      Columns.Clear;
+      Columns.Add;
+      Columns[0].FieldName:='KOD';
+      Columns[0].Title.Caption:='Код';
+      Columns.Add;
+      Columns[1].FieldName:='MINISTRY';
+      Columns[1].Title.Caption:='Міністерство';
+    end;
 
-  with qDict do
+    with qDict do
+    begin
+      SQL.Clear;
+      SQL.Text:='select KOD, MINISTRY from MINISTRY order by MINISTRY';
+      Open;
+    end;
+  end
+  else
   begin
-    SQL.Clear;
-    SQL.Text:='select Kod, Ministry from MINISTRY order by MINISTRY';
-    Open;
+    if TableName = 'RIVEN_SES' then
+    begin
+      if qDict.Active then qDict.Active:=false;
+      with dbg do
+      begin
+        Columns.Clear;
+        Columns.Add;
+        Columns[0].FieldName:='KOD';
+        Columns[0].Title.Caption:='Код';
+        Columns.Add;
+        Columns[1].FieldName:='RIVEN';
+        Columns[1].Title.Caption:='Рівень СЕС';
+        Columns.Add;
+        Columns[2].FieldName:='DESCRIPTION';
+        Columns[2].Title.Caption:='Докладно';
+      end;
+
+      with qDict do
+      begin
+        SQL.Clear;
+        SQL.Text:='select KOD, RIVEN, DESCRIPTION from RIVEN_SES order by RIVEN';
+        Open;
+      end;
+    end
   end;
 end;
 

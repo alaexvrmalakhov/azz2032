@@ -1,6 +1,6 @@
 object frmMain: TfrmMain
-  Left = 1367
-  Top = 110
+  Left = 1403
+  Top = 112
   Width = 445
   Height = 167
   Caption = 'frmMain'
@@ -143,6 +143,10 @@ object frmMain: TfrmMain
           Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1084#1110#1085#1110#1089#1090#1077#1088#1089#1090#1074
           OnClick = mnDovidnikiTeritoryMinistry_Click
         end
+      end
+      object mnDovidnikiRivniSES: TMenuItem
+        Caption = #1056#1110#1074#1085#1110' '#1057#1045#1057
+        OnClick = mnDovidnikiRivniSESClick
       end
     end
     object mnVikna: TMenuItem

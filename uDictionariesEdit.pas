@@ -3,29 +3,29 @@ unit uDictionariesEdit;
 interface
 
 uses
-  Forms, Classes, StdCtrls, IBQuery, SysUtils, Graphics, Controls, DB;
+  Forms, Classes, StdCtrls, IBQuery, SysUtils, Graphics, Controls, DB, DBGrids;
 
 type
   TDictionariesEdit = class(TForm)
-  lbName: TLabel;
-  lbError: TLabel;
-  edName: TEdit;
-  btSave: TButton;
-  btCancel: TButton;
-private
-  procedure FormClose(Sender: TObject; var Action: TCloseAction);
-  procedure SaveAction(Sender: TObject);
-  procedure CancelAction(Sender: TObject);
-  procedure EditChanged(Sender: TObject);
-public
-  constructor Create(AOwner: TComponent); override;
-  Destructor Destroy; override;
-end;
+    lbName: TLabel;
+    lbError: TLabel;
+    edName: TEdit;
+    btSave: TButton;
+    btCancel: TButton;
+  private
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure SaveAction(Sender: TObject);
+    procedure CancelAction(Sender: TObject);
+    procedure EditChanged(Sender: TObject);
+  public
+    constructor Create(AOwner: TComponent); override;
+    Destructor Destroy; override;
+  end;
 
 implementation
 
 uses
-  Main, uDictionaries, DBGrids;
+  Main, uDictionaries;
 
 constructor TDictionariesEdit.Create(AOwner: TComponent);
 begin
@@ -120,6 +120,7 @@ begin
       AutoSize:=true;
       Left:=edName.Left;
       Top:=edName.Top+edName.Height;
+      exit;
     end;
   end;
   

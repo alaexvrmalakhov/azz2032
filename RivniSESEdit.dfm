@@ -1,6 +1,6 @@
 object frmRivniSESEdit: TfrmRivniSESEdit
-  Left = 399
-  Top = 113
+  Left = 543
+  Top = 109
   Width = 497
   Height = 217
   Caption = 'frmRivniSESEdit'
@@ -47,6 +47,7 @@ object frmRivniSESEdit: TfrmRivniSESEdit
     Top = 16
     Width = 121
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 0
     Text = 'edtRecord_ID'
   end
@@ -55,6 +56,7 @@ object frmRivniSESEdit: TfrmRivniSESEdit
     Top = 48
     Width = 121
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 1
     Text = 'edtKod'
   end
@@ -63,6 +65,7 @@ object frmRivniSESEdit: TfrmRivniSESEdit
     Top = 80
     Width = 397
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 2
     Text = 'edtRiven'
   end
@@ -71,6 +74,7 @@ object frmRivniSESEdit: TfrmRivniSESEdit
     Top = 112
     Width = 401
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 3
     Text = 'edtDescription'
   end
@@ -111,8 +115,6 @@ object frmRivniSESEdit: TfrmRivniSESEdit
   object qRivniSESEdit: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 304
     Top = 20
   end

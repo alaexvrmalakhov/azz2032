@@ -1,6 +1,6 @@
 object frmRivniSES: TfrmRivniSES
-  Left = 412
-  Top = 112
+  Left = 1034
+  Top = 109
   Width = 377
   Height = 212
   Caption = 'frmRivniSES'
@@ -76,7 +76,7 @@ object frmRivniSES: TfrmRivniSES
   object DBGrid1: TDBGrid
     Left = 4
     Top = 8
-    Width = 133
+    Width = 257
     Height = 120
     DataSource = dsRivniSES
     ImeName = 'Ukrainian'
@@ -108,8 +108,8 @@ object frmRivniSES: TfrmRivniSES
       end>
   end
   object alRivniSES: TActionList
-    Left = 160
-    Top = 12
+    Left = 156
+    Top = 36
     object aAdd: TAction
       Caption = #1044#1086#1076#1072#1090#1080
       ShortCut = 45
@@ -142,8 +142,8 @@ object frmRivniSES: TfrmRivniSES
     end
   end
   object mnRivniSES: TPopupMenu
-    Left = 200
-    Top = 16
+    Left = 208
+    Top = 36
     object N1: TMenuItem
       Action = aAdd
     end

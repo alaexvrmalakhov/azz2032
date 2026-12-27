@@ -15,8 +15,8 @@ interface
 uses
   Forms, OleServer, {Word2000, }IBDatabase, DB, StdActns, Classes, ActnList,
   IBServices, Menus, Controls, ComCtrls, Windows, INIFiles, Messages, SysUtils,
-  Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls, WordXP, 
-  uDictionaries, uMinistryMigration, IBQuery;
+  Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls, WordXP, IBQuery,
+  uDictionaries, uMinistryMigration, uRivenSesMigration;
 //, StdCtrls;
 //  , IBCustomDataSet, IBQuery, Graphics, DateUtils, Variants, IBSQL,
 //  , Gauges, DBTables, DBCtrls, ShellApi, ToolWin,
@@ -254,6 +254,7 @@ type
     mnDovidniki: TMenuItem;
     mnDovidnikiTeritory: TMenuItem;
     N9: TMenuItem;
+    mnDovidnikiRivniSES: TMenuItem;
     procedure ReadInit;
     procedure SaveInit;
     function IsFormOpen(const FormName : string): Boolean;
@@ -316,6 +317,7 @@ type
     procedure aReportsExecute(Sender: TObject);
     procedure aRozdiliInicializaciiExecute(Sender: TObject);
     procedure mnDovidnikiTeritoryMinistry_Click(Sender: TObject);
+    procedure mnDovidnikiRivniSESClick(Sender: TObject);
   private
     FIBSecurityService: TIBSecurityService;
 //    frmDictMinistry: TDictionaries;
@@ -331,7 +333,8 @@ var
   frmMain: TfrmMain;
   INIAZZ: TIniFile;
 
-  frmDictMinistry: TDictionaries;
+  frmDictMinistry: TDictionaries; //довідник міністерств
+  frmDictRivniSES: TDictionaries; //довідник рівнів СЕС
   
 function GetMyVersion:string;
 
@@ -490,7 +493,7 @@ begin
     dbAzz.Params.Add('password='+Password);
     INIAZZ.Free;
 
-    try
+    try //міграція міністерств
       TMinistryMigration.Execute(
         srvname + ':' + path,
         UserName,
@@ -507,7 +510,26 @@ begin
         Exit;
       end;
     end;
-    
+
+    try
+      TRivenSesMigration.Execute(
+        srvname + ':' + path,
+        UserName,
+        Password
+      );
+    except
+      on E: Exception do
+      begin
+        ShowMessage(
+          'Помилка міграції RIVEN_SES:' +
+          #13#10 + E.Message
+        );
+
+        Application.Terminate;
+        Exit;
+      end;
+    end;
+
   finally
     if not frmMain.IsFormOpen('frmLogOn') then frmLogOn:=TfrmLogOn.Create(Self);
     frmLogOn.Show;
@@ -2176,6 +2198,7 @@ begin
     frmDictMinistry:=TDictionaries.Create(Application);
     with frmDictMinistry do
     begin
+      TableName:='MINISTRY';
       Caption:='Довідник міністерств';
       btSelect.Enabled:=false;
       UpdateAction(application);
@@ -2193,6 +2216,22 @@ begin
   frmMinistry.qMinistry.Last;
   frmMinistry.qMinistry.First;
 }
+end;
+
+procedure TfrmMain.mnDovidnikiRivniSESClick(Sender: TObject);
+begin
+  if frmDictRivniSES=nil then
+  begin
+    frmDictRivniSES:=TDictionaries.Create(Application);
+    with frmDictRivniSES do
+    begin
+      TableName:='RIVEN_SES';
+      Caption:='Довідник рівнів СЕС';
+      btSelect.Enabled:=false;
+      UpdateAction(application);
+      Show;
+    end;
+  end;
 end;
 
 end.

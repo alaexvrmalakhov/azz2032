@@ -111,7 +111,9 @@ uses
   uDatabase in 'uDatabase.pas',
   uDictionaries in 'uDictionaries.pas',
   uMinistryMigration in 'uMinistryMigration.pas',
-  uDictionariesEdit in 'uDictionariesEdit.pas';
+  uDictionariesEdit in 'uDictionariesEdit.pas',
+  uRivenSesMigration in 'uRivenSesMigration.pas',
+  uDictEdit2EdtFlds in 'uDictEdit2EdtFlds.pas';
 
 {$R *.res}
 
