@@ -3,6 +3,8 @@
 *.zip
 *.dll
 *.exe
+*.gdb
+*.GDB
 azz.cfg
 azz.dof
 azz.dsk
