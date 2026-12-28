@@ -1,5 +1,5 @@
 object frmTeritory: TfrmTeritory
-  Left = 1052
+  Left = 1121
   Top = 105
   Width = 360
   Height = 254

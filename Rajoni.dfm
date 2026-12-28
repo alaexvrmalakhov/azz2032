@@ -1,6 +1,6 @@
 object frmRajoni: TfrmRajoni
-  Left = 192
-  Top = 113
+  Left = 1022
+  Top = 105
   Width = 386
   Height = 257
   Caption = 'frmRajoni'
@@ -25,6 +25,7 @@ object frmRajoni: TfrmRajoni
     Width = 157
     Height = 97
     DataSource = dsDistrict
+    ImeName = 'Ukrainian'
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
     TabOrder = 0
     TitleFont.Charset = DEFAULT_CHARSET
@@ -50,10 +51,11 @@ object frmRajoni: TfrmRajoni
     Left = 303
     Top = 21
     Width = 75
-    Height = 202
+    Height = 205
     Align = alRight
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 1
     object btnDodati: TButton
       Left = 0
@@ -112,12 +114,14 @@ object frmRajoni: TfrmRajoni
     Align = alTop
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 2
     object cbMinistry: TComboBox
       Left = 0
       Top = 0
       Width = 145
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 0
       Text = 'cbMinistry'
@@ -128,6 +132,7 @@ object frmRajoni: TfrmRajoni
       Top = 0
       Width = 145
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 1
       Text = 'cbTeritory'
@@ -205,8 +210,6 @@ object frmRajoni: TfrmRajoni
   object qTeritory: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 60
     Top = 148
   end
@@ -218,8 +221,6 @@ object frmRajoni: TfrmRajoni
   object qDistrict: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 192
     Top = 148
   end

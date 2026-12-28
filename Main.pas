@@ -256,6 +256,7 @@ type
     N9: TMenuItem;
     mnDovidnikiRivniSES: TMenuItem;
     mnDovidnikiTeritoryTeritory: TMenuItem;
+    mnDovidnikiTeritoryRajoni: TMenuItem;
     procedure ReadInit;
     procedure SaveInit;
     function IsFormOpen(const FormName : string): Boolean;
@@ -320,6 +321,7 @@ type
     procedure mnDovidnikiTeritoryMinistry_Click(Sender: TObject);
     procedure mnDovidnikiRivniSESClick(Sender: TObject);
     procedure mnDovidnikiTeritoryTeritoryClick(Sender: TObject);
+    procedure mnDovidnikiTeritoryRajoniClick(Sender: TObject);
   private
     FIBSecurityService: TIBSecurityService;
 
@@ -2335,6 +2337,38 @@ begin
       Show;
     end;
   end;
+end;
+
+procedure TfrmMain.mnDovidnikiTeritoryRajoniClick(Sender: TObject);
+begin
+{
+  if frmDictTeritory=nil then
+  begin
+    frmDictTeritory:=TDictDropDownFilter.Create(Application);
+    with frmDictTeritory do
+    begin
+      TableName:='TERITORY';
+      Caption:='Довідник територій';
+      btSelect.Enabled:=false;
+      UpdateDictDropDownAction(Application);
+      cbDropDwn.Text:=frmMain.Teritory_Ministry;
+      UpdateAction(application);
+      Show;
+    end;
+  end;
+}
+{
+  if not frmMain.IsFormOpen('frmRajoni') then frmRajoni:=TfrmRajoni.Create(self);
+  frmRajoni.Show;
+  frmRajoni.FormStyle:=fsMDIChild;
+  frmRajoni.Caption:='Довідник районів';
+  frmRajoni.DBGrid1.Align:=alClient;
+  frmRajoni.aChoice.Enabled:=false;
+  frmRajoni.aTeritoryUpdateExecute(sender);
+  frmRajoni.aUpdateExecute(sender);
+  frmRajoni.qDistrict.Last;
+  frmRajoni.qDistrict.First;
+}
 end;
 
 end.

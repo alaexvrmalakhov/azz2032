@@ -3,7 +3,8 @@ unit uDict1DropDownFilter;
 interface
 
 uses
-  Forms, ExtCtrls, StdCtrls, DBGrids, Controls, Classes, DB, IBQuery; //,
+  Forms, ExtCtrls, StdCtrls, DBGrids, Controls, Classes, DB, IBQuery, IBCustomDataSet,
+  uDictEditDropDwnAndEdit; //,
 //  uDictionariesEdit, uDictEdit2EdtFlds;
 
 type
@@ -36,14 +37,15 @@ type
     property TableName: string read FTableName write FTableName;
   end;
 
-//var
+var
+  frmDictTeritoryEdit: TDictionaryEditDropDownAndEditFields;
 //  frmDictionariesEdit: TDictionariesEdit;
 //  frmDictionary2EditFlds: TDictionaryEdit2EditFields;
 
 implementation
 
 uses
-  Main, IBCustomDataSet;
+  Main;
 
 constructor TDictDropDownFilter.Create(AOwner: TComponent);
 begin
@@ -270,73 +272,42 @@ end;
 
 procedure TDictDropDownFilter.AddAction(Sender: TObject);
 begin
-{
-  if TableName = 'MINISTRY' then
+  if TableName = 'TERITORY' then
   begin
-    if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
-    if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self);
-    frmDictionariesEdit.ShowModal;
+    if frmDictTeritoryEdit <> nil then frmDictTeritoryEdit:=nil;
+    if frmDictTeritoryEdit = nil then frmDictTeritoryEdit:=TDictionaryEditDropDownAndEditFields.Create(self,'MINISTRY');
+    frmDictTeritoryEdit.ShowModal;
     exit;
-  end
-  else
-    if TableName = 'RIVEN_SES' then
-    begin
-      if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
-      if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
-      frmDictionary2EditFlds.ShowModal;
-      exit;
-    end;
-}
+  end;
 end;
 
 procedure TDictDropDownFilter.EditAction(Sender: TObject);
 begin
-{
-  if TableName = 'MINISTRY' then
+  if TableName = 'TERITORY' then
   begin
-    if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
-    if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self);
-    frmDictionariesEdit.ShowModal;
+    if frmDictTeritoryEdit <> nil then frmDictTeritoryEdit:=nil;
+    if frmDictTeritoryEdit = nil then frmDictTeritoryEdit:=TDictionaryEditDropDownAndEditFields.Create(self,'MINISTRY');
+    frmDictTeritoryEdit.ShowModal;
     exit;
-  end
-  else
-    if TableName = 'RIVEN_SES' then
-    begin
-      if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
-      if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
-      frmDictionary2EditFlds.ShowModal;
-      exit;
-    end;
-}
+  end;
 end;
 
 procedure TDictDropDownFilter.DeleteAction(Sender: TObject);
 begin
-{
-  if TableName = 'MINISTRY' then
+  if TableName = 'TERITORY' then
   begin
-    if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
-    if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self);
-    frmDictionariesEdit.ShowModal;
+    if frmDictTeritoryEdit <> nil then frmDictTeritoryEdit:=nil;
+    if frmDictTeritoryEdit = nil then frmDictTeritoryEdit:=TDictionaryEditDropDownAndEditFields.Create(self,'MINISTRY');
+    frmDictTeritoryEdit.ShowModal;
     exit;
-  end
-  else
-    if TableName = 'RIVEN_SES' then
-    begin
-      if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
-      if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
-      frmDictionary2EditFlds.ShowModal;
-      exit;
-    end;
-}
+  end;
 end;
 
 procedure TDictDropDownFilter.UpdateAction(Sender: TObject);
 begin
   if TableName = 'TERITORY' then
   begin
-//    UpdateDictDropDownAction(self);
-    
+
     if qDict.Active then qDict.Active:=false;
     with dbg do
     begin
@@ -354,7 +325,7 @@ begin
       SQL.Clear;
       SQL.Text:='';
       SQL.Text:=SQL.Text + 'select';
-      SQL.Text:=SQL.Text + '  t.KOD, t.MINISTRY, m.MINISTRY, t.TERITORY';
+      SQL.Text:=SQL.Text + '  t.KOD as KOD, t.MINISTRY as KOD_MINISTRY, m.MINISTRY as MINISTRY, t.TERITORY';
       SQL.Text:=SQL.Text + 'from';
       SQL.Text:=SQL.Text + '  TERITORY t';
       SQL.Text:=SQL.Text + 'right join MINISTRY m on m.KOD = t.MINISTRY';
@@ -362,7 +333,6 @@ begin
       SQL.Text:=SQL.Text + '  m.MINISTRY=:MINISTRY';
       SQL.Text:=SQL.Text + 'order by';
       SQL.Text:=SQL.Text + '  t.TERITORY';
-//        'select KOD, MINISTRY, TERITORY from TERITORY where MINISTRY=:MINISTRY order by TERITORY';
       ParamByName('MINISTRY').AsString:=cbDropDwn.Text;
       Open;
     end;
@@ -440,7 +410,6 @@ begin
         cbDropDwn.Items.Add(q.FieldByName('MINISTRY').AsString);
         q.Next;
       end;
-//      cbDropDwn.Text:=frmMain.Teritory_Ministry;
     finally
       q.Free;
     end;

@@ -96,6 +96,10 @@ object frmMain: TfrmMain
           Caption = #1058#1077#1088#1080#1090#1086#1088#1110#1103
           OnClick = mnDovidnikiTeritoryTeritoryClick
         end
+        object mnDovidnikiTeritoryRajoni: TMenuItem
+          Caption = #1056#1072#1081#1086#1085#1080
+          OnClick = mnDovidnikiTeritoryRajoniClick
+        end
       end
       object mnDovidnikiRivniSES: TMenuItem
         Caption = #1056#1110#1074#1085#1110' '#1057#1045#1057
@@ -353,6 +357,7 @@ object frmMain: TfrmMain
           end
           object mnDovidnikiTeritoryTeritory_: TMenuItem
             Action = aTeritory
+            Enabled = False
           end
           object mnDovidnikiTeritoryRajoni_: TMenuItem
             Action = aDistrict

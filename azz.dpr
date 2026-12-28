@@ -115,7 +115,9 @@ uses
   uRivenSesMigration in 'uRivenSesMigration.pas',
   uDictEdit2EdtFlds in 'uDictEdit2EdtFlds.pas',
   uDict1DropDownFilter in 'uDict1DropDownFilter.pas',
-  uTeritoryMigration in 'uTeritoryMigration.pas';
+  uTeritoryMigration in 'uTeritoryMigration.pas',
+  uDictEditDropDwnAndEdit in 'uDictEditDropDwnAndEdit.pas',
+  uDict2DropDownFilter in 'uDict2DropDownFilter.pas';
 
 {$R *.res}
 
