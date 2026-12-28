@@ -117,7 +117,8 @@ uses
   uDict1DropDownFilter in 'uDict1DropDownFilter.pas',
   uTeritoryMigration in 'uTeritoryMigration.pas',
   uDictEditDropDwnAndEdit in 'uDictEditDropDwnAndEdit.pas',
-  uDict2DropDownFilter in 'uDict2DropDownFilter.pas';
+  uDict2DropDownFilter in 'uDict2DropDownFilter.pas',
+  uRajoniMigration in 'uRajoniMigration.pas';
 
 {$R *.res}
 

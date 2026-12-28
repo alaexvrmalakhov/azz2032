@@ -16,7 +16,8 @@ uses
   Forms, OleServer, {Word2000, }IBDatabase, DB, StdActns, Classes, ActnList,
   IBServices, Menus, Controls, ComCtrls, Windows, INIFiles, Messages, SysUtils,
   Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls, WordXP, IBQuery,
-  uDictionaries, uMinistryMigration, uRivenSesMigration, uTeritoryMigration, uDict1DropDownFilter;
+  uDictionaries, uMinistryMigration, uRivenSesMigration, uTeritoryMigration, uDict1DropDownFilter,
+  uDict2DropDownFilter, uRajoniMigration;
 //, StdCtrls;
 //  , IBCustomDataSet, IBQuery, Graphics, DateUtils, Variants, IBSQL,
 //  , Gauges, DBTables, DBCtrls, ShellApi, ToolWin,
@@ -360,6 +361,7 @@ var
   frmDictMinistry: TDictionaries; //довідник міністерств
   frmDictTeritory: TDictDropDownFilter; //довідник територій
   frmDictRivniSES: TDictionaries; //довідник рівнів СЕС
+  frmDictRajoni: TDict2DropDownFilter; //довіднин районів
   
 function GetMyVersion:string;
 
@@ -2090,10 +2092,30 @@ begin
           #13#10 + E.Message
         );
 
-    Application.Terminate;
-    Exit;
-  end;
-end;
+        Application.Terminate;
+        Exit;
+      end;
+    end;
+
+    try //міграція районів
+      TRajoniMigration.Execute(
+        srvname + ':' + path,
+        UserName,
+        Password
+      );
+
+    except
+      on E: Exception do
+      begin
+        ShowMessage(
+          'Помилка міграції RAJONI:' +
+          #13#10 + E.Message
+        );
+
+        Application.Terminate;
+        Exit;
+      end;
+    end;
 
   finally
     if not frmMain.IsFormOpen('frmLogOn') then frmLogOn:=TfrmLogOn.Create(Self);
@@ -2341,14 +2363,13 @@ end;
 
 procedure TfrmMain.mnDovidnikiTeritoryRajoniClick(Sender: TObject);
 begin
-{
-  if frmDictTeritory=nil then
+  if frmDictRajoni=nil then
   begin
-    frmDictTeritory:=TDictDropDownFilter.Create(Application);
-    with frmDictTeritory do
+    frmDictRajoni:=TDict2DropDownFilter.Create(Application);
+    with frmDictRajoni do
     begin
-      TableName:='TERITORY';
-      Caption:='Довідник територій';
+      TableName:='RAJONI';
+      Caption:='Довідник районів';
       btSelect.Enabled:=false;
       UpdateDictDropDownAction(Application);
       cbDropDwn.Text:=frmMain.Teritory_Ministry;
@@ -2356,19 +2377,6 @@ begin
       Show;
     end;
   end;
-}
-{
-  if not frmMain.IsFormOpen('frmRajoni') then frmRajoni:=TfrmRajoni.Create(self);
-  frmRajoni.Show;
-  frmRajoni.FormStyle:=fsMDIChild;
-  frmRajoni.Caption:='Довідник районів';
-  frmRajoni.DBGrid1.Align:=alClient;
-  frmRajoni.aChoice.Enabled:=false;
-  frmRajoni.aTeritoryUpdateExecute(sender);
-  frmRajoni.aUpdateExecute(sender);
-  frmRajoni.qDistrict.Last;
-  frmRajoni.qDistrict.First;
-}
 end;
 
 end.
