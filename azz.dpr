@@ -108,12 +108,10 @@ uses
   Initialize in 'Initialize.pas' {frmInitialize},
   InitializeEdit in 'InitializeEdit.pas' {frmInitializeEdit},
   splash in 'splash.pas' {frmSplash},
-  uDatabase in 'uDatabase.pas',
   uDictionaries in 'uDictionaries.pas',
   uMinistryMigration in 'uMinistryMigration.pas',
   uDictionariesEdit in 'uDictionariesEdit.pas',
   uRivenSesMigration in 'uRivenSesMigration.pas',
-  uDictEdit2EdtFlds in 'uDictEdit2EdtFlds.pas',
   uTeritoryMigration in 'uTeritoryMigration.pas',
   uRajoniMigration in 'uRajoniMigration.pas';
 

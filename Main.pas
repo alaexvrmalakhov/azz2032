@@ -359,11 +359,10 @@ var
   frmMain: TfrmMain;
   INIAZZ: TIniFile;
 
-//  frmDictionary: TDictionaries; //довідник міністерст
   frmDictMinistry: TDictionaries; //довідник міністерств
   frmDictTeritory: TDictionaries; //довідник територій
-//  frmDictTeritory: TDictDropDownFilter; //довідник територій
 //  frmDictRajoni: TDict2DropDownFilter; //довіднин районів
+  frmDictRajoni: TDictionaries; //довіднин районів
   frmDictRivniSES: TDictionaries; //довідник рівнів СЕС
 
 function GetMyVersion:string;
@@ -2338,42 +2337,19 @@ begin
       Show;
     end;
   end;
-{
-  if frmDictTeritory=nil then
-  begin
-    frmDictTeritory:=TDictDropDownFilter.Create(Application);
-    with frmDictTeritory do
-    begin
-      TableName:='TERITORY';
-      Caption:='Довідник територій';
-      btSelect.Enabled:=false;
-      UpdateDictDropDownAction(Application);
-      cbDropDwn.Text:=frmMain.Teritory_Ministry;
-      UpdateAction(application);
-      Show;
-    end;
-  end;
-}
-end;
-
-procedure TfrmMain.mnDovidnikiRivniSESClick(Sender: TObject);
-begin
-  if frmDictRivniSES=nil then
-  begin
-    frmDictRivniSES:=TDictionaries.Create(Application, 'RIVEN_SES');
-    with frmDictRivniSES do
-    begin
-      TableName:='RIVEN_SES';
-      Caption:='Довідник рівнів СЕС';
-      btSelect.Enabled:=false;
-      UpdateAction(application);
-      Show;
-    end;
-  end;
 end;
 
 procedure TfrmMain.mnDovidnikiTeritoryRajoniClick(Sender: TObject);
 begin
+  if frmDictRajoni=nil then
+  begin
+    frmDictRajoni:=TDictionaries.Create(Application, 'RAJONI');
+    with frmDictRajoni do
+    begin
+      btSelect.Enabled:=false;
+      Show;
+    end;
+  end;
 {
   if frmDictRajoni=nil then
   begin
@@ -2391,6 +2367,31 @@ begin
     end;
   end;
 }
+{
+  if not frmMain.IsFormOpen('frmRajoni') then frmRajoni:=TfrmRajoni.Create(self);
+  frmRajoni.Show;
+  frmRajoni.FormStyle:=fsMDIChild;
+  frmRajoni.Caption:='Довідник районів';
+  frmRajoni.DBGrid1.Align:=alClient;
+  frmRajoni.aChoice.Enabled:=false;
+  frmRajoni.aTeritoryUpdateExecute(sender);
+  frmRajoni.aUpdateExecute(sender);
+  frmRajoni.qDistrict.Last;
+  frmRajoni.qDistrict.First;
+}
+end;
+
+procedure TfrmMain.mnDovidnikiRivniSESClick(Sender: TObject);
+begin
+  if frmDictTeritory=nil then
+  begin
+    frmDictRivniSES:=TDictionaries.Create(Application, 'RIVEN_SES');
+    with frmDictRivniSES do
+    begin
+      btSelect.Enabled:=false;
+      Show;
+    end;
+  end;
 end;
 
 end.

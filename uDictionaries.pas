@@ -4,7 +4,7 @@ interface
 
 uses
   Forms, ExtCtrls, StdCtrls, DBGrids, Controls, Classes, DB, IBQuery, IBDatabase,
-  uDictionariesEdit, uDictEdit2EdtFlds;
+  uDictionariesEdit;
 
 type
   TDictionaries = class (TForm)
@@ -33,8 +33,10 @@ type
 
     procedure CreateMinistryForm;
     procedure CreateTeritoryForm;
+    procedure CreateRivniSESForm;
     procedure UpdateMinistryAction;
     procedure UpdateTeritoryAction;
+    procedure UpdateRivniSESAction;
     procedure UpdateTeritoryDropDownAction;
   public
     constructor Create(AOwner: TComponent; ATableName: String);
@@ -45,7 +47,6 @@ type
 
 var
   frmDictionariesEdit: TDictionariesEdit;
-  frmDictionary2EditFlds: TDictionaryEdit2EditFields;
 
 implementation
 
@@ -82,6 +83,12 @@ begin
   Self.UpdateDictDropDownAction(self);
   Self.cbDropDwn.Text:=frmMain.Teritory_Ministry;
 
+  Self.UpdateAction(self);
+end;
+
+procedure TDictionaries.CreateRivniSESForm;
+begin
+  Self.Caption:='Довідник рівнів СЕС';
   Self.UpdateAction(self);
 end;
 
@@ -135,6 +142,31 @@ begin
     SQL.Text:=SQL.Text + 'order by';
     SQL.Text:=SQL.Text + '  t.TERITORY';
     ParamByName('MINISTRY').AsString:=cbDropDwn.Text;
+    Open;
+  end;
+end;
+
+procedure TDictionaries.UpdateRivniSESAction;
+begin
+  if qDict.Active then qDict.Active:=false;
+  with dbg do
+  begin
+    Columns.Clear;
+    Columns.Add;
+    Columns[0].FieldName:='KOD';
+    Columns[0].Title.Caption:='Код';
+    Columns.Add;
+    Columns[1].FieldName:='RIVEN';
+    Columns[1].Title.Caption:='Рівень СЕС';
+    Columns.Add;
+    Columns[2].FieldName:='DESCRIPTION';
+    Columns[2].Title.Caption:='Докладно';
+  end;
+
+  with qDict do
+  begin
+    SQL.Clear;
+    SQL.Text:='select KOD, RIVEN, DESCRIPTION from RIVEN_SES order by RIVEN';
     Open;
   end;
 end;
@@ -229,7 +261,13 @@ begin
 
   if Self.TableName = 'MINISTRY' then CreateMinistryForm
   else
-    if Self.TableName = 'TERITORY' then CreateTeritoryForm;
+    if Self.TableName = 'TERITORY' then CreateTeritoryForm
+    else
+      if Self.TableName = 'RIVEN_SES' then CreateRivniSESForm
+      else
+        if Self.TableName = 'RAJONI' then
+begin
+end;
 
   Self.FormResize(self);
 
@@ -298,7 +336,7 @@ begin
       Width:=101;
       Height:=25;
       Left:=self.ClientWidth - Width - 4;
-      if Self.TableName = 'MINISTRY' then
+      if (Self.TableName = 'MINISTRY') or (Self.TableName = 'RIVEN_SES') then
         Top:=4
       else
         if Self.TableName = 'TERITORY' then
@@ -347,7 +385,7 @@ begin
       Width:=101;
       Height:=25;
       Left:=self.ClientWidth - Width - 4;
-      if Self.TableName = 'MINISTRY' then
+      if (Self.TableName = 'MINISTRY') or (Self.TableName = 'RIVEN_SES') then
         Top:=self.ClientHeight - Height - 4
       else
         if Self.TableName = 'TERITORY' then
@@ -359,7 +397,7 @@ begin
     begin
       Left:=4;
       Width:=btAdd.Left - 8;
-      if Self.TableName = 'MINISTRY' then
+      if (Self.TableName = 'MINISTRY') or (Self.TableName = 'RIVEN_SES') then
       begin
         Top:=4;
         Height:=self.ClientHeight-8;
@@ -396,20 +434,21 @@ begin
       frmDictionariesEdit.TableName:=TableName;
       frmDictionariesEdit.ShowModal;
       exit;
-{
-      if frmDictTeritoryEdit <> nil then frmDictTeritoryEdit:=nil;
-      if frmDictTeritoryEdit = nil then frmDictTeritoryEdit:=TDictionaryEditDropDownAndEditFields.Create(self,'MINISTRY');
-      frmDictTeritoryEdit.ShowModal;
-      exit;
-}
     end
     else
       if TableName = 'RIVEN_SES' then
       begin
+        if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+        if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
+        frmDictionariesEdit.TableName:=TableName;
+        frmDictionariesEdit.ShowModal;
+        exit;
+{
         if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
         if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
         frmDictionary2EditFlds.ShowModal;
         exit;
+}
       end;
 end;
 
@@ -429,20 +468,20 @@ begin
       if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
       frmDictionariesEdit.ShowModal;
       exit;
-{
-      if frmDictTeritoryEdit <> nil then frmDictTeritoryEdit:=nil;
-      if frmDictTeritoryEdit = nil then frmDictTeritoryEdit:=TDictionaryEditDropDownAndEditFields.Create(self,'MINISTRY');
-      frmDictTeritoryEdit.ShowModal;
-      exit;
-}
     end
     else
       if TableName = 'RIVEN_SES' then
       begin
+        if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+        if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
+        frmDictionariesEdit.ShowModal;
+        exit;
+{
         if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
         if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
         frmDictionary2EditFlds.ShowModal;
         exit;
+}
       end;
 end;
 
@@ -462,20 +501,20 @@ begin
       if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, false);
       frmDictionariesEdit.ShowModal;
       exit;
-{
-      if frmDictTeritoryEdit <> nil then frmDictTeritoryEdit:=nil;
-      if frmDictTeritoryEdit = nil then frmDictTeritoryEdit:=TDictionaryEditDropDownAndEditFields.Create(self,'MINISTRY');
-      frmDictTeritoryEdit.ShowModal;
-      exit;
-}
     end
     else
       if TableName = 'RIVEN_SES' then
       begin
+        if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+        if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, false);
+        frmDictionariesEdit.ShowModal;
+        exit;
+{
         if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
         if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
         frmDictionary2EditFlds.ShowModal;
         exit;
+}
       end;
 end;
 
@@ -487,6 +526,8 @@ begin
     else
       if TableName = 'RIVEN_SES' then
       begin
+        UpdateRivniSESAction;
+{
         if qDict.Active then qDict.Active:=false;
         with dbg do
         begin
@@ -508,6 +549,7 @@ begin
           SQL.Text:='select KOD, RIVEN, DESCRIPTION from RIVEN_SES order by RIVEN';
           Open;
         end;
+}
       end
 end;
 
