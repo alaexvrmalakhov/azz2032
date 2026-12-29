@@ -1,6 +1,6 @@
 object frmMinistryEdit: TfrmMinistryEdit
-  Left = 573
-  Top = 115
+  Left = 513
+  Top = 130
   Width = 537
   Height = 166
   Caption = 'frmMinistryEdit'
@@ -33,6 +33,7 @@ object frmMinistryEdit: TfrmMinistryEdit
     Top = 16
     Width = 121
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 0
     Text = 'edtKod'
   end
@@ -49,6 +50,7 @@ object frmMinistryEdit: TfrmMinistryEdit
     Top = 52
     Width = 413
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 2
     Text = 'edtMinistry'
   end

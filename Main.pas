@@ -16,8 +16,9 @@ uses
   Forms, OleServer, {Word2000, }IBDatabase, DB, StdActns, Classes, ActnList,
   IBServices, Menus, Controls, ComCtrls, Windows, INIFiles, Messages, SysUtils,
   Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls, WordXP, IBQuery,
-  uDictionaries, uMinistryMigration, uRivenSesMigration, uTeritoryMigration, uDict1DropDownFilter,
-  uDict2DropDownFilter, uRajoniMigration;
+  uDictionaries, uMinistryMigration, uRivenSesMigration, uTeritoryMigration//, uDict1DropDownFilter,
+//  uDict2DropDownFilter
+  , uRajoniMigration;
 //, StdCtrls;
 //  , IBCustomDataSet, IBQuery, Graphics, DateUtils, Variants, IBSQL,
 //  , Gauges, DBTables, DBCtrls, ShellApi, ToolWin,
@@ -358,11 +359,13 @@ var
   frmMain: TfrmMain;
   INIAZZ: TIniFile;
 
+//  frmDictionary: TDictionaries; //довідник міністерст
   frmDictMinistry: TDictionaries; //довідник міністерств
-  frmDictTeritory: TDictDropDownFilter; //довідник територій
+  frmDictTeritory: TDictionaries; //довідник територій
+//  frmDictTeritory: TDictDropDownFilter; //довідник територій
+//  frmDictRajoni: TDict2DropDownFilter; //довіднин районів
   frmDictRivniSES: TDictionaries; //довідник рівнів СЕС
-  frmDictRajoni: TDict2DropDownFilter; //довіднин районів
-  
+
 function GetMyVersion:string;
 
 implementation
@@ -2315,29 +2318,10 @@ procedure TfrmMain.mnDovidnikiTeritoryMinistry_Click(Sender: TObject);
 begin
   if frmDictMinistry=nil then
   begin
-    frmDictMinistry:=TDictionaries.Create(Application);
+    frmDictMinistry:=TDictionaries.Create(Application, 'MINISTRY');
     with frmDictMinistry do
     begin
-      TableName:='MINISTRY';
-      Caption:='Довідник міністерств';
       btSelect.Enabled:=false;
-      UpdateAction(application);
-      Show;
-    end;
-  end;
-end;
-
-procedure TfrmMain.mnDovidnikiRivniSESClick(Sender: TObject);
-begin
-  if frmDictRivniSES=nil then
-  begin
-    frmDictRivniSES:=TDictionaries.Create(Application);
-    with frmDictRivniSES do
-    begin
-      TableName:='RIVEN_SES';
-      Caption:='Довідник рівнів СЕС';
-      btSelect.Enabled:=false;
-      UpdateAction(application);
       Show;
     end;
   end;
@@ -2345,6 +2329,16 @@ end;
 
 procedure TfrmMain.mnDovidnikiTeritoryTeritoryClick(Sender: TObject);
 begin
+  if frmDictTeritory=nil then
+  begin
+    frmDictTeritory:=TDictionaries.Create(Application, 'TERITORY');
+    with frmDictTeritory do
+    begin
+      btSelect.Enabled:=false;
+      Show;
+    end;
+  end;
+{
   if frmDictTeritory=nil then
   begin
     frmDictTeritory:=TDictDropDownFilter.Create(Application);
@@ -2359,10 +2353,28 @@ begin
       Show;
     end;
   end;
+}
+end;
+
+procedure TfrmMain.mnDovidnikiRivniSESClick(Sender: TObject);
+begin
+  if frmDictRivniSES=nil then
+  begin
+    frmDictRivniSES:=TDictionaries.Create(Application, 'RIVEN_SES');
+    with frmDictRivniSES do
+    begin
+      TableName:='RIVEN_SES';
+      Caption:='Довідник рівнів СЕС';
+      btSelect.Enabled:=false;
+      UpdateAction(application);
+      Show;
+    end;
+  end;
 end;
 
 procedure TfrmMain.mnDovidnikiTeritoryRajoniClick(Sender: TObject);
 begin
+{
   if frmDictRajoni=nil then
   begin
     frmDictRajoni:=TDict2DropDownFilter.Create(Application);
@@ -2373,10 +2385,12 @@ begin
       btSelect.Enabled:=false;
       UpdateDictDropDownAction(Application);
       cbDropDwn.Text:=frmMain.Teritory_Ministry;
+      cbDropDwn2.Text:=frmMain.Teritory_Teritory;
       UpdateAction(application);
       Show;
     end;
   end;
+}
 end;
 
 end.
