@@ -8,7 +8,8 @@ uses
 
 type
   TDictionaries = class (TForm)
-    cbDropDwn: TComboBox;
+    cbDropDwn1: TComboBox;
+    cbDropDwn2: TComboBox;
     btUpdtDropDwn: TButton;
 
     btAdd: TButton;
@@ -28,16 +29,20 @@ type
     procedure DeleteAction(Sender: TObject);
     procedure UpdateAction(Sender: TObject);
     procedure UpdateDictDropDownAction(Sender: TObject);
+    procedure UpdateDictRajoniMinistryChange(Sender: TObject);
   private
     FTableName: String;
 
     procedure CreateMinistryForm;
     procedure CreateTeritoryForm;
+    procedure CreateRajoniForm;
     procedure CreateRivniSESForm;
     procedure UpdateMinistryAction;
     procedure UpdateTeritoryAction;
+    procedure UpdateRajoniAction;
     procedure UpdateRivniSESAction;
     procedure UpdateTeritoryDropDownAction;
+    procedure UpdateRajoniDropDownAction;
   public
     constructor Create(AOwner: TComponent; ATableName: String);
     destructor Destroy; override;
@@ -51,7 +56,7 @@ var
 implementation
 
 uses
-  Main;
+  Main, StdConvs;
 
 procedure TDictionaries.CreateMinistryForm;
 begin
@@ -63,13 +68,13 @@ procedure TDictionaries.CreateTeritoryForm;
 begin
   Self.Caption:='Довідник територій';
 
-  if cbDropDwn = nil then cbDropDwn:=TComboBox.Create(self);
+  if cbDropDwn1 = nil then cbDropDwn1:=TComboBox.Create(self);
   if btUpdtDropDwn = nil then btUpdtDropDwn:=TButton.Create(self);
 
-  cbDropDwn.OnChange:=UpdateAction;
+  cbDropDwn1.OnChange:=UpdateAction;
   btUpdtDropDwn.OnClick:=UpdateDictDropDownAction;
 
-  with cbDropDwn do
+  with cbDropDwn1 do
   begin
     Parent:=self;
     Style:=csDropDown;
@@ -81,8 +86,42 @@ begin
   end;
 
   Self.UpdateDictDropDownAction(self);
-  Self.cbDropDwn.Text:=frmMain.Teritory_Ministry;
+  Self.cbDropDwn1.Text:=frmMain.Teritory_Ministry;
 
+  Self.UpdateAction(self);
+end;
+
+procedure TDictionaries.CreateRajoniForm;
+begin
+  Self.Caption:='Довідник районів';
+
+  if cbDropDwn1 = nil then cbDropDwn1:=TComboBox.Create(self);
+  if cbDropDwn2 = nil then cbDropDwn2:=TComboBox.Create(self);
+  if btUpdtDropDwn = nil then btUpdtDropDwn:=TButton.Create(self);
+
+  cbDropDwn1.OnChange:=UpdateDictRajoniMinistryChange;
+  cbDropDwn2.OnChange:=UpdateAction;
+  btUpdtDropDwn.OnClick:=UpdateDictDropDownAction;
+
+  with cbDropDwn1 do
+  begin
+    Parent:=self;
+    Style:=csDropDown;
+  end;
+  with cbDropDwn2 do
+  begin
+    Parent:=self;
+    Style:=csDropDown;
+  end;
+  with btUpdtDropDwn do
+  begin
+    Parent:=self;
+    Caption:='...';
+  end;
+
+  Self.UpdateDictDropDownAction(self);
+  cbDropDwn1.Text:=frmMain.Teritory_Ministry;
+  cbDropDwn1.ItemIndex:=cbDropDwn1.Items.IndexOf(cbDropDwn1.Text);
   Self.UpdateAction(self);
 end;
 
@@ -141,7 +180,44 @@ begin
     SQL.Text:=SQL.Text + '  m.MINISTRY=:MINISTRY';
     SQL.Text:=SQL.Text + 'order by';
     SQL.Text:=SQL.Text + '  t.TERITORY';
-    ParamByName('MINISTRY').AsString:=cbDropDwn.Text;
+    ParamByName('MINISTRY').AsString:=cbDropDwn1.Text;
+    Open;
+  end;
+end;
+
+procedure TDictionaries.UpdateRajoniAction;
+begin
+  if qDict.Active then qDict.Active:=false;
+  with dbg do
+  begin
+    Columns.Clear;
+    Columns.Add;
+    Columns[0].FieldName:='KOD';
+    Columns[0].Title.Caption:='Код';
+    Columns.Add;
+    Columns[1].FieldName:='RAJON';
+    Columns[1].Title.Caption:='Район';
+  end;
+
+  with qDict do
+  begin
+    SQL.Clear;
+    SQL.Text:='';
+    SQL.Text:=SQL.Text + 'select';
+    SQL.Text:=SQL.Text + '  r.KOD AS KOD, r.MINISTRY as KOD_MINISTRY, r.TERITORY as KOD_TERITORY, r.RAJON as RAJON,';
+    SQL.Text:=SQL.Text + '  m.MINISTRY as MINISTRY_MINISTRY,';
+    SQL.Text:=SQL.Text + '  t.TERITORY as TERITORY_TERITORY';
+    SQL.Text:=SQL.Text + 'from ';
+    SQL.Text:=SQL.Text + '  RAJONI r';
+    SQL.Text:=SQL.Text + 'left join MINISTRY m on m.KOD = r.MINISTRY';
+    SQL.Text:=SQL.Text + 'left join TERITORY t on t.KOD = r.TERITORY';
+    SQL.Text:=SQL.Text + 'where';
+    SQL.Text:=SQL.Text + '  m.MINISTRY = :MINISTRY';
+    SQL.Text:=SQL.Text + '  and t.TERITORY = :TERITORY';
+    SQL.Text:=SQL.Text + 'order by';
+    SQL.Text:=SQL.Text + '  r.RAJON';
+    ParamByName('MINISTRY').AsString:=cbDropDwn1.Text;
+    ParamByName('TERITORY').AsString:=cbDropDwn2.Text;
     Open;
   end;
 end;
@@ -175,25 +251,60 @@ procedure TDictionaries.UpdateTeritoryDropDownAction;
 var
   q: TIBQuery;
 begin
-  try
-    q:=TIBQuery.Create(Application);
-    q.Database:=frmMain.dbAzz;
-    q.SQL.Clear;
-    q.SQL.Text:='select MINISTRY from MINISTRY order by MINISTRY';
-    q.Open;
-    q.First;
-    cbDropDwn.Items.Clear;
-    cbDropDwn.Text:='';
-    cbDropDwn.ItemIndex:=-1;
-    while not q.Eof do
-    begin
-      cbDropDwn.Items.Add(q.FieldByName('MINISTRY').AsString);
-      q.Next;
+  if cbDropDwn1 <> nil then
+  begin
+    try
+      q:=TIBQuery.Create(Application);
+      q.Database:=frmMain.dbAzz;
+      q.SQL.Clear;
+      q.SQL.Text:='select MINISTRY from MINISTRY order by MINISTRY';
+      q.Open;
+      q.First;
+      cbDropDwn1.Items.Clear;
+      cbDropDwn1.Text:='';
+      cbDropDwn1.ItemIndex:=-1;
+      while not q.Eof do
+      begin
+        cbDropDwn1.Items.Add(q.FieldByName('MINISTRY').AsString);
+        q.Next;
+      end;
+    finally
+      q.Free;
     end;
-  finally
-    q.Free;
+    UpdateAction(self);
   end;
-  UpdateAction(self);
+end;
+
+procedure TDictionaries.UpdateRajoniDropDownAction;
+var
+  q: TIBQuery;
+begin
+  if cbDropDwn1 <> nil then
+  begin
+    try
+      q:=TIBQuery.Create(Application);
+      q.Database:=frmMain.dbAzz;
+      q.SQL.Clear;
+      q.SQL.Text:='select KOD, MINISTRY from MINISTRY order by MINISTRY';
+      q.Open;
+      q.First;
+      cbDropDwn1.Items.Clear;
+      cbDropDwn1.Text:='';
+      cbDropDwn1.ItemIndex:=-1;
+      while not q.Eof do
+      begin
+        cbDropDwn1.Items.Add(q.FieldByName('MINISTRY').AsString);
+        q.Next;
+      end;
+
+      cbDropDwn1.Text:=frmMain.Teritory_Ministry;
+      cbDropDwn1.ItemIndex:=cbDropDwn1.Items.IndexOf(cbDropDwn1.Text);
+      if cbDropDwn1.ItemIndex = -1 then cbDropDwn1.Text:=''; 
+    finally
+      q.Free;
+    end;
+    UpdateDictRajoniMinistryChange(self);
+  end;
 end;
 
 constructor TDictionaries.Create(AOwner: TComponent; ATableName: String);
@@ -265,9 +376,9 @@ begin
     else
       if Self.TableName = 'RIVEN_SES' then CreateRivniSESForm
       else
-        if Self.TableName = 'RAJONI' then
-begin
-end;
+      begin
+        if Self.TableName = 'RAJONI' then CreateRajoniForm;
+      end;
 
   Self.FormResize(self);
 
@@ -276,7 +387,8 @@ end;
 
 destructor TDictionaries.Destroy;
 begin
-  cbDropDwn := nil;
+  cbDropDwn1 := nil;
+  cbDropDwn2 := nil;
   btUpdtDropDwn := nil;
 
   btAdd := nil;
@@ -295,20 +407,155 @@ end;
 procedure TDictionaries.FormClose(Sender: TObject;
   var Action: TCloseAction);
 begin
-  if Sender = frmDictMinistry then
-    frmDictMinistry := nil;
-
-  if Sender = frmDictTeritory then
-    frmDictTeritory := nil;
-
-  if Sender = frmDictRivniSES then
-    frmDictRivniSES := nil;
+  if Sender = frmDictMinistry then frmDictMinistry:=nil;
+  if Sender = frmDictTeritory then frmDictTeritory:=nil;
+  if Sender = frmDictRivniSES then frmDictRivniSES:=nil;
+  if Sender = frmDictRajoni then frmDictRajoni:=nil;
 
   Action := caFree;
 end;
 
 procedure TDictionaries.FormResize(Sender: TObject);
 begin
+  if Self.TableName = 'MINISTRY' then
+  begin
+    if btAdd <> nil then
+      with btAdd do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=4
+      end;
+
+    if btEdit <> nil then
+      with btEdit do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btAdd.Top + btAdd.Height + 4;
+      end;
+
+    if btDelete<>nil then
+      with btDelete do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btEdit.Top + btEdit.Height + 4;
+      end;
+
+    if btSelect<>nil then
+      with btSelect do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btDelete.Top + btDelete.Height + 4;
+      end;
+
+    if btUpdate<>nil then
+      with btUpdate do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btSelect.Top + btSelect.Height + 4;
+      end;
+
+    if btClose<>nil then
+      with btClose do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=self.ClientHeight - Height - 4
+      end;
+
+    if dbg<>nil then
+      with dbg do
+      begin
+        Left:=4;
+        Width:=btAdd.Left - 8;
+        Top:=4;
+        Height:=self.ClientHeight-8;
+        if Columns.Count > 0 then
+          Columns[1].Width:=Width - Columns[0].Width - 8;
+      end;
+  end;
+
+  if Self.TableName = 'RIVEN_SES' then
+  begin
+    if btAdd <> nil then
+      with btAdd do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=4
+      end;
+
+    if btEdit <> nil then
+      with btEdit do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btAdd.Top + btAdd.Height + 4;
+      end;
+
+    if btDelete<>nil then
+      with btDelete do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btEdit.Top + btEdit.Height + 4;
+      end;
+
+    if btSelect<>nil then
+      with btSelect do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btDelete.Top + btDelete.Height + 4;
+      end;
+
+    if btUpdate<>nil then
+      with btUpdate do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btSelect.Top + btSelect.Height + 4;
+      end;
+
+    if btClose<>nil then
+      with btClose do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=self.ClientHeight - Height - 4
+      end;
+
+    if dbg<>nil then
+      with dbg do
+      begin
+        Left:=4;
+        Width:=btAdd.Left - 8;
+        Top:=4;
+        Height:=self.ClientHeight-8;
+        if Columns.Count > 0 then
+        begin
+          Columns[1].Width:=trunc((Width - Columns[0].Width)/3);
+          Columns[2].Width:=trunc((Width - Columns[0].Width)*2/3)-8;
+        end;
+      end;
+  end;
+
   if Self.TableName = 'TERITORY' then
   begin
     if btUpdtDropDwn <> nil then
@@ -320,95 +567,177 @@ begin
         Top:=4;
       end;
 
-    if cbDropDwn <> nil then
-      with cbDropDwn do
+    if cbDropDwn1 <> nil then
+      with cbDropDwn1 do
       begin
         Left:=4;
         Top:=4;
         Width:=self.ClientWidth - btUpdtDropDwn.Width - 8;
         Height:=21;
       end;
+
+    if btAdd <> nil then
+      with btAdd do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btUpdtDropDwn.Top + btUpdtDropDwn.Height + 4;
+      end;
+
+    if btEdit <> nil then
+      with btEdit do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btAdd.Top + btAdd.Height + 4;
+      end;
+
+    if btDelete<>nil then
+      with btDelete do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btEdit.Top + btEdit.Height + 4;
+      end;
+
+    if btSelect<>nil then
+      with btSelect do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btDelete.Top + btDelete.Height + 4;
+      end;
+
+    if btUpdate<>nil then
+      with btUpdate do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btSelect.Top + btSelect.Height + 4;
+      end;
+
+    if btClose<>nil then
+      with btClose do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=Self.ClientHeight - 29;
+      end;
+
+    if dbg<>nil then
+      with dbg do
+      begin
+        Left:=4;
+        Width:=btAdd.Left - 8;
+        Top:=cbDropDwn1.Top + cbDropDwn1.Height + 4;
+        Height:=self.ClientHeight - cbDropDwn1.Height - 12;
+        if (qDict <> nil) and (qDict.Active) then
+          if Columns.Count > 0 then
+            Columns[1].Width:=Width - Columns[0].Width - 8;
+      end;
   end;
 
-  if btAdd <> nil then
-    with btAdd do
-    begin
-      Width:=101;
-      Height:=25;
-      Left:=self.ClientWidth - Width - 4;
-      if (Self.TableName = 'MINISTRY') or (Self.TableName = 'RIVEN_SES') then
-        Top:=4
-      else
-        if Self.TableName = 'TERITORY' then
-          Top:=btUpdtDropDwn.Top + btUpdtDropDwn.Height + 4;
-    end;
-
-  if btEdit <> nil then
-    with btEdit do
-    begin
-      Width:=101;
-      Height:=25;
-      Left:=self.ClientWidth - Width - 4;
-      Top:=btAdd.Top + btAdd.Height + 4;
-    end;
-
-  if btDelete<>nil then
-    with btDelete do
-    begin
-      Width:=101;
-      Height:=25;
-      Left:=self.ClientWidth - Width - 4;
-      Top:=btEdit.Top + btEdit.Height + 4;
-    end;
-
-  if btSelect<>nil then
-    with btSelect do
-    begin
-      Width:=101;
-      Height:=25;
-      Left:=self.ClientWidth - Width - 4;
-      Top:=btDelete.Top + btDelete.Height + 4;
-    end;
-
-  if btUpdate<>nil then
-    with btUpdate do
-    begin
-      Width:=101;
-      Height:=25;
-      Left:=self.ClientWidth - Width - 4;
-      Top:=btSelect.Top + btSelect.Height + 4;
-    end;
-
-  if btClose<>nil then
-    with btClose do
-    begin
-      Width:=101;
-      Height:=25;
-      Left:=self.ClientWidth - Width - 4;
-      if (Self.TableName = 'MINISTRY') or (Self.TableName = 'RIVEN_SES') then
-        Top:=self.ClientHeight - Height - 4
-      else
-        if Self.TableName = 'TERITORY' then
-          Top:=Self.ClientHeight - 29;
-    end;
-
-  if dbg<>nil then
-    with dbg do
-    begin
-      Left:=4;
-      Width:=btAdd.Left - 8;
-      if (Self.TableName = 'MINISTRY') or (Self.TableName = 'RIVEN_SES') then
+  if Self.TableName = 'RAJONI' then
+  begin
+    if btUpdtDropDwn <> nil then
+      with btUpdtDropDwn do
       begin
+        Width:=21;
+        Height:=21;
+        Left:=self.ClientWidth - Width - 4;
         Top:=4;
-        Height:=self.ClientHeight-8;
-      end
-      else
-        if Self.TableName = 'TERITORY' then
-        begin
-          Top:=cbDropDwn.Top + cbDropDwn.Height + 4;
-          Height:=self.ClientHeight - cbDropDwn.Height - 12;
-        end;
-    end;
+      end;
+
+    if cbDropDwn1 <> nil then
+      with cbDropDwn1 do
+      begin
+        Left:=4;
+        Top:=4;
+        Width:=trunc((self.ClientWidth - btUpdtDropDwn.Width)/2) - 8;
+        Height:=21;
+      end;
+
+    if cbDropDwn2 <> nil then
+      with cbDropDwn2 do
+      begin
+        Left:=cbDropDwn1.Left + cbDropDwn1.Width + 4;
+        Top:=4;
+        Width:=trunc((self.ClientWidth - btUpdtDropDwn.Width)/2) - 8;
+        Height:=21;
+      end;
+
+    if btAdd <> nil then
+      with btAdd do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btUpdtDropDwn.Top + btUpdtDropDwn.Height + 4;
+      end;
+
+    if btEdit <> nil then
+      with btEdit do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btAdd.Top + btAdd.Height + 4;
+      end;
+
+    if btDelete<>nil then
+      with btDelete do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btEdit.Top + btEdit.Height + 4;
+      end;
+
+    if btSelect<>nil then
+      with btSelect do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btDelete.Top + btDelete.Height + 4;
+      end;
+
+    if btUpdate<>nil then
+      with btUpdate do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=btSelect.Top + btSelect.Height + 4;
+      end;
+
+    if btClose<>nil then
+      with btClose do
+      begin
+        Width:=101;
+        Height:=25;
+        Left:=self.ClientWidth - Width - 4;
+        Top:=Self.ClientHeight - 29;
+      end;
+
+    if dbg<>nil then
+      with dbg do
+      begin
+        Left:=4;
+        Width:=btAdd.Left - 8;
+        Top:=cbDropDwn1.Top + cbDropDwn1.Height + 4;
+        Height:=self.ClientHeight - cbDropDwn1.Height - 12;
+        if (qDict <> nil) and (qDict.Active) then
+          if Columns.Count > 0 then
+            Columns[1].Width:=Width - Columns[0].Width - 8;
+      end;
+  end;
 end;
 
 procedure TDictionaries.FormCloseAction(Sender: TObject);
@@ -443,13 +772,18 @@ begin
         frmDictionariesEdit.TableName:=TableName;
         frmDictionariesEdit.ShowModal;
         exit;
+      end
+      else
+        if TableName = 'RAJONI' then
+        begin
 {
-        if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
-        if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
-        frmDictionary2EditFlds.ShowModal;
-        exit;
+          if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+          if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
+          frmDictionariesEdit.TableName:=TableName;
+          frmDictionariesEdit.ShowModal;
+          exit;
 }
-      end;
+        end;
 end;
 
 procedure TDictionaries.EditAction(Sender: TObject);
@@ -476,13 +810,18 @@ begin
         if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
         frmDictionariesEdit.ShowModal;
         exit;
+      end
+      else
+        if TableName = 'RAJONI' then
+        begin
 {
-        if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
-        if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
-        frmDictionary2EditFlds.ShowModal;
-        exit;
+          if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+          if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
+          frmDictionariesEdit.TableName:=TableName;
+          frmDictionariesEdit.ShowModal;
+          exit;
 }
-      end;
+        end;
 end;
 
 procedure TDictionaries.DeleteAction(Sender: TObject);
@@ -509,13 +848,18 @@ begin
         if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, false);
         frmDictionariesEdit.ShowModal;
         exit;
+      end
+      else
+        if TableName = 'RAJONI' then
+        begin
 {
-        if frmDictionary2EditFlds <> nil then frmDictionary2EditFlds:=nil;
-        if frmDictionary2EditFlds = nil then frmDictionary2EditFlds:=TDictionaryEdit2EditFields.Create(self);
-        frmDictionary2EditFlds.ShowModal;
-        exit;
+          if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+          if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
+          frmDictionariesEdit.TableName:=TableName;
+          frmDictionariesEdit.ShowModal;
+          exit;
 }
-      end;
+        end;
 end;
 
 procedure TDictionaries.UpdateAction(Sender: TObject);
@@ -524,38 +868,49 @@ begin
   else
     if TableName = 'TERITORY' then UpdateTeritoryAction
     else
-      if TableName = 'RIVEN_SES' then
-      begin
-        UpdateRivniSESAction;
-{
-        if qDict.Active then qDict.Active:=false;
-        with dbg do
-        begin
-          Columns.Clear;
-          Columns.Add;
-          Columns[0].FieldName:='KOD';
-          Columns[0].Title.Caption:='Код';
-          Columns.Add;
-          Columns[1].FieldName:='RIVEN';
-          Columns[1].Title.Caption:='Рівень СЕС';
-          Columns.Add;
-          Columns[2].FieldName:='DESCRIPTION';
-          Columns[2].Title.Caption:='Докладно';
-        end;
-
-        with qDict do
-        begin
-          SQL.Clear;
-          SQL.Text:='select KOD, RIVEN, DESCRIPTION from RIVEN_SES order by RIVEN';
-          Open;
-        end;
-}
-      end
+      if TableName = 'RIVEN_SES' then UpdateRivniSESAction
+      else
+        if TableName = 'RAJONI' then UpdateRajoniAction;
 end;
 
 procedure TDictionaries.UpdateDictDropDownAction(Sender: TObject);
 begin
-  if Self.TableName = 'TERITORY' then UpdateTeritoryDropDownAction;
+  if Self.TableName = 'TERITORY' then UpdateTeritoryDropDownAction
+  else
+    if Self.TableName = 'RAJONI' then UpdateRajoniDropDownAction;
+end;
+
+procedure TDictionaries.UpdateDictRajoniMinistryChange(Sender: TObject);
+var
+  q: TIBQuery;
+begin
+  if cbDropDwn2 <> nil then
+  begin
+    try
+      q:=TIBQuery.Create(Application);
+      q.Database:=frmMain.dbAzz;
+
+      q.SQL.Clear;
+      q.SQL.Text:='select TERITORY from TERITORY where MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY) order by TERITORY';
+      q.ParamByName('MINISTRY').AsString:=cbDropDwn1.Text;
+      q.Open;
+      cbDropDwn2.Items.Clear;
+      cbDropDwn2.ItemIndex:=-1;
+      cbDropDwn2.Text:='';
+      while not q.Eof do
+      begin
+        cbDropDwn2.Items.Add(q.FieldByName('TERITORY').AsString);
+        q.Next;
+      end;
+    finally
+      q.Free;
+    end;
+  end;
+  cbDropDwn2.Text:=frmMain.Teritory_Teritory;
+  cbDropDwn2.ItemIndex:=cbDropDwn2.Items.IndexOf(cbDropDwn2.Text);
+  if cbDropDwn2.ItemIndex = -1 then cbDropDwn2.Text:='';
+
+  UpdateAction(self);
 end;
 
 end.

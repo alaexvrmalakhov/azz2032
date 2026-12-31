@@ -164,7 +164,7 @@ begin
     q:=nil;
   end;
 
-  cbName1.Text:=frmDictTeritory.cbDropDwn.Text;
+  cbName1.Text:=frmDictTeritory.cbDropDwn1.Text;
   cbName1.ItemIndex:=cbName1.Items.IndexOf(cbName1.Text);
   cbName1.Style:=csDropDown;
 
@@ -564,7 +564,7 @@ begin
   if cbName1 <> nil then
     if not Self.IsEditAction then
     begin
-      cbName1.ItemIndex:=cbName1.Items.IndexOf(frmDictTeritory.cbDropDwn.Text);
+      cbName1.ItemIndex:=cbName1.Items.IndexOf(frmDictTeritory.cbDropDwn1.Text);
       cbName1.Style:=csDropDownList;
     end;
 end;

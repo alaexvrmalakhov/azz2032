@@ -2383,7 +2383,7 @@ end;
 
 procedure TfrmMain.mnDovidnikiRivniSESClick(Sender: TObject);
 begin
-  if frmDictTeritory=nil then
+  if frmDictRivniSES=nil then
   begin
     frmDictRivniSES:=TDictionaries.Create(Application, 'RIVEN_SES');
     with frmDictRivniSES do
