@@ -116,7 +116,6 @@ type
     N18: TMenuItem;
     mnDovidnikiPidkontrolniObjekti_: TMenuItem;
     alMain: TActionList;
-    aProProgramu: TAction;
     aWindowClose: TWindowClose;
     aWindowCascade: TWindowCascade;
     aWindowTileHorizontal: TWindowTileHorizontal;
@@ -128,7 +127,6 @@ type
     dbAzz: TIBDatabase;
     trAzz: TIBTransaction;
     aNalashtuvannySistemy: TAction;
-    aVihod: TAction;
     aOrganizaciya: TAction;
     aMinistry: TAction;
     aTeritory: TAction;
@@ -266,10 +264,8 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure mnDovidnikiOdiniciVimiru_Click(Sender: TObject);
-    procedure aProProgramuExecute(Sender: TObject);
     procedure aShtrafiExecute(Sender: TObject);
     procedure aNalashtuvannySistemyExecute(Sender: TObject);
-    procedure aVihodExecute(Sender: TObject);
     procedure aOrganizaciyaExecute(Sender: TObject);
     procedure aMinistryExecute(Sender: TObject);
     procedure aTeritoryExecute(Sender: TObject);
@@ -324,6 +320,8 @@ type
     procedure mnDovidnikiRivniSESClick(Sender: TObject);
     procedure mnDovidnikiTeritoryTeritoryClick(Sender: TObject);
     procedure mnDovidnikiTeritoryRajoniClick(Sender: TObject);
+    procedure mnVihodClick(Sender: TObject);
+    procedure mnHelpAboutClick(Sender: TObject);
   private
     FIBSecurityService: TIBSecurityService;
 
@@ -485,16 +483,6 @@ begin
   frmOdiniciVimiru.DBGrid1.Align:=alClient;
 end;
 
-procedure TfrmMain.aProProgramuExecute(Sender: TObject);
-begin
-  if not IsFormOpen('frmProProgramu') then frmProProgramu:=TfrmProProgramu.Create(self);
-  frmMain.Enabled:=false;
-  frmProProgramu.Show;
-  frmProProgramu.Caption:='Про програму';
-  frmProProgramu.Position:=poMainFormCenter;
-  frmProProgramu.BorderStyle:=bsDialog;
-end;
-
 procedure TfrmMain.aShtrafiExecute(Sender: TObject);
 begin
   if not frmMain.IsFormOpen('frmShtrafi') then frmShtrafi:=TfrmShtrafi.Create(self);
@@ -576,11 +564,6 @@ begin
 }
   end;
   INIAZZ.Free;
-end;
-
-procedure TfrmMain.aVihodExecute(Sender: TObject);
-begin
-  frmMain.Close;
 end;
 
 procedure TfrmMain.aOrganizaciyaExecute(Sender: TObject);
@@ -2371,6 +2354,21 @@ begin
       Show;
     end;
   end;
+end;
+
+procedure TfrmMain.mnVihodClick(Sender: TObject);
+begin
+  frmMain.Close;
+end;
+
+procedure TfrmMain.mnHelpAboutClick(Sender: TObject);
+begin
+  if not IsFormOpen('frmProProgramu') then frmProProgramu:=TfrmProProgramu.Create(self);
+  frmMain.Enabled:=false;
+  frmProProgramu.Show;
+  frmProProgramu.Caption:='Про програму';
+  frmProProgramu.Position:=poMainFormCenter;
+  frmProProgramu.BorderStyle:=bsDialog;
 end;
 
 end.
