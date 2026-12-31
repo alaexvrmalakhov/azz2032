@@ -339,8 +339,11 @@ type
 //    frmDictMinistry: TDictionaries;
   public
     Shlyh: string;
+    function GetMyVersion:string;
+
     function GetPathToNode(Node: TTreeNode; Separator: Char): string;
     procedure AppMessage(var Msg: TMsg; var Handled: Boolean);
+
     function PosN(Substring, Mainstring: string; n: Integer): Integer;
 
     property SecurityService : TIBSecurityService read FIBSecurityService write FIBSecurityService;
@@ -365,7 +368,7 @@ var
   frmDictRajoni: TDictionaries; //довіднин районів
   frmDictRivniSES: TDictionaries; //довідник рівнів СЕС
 
-function GetMyVersion:string;
+//function GetMyVersion:string;
 
 implementation
 
@@ -421,21 +424,6 @@ begin
        posn:=Pos(substring,mainstring)+posn(substring,Copy(mainstring,(Pos(substring,mainstring)+1),Length(mainstring)),n-1);
      end;
    end;
-end;
-
-procedure TfrmMain.AppMessage(var Msg: TMsg; var Handled: Boolean);
-var
-  i: SmallInt;
-begin
-  //Mouse wheel behaves strangely with dgbgrids - this proc sorts this out
-  if Msg.message=WM_MOUSEWHEEL then
-  begin
-    Msg.message:=WM_KEYDOWN;
-    Msg.lParam:=0;
-    i:=HiWord(Msg.wParam);
-    if i>0 then Msg.wParam:=VK_UP else Msg.wParam:=VK_DOWN;
-    Handled:=False;
-  end;
 end;
 
 function tfrmMain.IsFormOpen(const FormName : string): Boolean;
@@ -1950,7 +1938,12 @@ begin
 end;
 
 {
-================================================================================
++==============================================================================+
+|                                                                              |
+|                           ПЕРЕРОБЛЕНА ЧАСТИНА КОДУ                           |
+|                     ПОЧИНАЮЧИ З ВЕРСІЇ 2.0.4 І ПІЗНІШИХ                      |
+|                                                                              |
++==============================================================================+
 }
 
 procedure TfrmMain.FormCreate(Sender: TObject);
@@ -2290,7 +2283,7 @@ begin
   end;
 end;
 
-function GetMyVersion: string;
+function TfrmMain.GetMyVersion: string;
 type
   TVerInfo=packed record
     Nevazhno: array[0..47] of byte; // не нужные нам первые 48 байт
@@ -2310,6 +2303,21 @@ begin
     end;
     s.Free;
   except;
+  end;
+end;
+
+procedure TfrmMain.AppMessage(var Msg: TMsg; var Handled: Boolean);
+var
+  i: SmallInt;
+begin
+  //Mouse wheel behaves strangely with dgbgrids - this proc sorts this out
+  if Msg.message=WM_MOUSEWHEEL then
+  begin
+    Msg.message:=WM_KEYDOWN;
+    Msg.lParam:=0;
+    i:=HiWord(Msg.wParam);
+    if i>0 then Msg.wParam:=VK_UP else Msg.wParam:=VK_DOWN;
+    Handled:=False;
   end;
 end;
 
@@ -2350,35 +2358,6 @@ begin
       Show;
     end;
   end;
-{
-  if frmDictRajoni=nil then
-  begin
-    frmDictRajoni:=TDict2DropDownFilter.Create(Application);
-    with frmDictRajoni do
-    begin
-      TableName:='RAJONI';
-      Caption:='Довідник районів';
-      btSelect.Enabled:=false;
-      UpdateDictDropDownAction(Application);
-      cbDropDwn.Text:=frmMain.Teritory_Ministry;
-      cbDropDwn2.Text:=frmMain.Teritory_Teritory;
-      UpdateAction(application);
-      Show;
-    end;
-  end;
-}
-{
-  if not frmMain.IsFormOpen('frmRajoni') then frmRajoni:=TfrmRajoni.Create(self);
-  frmRajoni.Show;
-  frmRajoni.FormStyle:=fsMDIChild;
-  frmRajoni.Caption:='Довідник районів';
-  frmRajoni.DBGrid1.Align:=alClient;
-  frmRajoni.aChoice.Enabled:=false;
-  frmRajoni.aTeritoryUpdateExecute(sender);
-  frmRajoni.aUpdateExecute(sender);
-  frmRajoni.qDistrict.Last;
-  frmRajoni.qDistrict.First;
-}
 end;
 
 procedure TfrmMain.mnDovidnikiRivniSESClick(Sender: TObject);

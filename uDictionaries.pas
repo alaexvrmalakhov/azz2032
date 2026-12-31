@@ -871,6 +871,7 @@ begin
       if TableName = 'RIVEN_SES' then UpdateRivniSESAction
       else
         if TableName = 'RAJONI' then UpdateRajoniAction;
+  FormResize(self);
 end;
 
 procedure TDictionaries.UpdateDictDropDownAction(Sender: TObject);

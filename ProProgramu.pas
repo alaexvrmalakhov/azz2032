@@ -46,7 +46,7 @@ end;
 
 procedure TfrmProProgramu.FormActivate(Sender: TObject);
 begin
-  frmProProgramu.Label3.Caption:='Версія програми '+GetMyVersion;
+  frmProProgramu.Label3.Caption:='Версія програми '+frmMain.GetMyVersion;
 end;
 
 end.
