@@ -18,7 +18,7 @@ uses
   Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls, WordXP, IBQuery,
   uDictionaries, uMinistryMigration, uRivenSesMigration, uTeritoryMigration//, uDict1DropDownFilter,
 //  uDict2DropDownFilter
-  , uRajoniMigration, uViddilennyMigration;
+  , uRajoniMigration, uViddilennyMigration, uPosadiMigration;
 //, StdCtrls;
 //  , IBCustomDataSet, IBQuery, Graphics, DateUtils, Variants, IBSQL,
 //  , Gauges, DBTables, DBCtrls, ShellApi, ToolWin,
@@ -327,6 +327,7 @@ type
     procedure mnVihodClick(Sender: TObject);
     procedure mnHelpAboutClick(Sender: TObject);
     procedure mnDovidnikiOrganizaciyViddilennyClick(Sender: TObject);
+    procedure mnDovidnikiOrganizaciyPosadiClick(Sender: TObject);
   private
     FIBSecurityService: TIBSecurityService;
 
@@ -371,6 +372,7 @@ var
   frmDictRajoni: TDictionaries; //довіднин районів
   frmDictRivniSES: TDictionaries; //довідник рівнів СЕС
   frmDictViddilenny: TDictionaries; //довідник відділень
+  frmDictPosady: TDictionaries; //довідник посад
 
 //function GetMyVersion:string;
 
@@ -2124,6 +2126,26 @@ begin
       end;
     end;
 
+    try //міграція посад
+      TPosadiMigration.Execute(
+        srvname + ':' + path,
+        UserName,
+        Password
+      );
+
+    except
+      on E: Exception do
+      begin
+        ShowMessage(
+          'Помилка міграції POSADI:' +
+          #13#10 + E.Message
+        );
+
+        Application.Terminate;
+        Exit;
+      end;
+    end;
+
   finally
     if not frmMain.IsFormOpen('frmLogOn') then frmLogOn:=TfrmLogOn.Create(Self);
     frmLogOn.Show;
@@ -2411,18 +2433,28 @@ begin
       Show;
     end;
   end;
+end;
 
+procedure TfrmMain.mnDovidnikiOrganizaciyPosadiClick(Sender: TObject);
+begin
+  if frmDictViddilenny=nil then
+  begin
+    frmDictPosady:=TDictionaries.Create(Application, 'POSADI');
+    with frmDictPosady do
+    begin
+      btSelect.Enabled:=false;
+      Show;
+    end;
+  end;
 {
-  if not frmMain.IsFormOpen('frmViddilenny') then frmViddilenny:=TfrmViddilenny.Create(self);
-  frmViddilenny.Show;
-  frmViddilenny.FormStyle:=fsMDIChild;
-  frmViddilenny.Caption:='Довідник відділень';
-  frmViddilenny.DBGrid1.Align:=alClient;
-  frmViddilenny.aChoice.Enabled:=false;
-  frmViddilenny.aTeritoryUpdateExecute(sender);
-  frmViddilenny.aUpdateExecute(sender);
-  frmViddilenny.qViddilenny.Last;
-  frmViddilenny.qViddilenny.First;
+  if not IsFormOpen('frmPosadi') then frmPosadi:=TfrmPosadi.Create(self);
+  frmPosadi.Show;
+  frmPosadi.Caption:='Довідник посад';
+  frmPosadi.FormStyle:=fsMDIChild;
+  frmPosadi.DBGrid1.Align:=alClient;
+  frmPosadi.aChoice.Enabled:=false;
+  frmPosadi.aTeritoryUpdateExecute(sender);
+  frmPosadi.aUpdateExecute(sender);
 }
 end;
 

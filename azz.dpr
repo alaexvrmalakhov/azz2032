@@ -114,7 +114,8 @@ uses
   uRivenSesMigration in 'uRivenSesMigration.pas',
   uTeritoryMigration in 'uTeritoryMigration.pas',
   uRajoniMigration in 'uRajoniMigration.pas',
-  uViddilennyMigration in 'uViddilennyMigration.pas';
+  uViddilennyMigration in 'uViddilennyMigration.pas',
+  uPosadiMigration in 'uPosadiMigration.pas';
 
 {$R *.res}
 

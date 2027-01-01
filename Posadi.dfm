@@ -1,6 +1,6 @@
 object frmPosadi: TfrmPosadi
-  Left = 807
-  Top = 197
+  Left = 1113
+  Top = 107
   Width = 473
   Height = 269
   Caption = 'frmPosadi'
@@ -25,6 +25,7 @@ object frmPosadi: TfrmPosadi
     Width = 157
     Height = 97
     DataSource = dsPosadi
+    ImeName = 'Ukrainian'
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
     TabOrder = 0
     TitleFont.Charset = DEFAULT_CHARSET
@@ -62,10 +63,11 @@ object frmPosadi: TfrmPosadi
     Left = 390
     Top = 21
     Width = 75
-    Height = 221
+    Height = 217
     Align = alRight
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 1
     object btnDodati: TButton
       Left = 0
@@ -125,12 +127,14 @@ object frmPosadi: TfrmPosadi
     Align = alTop
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 2
     object cbMinistry: TComboBox
       Left = 0
       Top = 0
       Width = 145
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 0
       Text = 'cbMinistry'
@@ -141,6 +145,7 @@ object frmPosadi: TfrmPosadi
       Top = 0
       Width = 145
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 1
       Text = 'cbTeritory'
@@ -151,6 +156,7 @@ object frmPosadi: TfrmPosadi
       Top = 0
       Width = 145
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 2
       Text = 'cbRajon'
@@ -230,8 +236,6 @@ object frmPosadi: TfrmPosadi
   object qTeritory: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 332
     Top = 40
   end
@@ -243,8 +247,6 @@ object frmPosadi: TfrmPosadi
   object qPosadi: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 288
     Top = 60
   end

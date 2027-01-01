@@ -115,8 +115,8 @@ object frmMain: TfrmMain
         end
         object mnDovidnikiOrganizaciyPosadi: TMenuItem
           Caption = #1055#1086#1089#1072#1076#1080
-          Enabled = False
           Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1087#1086#1089#1072#1076
+          OnClick = mnDovidnikiOrganizaciyPosadiClick
         end
         object mnDovidnikiOrganizaciySpivrobitniki: TMenuItem
           Caption = #1057#1087#1110#1074#1088#1086#1073#1110#1090#1085#1080#1082#1080
@@ -404,6 +404,7 @@ object frmMain: TfrmMain
           Hint = #1044#1086#1074#1110#1076#1085#1080#1082#1080' '#1076#1083#1103' '#1085#1072#1083#1072#1096#1090#1091#1074#1072#1085#1085#1103' '#1088#1086#1073#1086#1090#1080' '#1086#1088#1075#1072#1085#1110#1079#1072#1094#1110#1111
           object mnDovidnikiOrganizaciyViddilenny_: TMenuItem
             Action = aViddilenny
+            Enabled = False
           end
           object mnDovidnikiOrganizaciyPosadi_: TMenuItem
             Action = aPosadi

@@ -1,6 +1,6 @@
 object frmPosadiEdit: TfrmPosadiEdit
-  Left = 788
-  Top = 434
+  Left = 733
+  Top = 64
   Width = 492
   Height = 301
   Caption = 'frmPosadiEdit'
@@ -68,6 +68,7 @@ object frmPosadiEdit: TfrmPosadiEdit
     Top = 12
     Width = 121
     Height = 21
+    ImeName = 'Ukrainian'
     MaxLength = 5
     TabOrder = 0
     Text = 'edtKodPosadi'
@@ -77,6 +78,7 @@ object frmPosadiEdit: TfrmPosadiEdit
     Top = 140
     Width = 381
     Height = 21
+    ImeName = 'Ukrainian'
     MaxLength = 100
     TabOrder = 11
     Text = 'edtNazvaposadi'
@@ -104,6 +106,7 @@ object frmPosadiEdit: TfrmPosadiEdit
     Top = 172
     Width = 357
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 12
     Text = 'edtNazvaposadi_RV'
   end
@@ -112,6 +115,7 @@ object frmPosadiEdit: TfrmPosadiEdit
     Top = 204
     Width = 357
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 13
     Text = 'edtNazvaposadi_TV'
   end
@@ -160,6 +164,7 @@ object frmPosadiEdit: TfrmPosadiEdit
     Top = 44
     Width = 333
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 2
     Text = 'cbMinistry'
@@ -170,6 +175,7 @@ object frmPosadiEdit: TfrmPosadiEdit
     Top = 76
     Width = 333
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 5
     Text = 'cbTeritory'
@@ -180,6 +186,7 @@ object frmPosadiEdit: TfrmPosadiEdit
     Top = 108
     Width = 333
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 8
     Text = 'cbRajon'
