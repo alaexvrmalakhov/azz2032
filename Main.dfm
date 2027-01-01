@@ -97,15 +97,36 @@ object frmMain: TfrmMain
         end
         object mnDovidnikiTeritoryTeritory: TMenuItem
           Caption = #1058#1077#1088#1080#1090#1086#1088#1110#1103
+          Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1090#1077#1088#1080#1090#1086#1088#1110#1081
           OnClick = mnDovidnikiTeritoryTeritoryClick
         end
         object mnDovidnikiTeritoryRajoni: TMenuItem
           Caption = #1056#1072#1081#1086#1085#1080
+          Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1088#1072#1081#1086#1085#1110#1074
           OnClick = mnDovidnikiTeritoryRajoniClick
+        end
+      end
+      object mnDovidnikiOrganizaciy: TMenuItem
+        Caption = #1054#1088#1075#1072#1085#1110#1079#1072#1094#1110#1103
+        object mnDovidnikiOrganizaciyViddilenny: TMenuItem
+          Caption = #1042#1110#1076#1076#1110#1083#1077#1085#1085#1103
+          Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1074#1110#1076#1076#1110#1083#1077#1085#1100
+          OnClick = mnDovidnikiOrganizaciyViddilennyClick
+        end
+        object mnDovidnikiOrganizaciyPosadi: TMenuItem
+          Caption = #1055#1086#1089#1072#1076#1080
+          Enabled = False
+          Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1087#1086#1089#1072#1076
+        end
+        object mnDovidnikiOrganizaciySpivrobitniki: TMenuItem
+          Caption = #1057#1087#1110#1074#1088#1086#1073#1110#1090#1085#1080#1082#1080
+          Enabled = False
+          Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1089#1087#1110#1074#1088#1086#1073#1110#1090#1085#1080#1082#1110#1074
         end
       end
       object mnDovidnikiRivniSES: TMenuItem
         Caption = #1056#1110#1074#1085#1110' '#1057#1045#1057
+        Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1088#1110#1074#1085#1110#1074' '#1057#1045#1057
         OnClick = mnDovidnikiRivniSESClick
       end
     end
@@ -366,6 +387,7 @@ object frmMain: TfrmMain
           end
           object mnDovidnikiTeritoryRajoni_: TMenuItem
             Action = aDistrict
+            Enabled = False
           end
         end
         object mnDovidnikiPidkontrolniObjekti_: TMenuItem

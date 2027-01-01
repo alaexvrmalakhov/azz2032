@@ -113,7 +113,8 @@ uses
   uDictionariesEdit in 'uDictionariesEdit.pas',
   uRivenSesMigration in 'uRivenSesMigration.pas',
   uTeritoryMigration in 'uTeritoryMigration.pas',
-  uRajoniMigration in 'uRajoniMigration.pas';
+  uRajoniMigration in 'uRajoniMigration.pas',
+  uViddilennyMigration in 'uViddilennyMigration.pas';
 
 {$R *.res}
 

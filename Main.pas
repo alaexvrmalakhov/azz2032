@@ -18,7 +18,7 @@ uses
   Dialogs, ToolWin, ImgList, ExtCtrls, DBCtrls, WordXP, IBQuery,
   uDictionaries, uMinistryMigration, uRivenSesMigration, uTeritoryMigration//, uDict1DropDownFilter,
 //  uDict2DropDownFilter
-  , uRajoniMigration;
+  , uRajoniMigration, uViddilennyMigration;
 //, StdCtrls;
 //  , IBCustomDataSet, IBQuery, Graphics, DateUtils, Variants, IBSQL,
 //  , Gauges, DBTables, DBCtrls, ShellApi, ToolWin,
@@ -257,6 +257,10 @@ type
     mnDovidnikiRivniSES: TMenuItem;
     mnDovidnikiTeritoryTeritory: TMenuItem;
     mnDovidnikiTeritoryRajoni: TMenuItem;
+    mnDovidnikiOrganizaciy: TMenuItem;
+    mnDovidnikiOrganizaciyViddilenny: TMenuItem;
+    mnDovidnikiOrganizaciyPosadi: TMenuItem;
+    mnDovidnikiOrganizaciySpivrobitniki: TMenuItem;
     procedure ReadInit;
     procedure SaveInit;
     function IsFormOpen(const FormName : string): Boolean;
@@ -322,6 +326,7 @@ type
     procedure mnDovidnikiTeritoryRajoniClick(Sender: TObject);
     procedure mnVihodClick(Sender: TObject);
     procedure mnHelpAboutClick(Sender: TObject);
+    procedure mnDovidnikiOrganizaciyViddilennyClick(Sender: TObject);
   private
     FIBSecurityService: TIBSecurityService;
 
@@ -365,6 +370,7 @@ var
 //  frmDictRajoni: TDict2DropDownFilter; //довіднин районів
   frmDictRajoni: TDictionaries; //довіднин районів
   frmDictRivniSES: TDictionaries; //довідник рівнів СЕС
+  frmDictViddilenny: TDictionaries; //довідник відділень
 
 //function GetMyVersion:string;
 
@@ -2001,7 +2007,8 @@ begin
       Teritory_TeritoryID:=INIAZZ.ReadInteger('Teritory','Teritory',Teritory_TeritoryID);
       SQL.Clear;
       SQL.Text:='select TERITORY from TERITORY where KOD=:KOD';
-      ParamByName('KOD').AsInteger:=Teritory_MinistryID;
+      ParamByName('KOD').AsInteger:=Teritory_TeritoryID;
+//      ParamByName('KOD').AsInteger:=Teritory_MinistryID;
       Open;
       if not IsEmpty then
         Teritory_Teritory:=FieldByName('TERITORY').AsString;
@@ -2009,7 +2016,8 @@ begin
       Teritory_DistrictID:=INIAZZ.ReadInteger('Teritory','District',Teritory_DistrictID);
       SQL.Clear;
       SQL.Text:='select RAJON from RAJONI where KOD=:KOD';
-      ParamByName('KOD').AsInteger:=Teritory_MinistryID;
+      ParamByName('KOD').AsInteger:=Teritory_DistrictID;
+//      ParamByName('KOD').AsInteger:=Teritory_MinistryID;
       Open;
       if not IsEmpty then
         Teritory_District:=FieldByName('RAJON').AsString;
@@ -2087,6 +2095,27 @@ begin
       begin
         ShowMessage(
           'Помилка міграції RAJONI:' +
+          #13#10 + E.Message
+        );
+
+        Application.Terminate;
+        Exit;
+      end;
+    end;
+
+    try // міграція VIDDILENNY
+
+      TViddilennyMigration.Execute(
+        srvname + ':' + path,
+        UserName,
+        Password
+      );
+
+    except
+      on E: Exception do
+      begin
+        ShowMessage(
+          'Помилка міграції VIDDILENNY:' +
           #13#10 + E.Message
         );
 
@@ -2369,6 +2398,32 @@ begin
   frmProProgramu.Caption:='Про програму';
   frmProProgramu.Position:=poMainFormCenter;
   frmProProgramu.BorderStyle:=bsDialog;
+end;
+
+procedure TfrmMain.mnDovidnikiOrganizaciyViddilennyClick(Sender: TObject);
+begin
+  if frmDictViddilenny=nil then
+  begin
+    frmDictViddilenny:=TDictionaries.Create(Application, 'VIDDILENNY');
+    with frmDictViddilenny do
+    begin
+      btSelect.Enabled:=false;
+      Show;
+    end;
+  end;
+
+{
+  if not frmMain.IsFormOpen('frmViddilenny') then frmViddilenny:=TfrmViddilenny.Create(self);
+  frmViddilenny.Show;
+  frmViddilenny.FormStyle:=fsMDIChild;
+  frmViddilenny.Caption:='Довідник відділень';
+  frmViddilenny.DBGrid1.Align:=alClient;
+  frmViddilenny.aChoice.Enabled:=false;
+  frmViddilenny.aTeritoryUpdateExecute(sender);
+  frmViddilenny.aUpdateExecute(sender);
+  frmViddilenny.qViddilenny.Last;
+  frmViddilenny.qViddilenny.First;
+}
 end;
 
 end.
