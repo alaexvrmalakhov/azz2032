@@ -56,7 +56,7 @@ var
 implementation
 
 uses
-  Main, StdConvs;
+  Main;
 
 procedure TDictionaries.CreateMinistryForm;
 begin

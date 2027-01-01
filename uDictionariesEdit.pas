@@ -625,73 +625,72 @@ begin
 end;
 
 procedure TDictionariesEdit.UpdateRajoniAction;
-{
 var
   q: TIBQuery;
-}
 begin
-{
   try
     if q = nil then q:=TIBQuery.Create(self);
     q.Database:=frmMain.dbAzz;
 
-    if frmDictTeritory.ActiveControl = frmDictTeritory.btAdd then
-    begin
+    if frmDictRajoni.ActiveControl = frmDictRajoni.btAdd then
       with q do
       begin
         Close;
         SQL.Text:='';
-        SQL.Text:=SQL.Text + 'insert into TERITORY';
-        SQL.Text:=SQL.Text + '  (MINISTRY, TERITORY)';
+        SQL.Text:=SQL.Text + 'insert into RAJONI';
+        SQL.Text:=SQL.Text + '  (MINISTRY, TERITORY, RAJON)';
         SQL.Text:=SQL.Text + 'values';
-        SQL.Text:=SQL.Text + '  ((select KOD from MINISTRY where MINISTRY=:MINISTRY),:TERITORY)';
+        SQL.Text:=SQL.Text + '  ((select KOD from MINISTRY where MINISTRY = :MINISTRY),';
+        SQL.Text:=SQL.Text + '             (select KOD from TERITORY where TERITORY = :TERITORY),';
+        SQL.Text:=SQL.Text + '                       :RAJON';
+        SQL.Text:=SQL.Text + '  )';
         ParamByName('MINISTRY').AsString:=cbName1.Text;
-        ParamByName('TERITORY').AsString:=Trim(edName2.Text);
+        ParamByName('TERITORY').AsString:=cbName2.Text;
+        ParamByName('RAJON').AsString:=trim(edName3.Text);
         ExecSQL;
-      end;
-    end
+      end
     else
-      if frmDictTeritory.ActiveControl = frmDictTeritory.btEdit then
-      begin
+      if frmDictRajoni.ActiveControl = frmDictRajoni.btEdit then
         with q do
         begin
           Close;
           SQL.Text:='';
-          SQL.Text:=SQL.Text + '';
-          SQL.Text:=SQL.Text + 'update TERITORY set';
-          SQL.Text:=SQL.Text + '  MINISTRY = (select KOD from MINISTRY where MINISTRY=:MINISTRY),';
-          SQL.Text:=SQL.Text + '  TERITORY = :TERITORY';
+          SQL.Text:=SQL.Text + 'update';
+          SQL.Text:=SQL.Text + '  RAJONI';
+          SQL.Text:=SQL.Text + 'set';
+          SQL.Text:=SQL.Text + '  MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY), ';
+          SQL.Text:=SQL.Text + '  TERITORY = (select KOD from TERITORY where TERITORY = :TERITORY),';
+          SQL.Text:=SQL.Text + '  RAJON = :RAJON';
           SQL.Text:=SQL.Text + 'where';
           SQL.Text:=SQL.Text + '  KOD = :KOD';
+          SQL.Text:=SQL.Text + '';
           ParamByName('MINISTRY').AsString:=cbName1.Text;
-          ParamByName('TERITORY').AsString:=trim(edName2.Text);
-          ParamByName('KOD').AsInteger:=frmDictTeritory.qDict.FieldByName('KOD').AsInteger;
+          ParamByName('TERITORY').AsString:=cbName2.Text;
+          ParamByName('RAJON').AsString:=trim(edName3.Text);
+          ParamByName('KOD').AsInteger:=frmDictRajoni.qDict.FieldByName('KOD').AsInteger;
           ExecSQL;
-        end;
-      end
+        end
       else
-        if frmDictTeritory.ActiveControl = frmDictTeritory.btDelete then
-        begin
+        if frmDictRajoni.ActiveControl = frmDictRajoni.btDelete then
           with q do
           begin
             Close;
             SQL.Text:='';
-            SQL.Text:=SQL.Text + '';
-            SQL.Text:=SQL.Text + 'delete from TERITORY';
+            SQL.Text:=SQL.Text + 'delete from ';
+            SQL.Text:=SQL.Text + '  RAJONI';
             SQL.Text:=SQL.Text + 'where';
             SQL.Text:=SQL.Text + '  KOD = :KOD';
-            ParamByName('KOD').AsInteger:=frmDictTeritory.qDict.FieldByName('KOD').AsInteger;
+            SQL.Text:=SQL.Text + '';
+            ParamByName('KOD').AsInteger:=frmDictRajoni.qDict.FieldByName('KOD').AsInteger;
             ExecSQL;
           end;
-        end;
   finally
     frmMain.trAzz.Commit;
     CancelAction(self);
-    frmDictTeritory.UpdateAction(self);
+    frmDictRajoni.UpdateAction(self);
     q.Free;
     q:=nil;
   end;
-}
 end;
 
 procedure TDictionariesEdit.FormCloseAction(Sender: TObject; var Action: TCloseAction);
