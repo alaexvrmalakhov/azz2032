@@ -195,7 +195,7 @@ begin
   frmViddilennyEdit.BorderStyle:=bsDialog;
   frmViddilennyEdit.Position:=poMainFormCenter;
 
-  if not frmViddilenny.qViddilenny.FieldByName('KODVIDDILENNY').IsNull then frmViddilennyEdit.edtKodViddilenny.Text:=IntToStr(frmViddilenny.qViddilenny.FieldByName('KODVIDDILENNY').Value) else frmViddilennyEdit.aKodUpdateExecute(sender);
+  if not frmViddilenny.qViddilenny.FieldByName('KOD').IsNull then frmViddilennyEdit.edtKodViddilenny.Text:=IntToStr(frmViddilenny.qViddilenny.FieldByName('KOD').Value) else frmViddilennyEdit.aKodUpdateExecute(sender);
   frmViddilennyEdit.edtKodViddilenny.Enabled:=false;
   frmViddilennyEdit.btnKodViddilenny.Enabled:=false;
 
@@ -244,7 +244,7 @@ begin
   frmViddilennyEdit.BorderStyle:=bsDialog;
   frmViddilennyEdit.Position:=poMainFormCenter;
 
-  if not frmViddilenny.qViddilenny.FieldByName('KODVIDDILENNY').IsNull then frmViddilennyEdit.edtKodViddilenny.Text:=IntToStr(frmViddilenny.qViddilenny.FieldByName('KODVIDDILENNY').Value) else frmViddilennyEdit.aKodUpdateExecute(sender);
+  if not frmViddilenny.qViddilenny.FieldByName('KOD').IsNull then frmViddilennyEdit.edtKodViddilenny.Text:=IntToStr(frmViddilenny.qViddilenny.FieldByName('KOD').Value) else frmViddilennyEdit.aKodUpdateExecute(sender);
   frmViddilennyEdit.edtKodViddilenny.Enabled:=false;
   frmViddilennyEdit.btnKodViddilenny.Enabled:=false;
 
@@ -293,7 +293,7 @@ begin
   frmViddilennyEdit.BorderStyle:=bsDialog;
   frmViddilennyEdit.Position:=poMainFormCenter;
 
-  if not frmViddilenny.qViddilenny.FieldByName('KODVIDDILENNY').IsNull then frmViddilennyEdit.edtKodViddilenny.Text:=IntToStr(frmViddilenny.qViddilenny.FieldByName('KODVIDDILENNY').Value) else frmViddilennyEdit.aKodUpdateExecute(sender);
+  if not frmViddilenny.qViddilenny.FieldByName('KOD').IsNull then frmViddilennyEdit.edtKodViddilenny.Text:=IntToStr(frmViddilenny.qViddilenny.FieldByName('KOD').Value) else frmViddilennyEdit.aKodUpdateExecute(sender);
   frmViddilennyEdit.edtKodViddilenny.Enabled:=false;
   frmViddilennyEdit.btnKodViddilenny.Enabled:=false;
 
@@ -465,7 +465,7 @@ begin
   with frmViddilenny do
   begin
     qViddilenny.SQL.Clear;
-    qViddilenny.SQL.Text:='select * from VIDDILENNY, RAJONI where RAJONI.RAJON=:District and VIDDILENNY.KODVIDDILENNY=RAJONI.KOD order by KODVIDDILENNY';
+    qViddilenny.SQL.Text:='select * from VIDDILENNY, RAJONI where RAJONI.RAJON=:District and VIDDILENNY.KOD=RAJONI.KOD order by KOD';
     qViddilenny.Params.Clear;
     qViddilenny.Params.Add;
     qViddilenny.Params[0].Name:='District';

@@ -143,13 +143,13 @@ begin
   with frmViddilenny do
   begin
     qViddilenny.SQL.Clear;
-    qViddilenny.SQL.Text:='insert into VIDDILENNY (KODVIDDILENNY) values (gen_id(GET_DICTIONARIES_RECORD_ID,1))';
+    qViddilenny.SQL.Text:='insert into VIDDILENNY (KOD) values (gen_id(GET_DICTIONARIES_RECORD_ID,1))';
     qViddilenny.Open;
     qViddilenny.SQL.Clear;
-    qViddilenny.SQL.Text:='select * from VIDDILENNY order by KODVIDDILENNY';
+    qViddilenny.SQL.Text:='select * from VIDDILENNY order by KOD';
     qViddilenny.Open;
     qViddilenny.Last;
-    frmViddilennyEdit.edtKodViddilenny.Text:=IntToStr(qViddilenny.FieldByName('KODVIDDILENNY').Value);
+    frmViddilennyEdit.edtKodViddilenny.Text:=IntToStr(qViddilenny.FieldByName('KOD').Value);
   end;
 end;
 
@@ -333,7 +333,7 @@ begin
       with frmViddilennyEdit do
       begin
         frmViddilenny.qViddilenny.SQL.Clear;
-        frmViddilenny.qViddilenny.SQL.Text:='delete from VIDDILENNY where KODVIDDILENNY=:Kod';
+        frmViddilenny.qViddilenny.SQL.Text:='delete from VIDDILENNY where KOD=:Kod';
         frmViddilenny.qViddilenny.Params.Clear;
         frmViddilenny.qViddilenny.Params.Add;
         frmViddilenny.qViddilenny.Params[0].Name:='Kod';
@@ -446,7 +446,7 @@ begin
       end;
 
       frmViddilenny.qViddilenny.SQL.Clear;
-      frmViddilenny.qViddilenny.SQL.Text:='update VIDDILENNY set MINISTRY=:Ministry,TERITORY=:Teritory,RAJON=:Rajon,NAZVAVIDDILENNY=:Nazva,NAZVAVIDDILENNY_RV=:Nazva_RV,NAZVAVIDDILENNY_TV=:Nazva_TV where KODVIDDILENNY=:Kod';//KODVIDDILENNY,MINISTRY,TERITORY,RAJON,NAZVAVIDDILENNY,NAZVAVIDDILENNY_RV,NAZVAVIDDILENNY_TV';//where KODVIDDILENNY='+edtKodViddilenny.Text;
+      frmViddilenny.qViddilenny.SQL.Text:='update VIDDILENNY set MINISTRY=:Ministry,TERITORY=:Teritory,RAJON=:Rajon,NAZVAVIDDILENNY=:Nazva,NAZVAVIDDILENNY_RV=:Nazva_RV,NAZVAVIDDILENNY_TV=:Nazva_TV where KOD=:Kod';//KODVIDDILENNY,MINISTRY,TERITORY,RAJON,NAZVAVIDDILENNY,NAZVAVIDDILENNY_RV,NAZVAVIDDILENNY_TV';//where KODVIDDILENNY='+edtKodViddilenny.Text;
       frmViddilenny.qViddilenny.Params.Clear;
       frmViddilenny.qViddilenny.Params.Add;
       frmViddilenny.qViddilenny.Params[0].Name:='Ministry';
@@ -576,7 +576,7 @@ begin
       end;
 
       frmViddilenny.qViddilenny.SQL.Clear;
-      frmViddilenny.qViddilenny.SQL.Text:='update VIDDILENNY set MINISTRY=:Ministry,TERITORY=:Teritory,RAJON=:Rajon,NAZVAVIDDILENNY=:Nazva,NAZVAVIDDILENNY_RV=:Nazva_RV,NAZVAVIDDILENNY_TV=:Nazva_TV where KODVIDDILENNY=:Kod';//KODVIDDILENNY,MINISTRY,TERITORY,RAJON,NAZVAVIDDILENNY,NAZVAVIDDILENNY_RV,NAZVAVIDDILENNY_TV';//where KODVIDDILENNY='+edtKodViddilenny.Text;
+      frmViddilenny.qViddilenny.SQL.Text:='update VIDDILENNY set MINISTRY=:Ministry,TERITORY=:Teritory,RAJON=:Rajon,NAZVAVIDDILENNY=:Nazva,NAZVAVIDDILENNY_RV=:Nazva_RV,NAZVAVIDDILENNY_TV=:Nazva_TV where KOD=:Kod';//KODVIDDILENNY,MINISTRY,TERITORY,RAJON,NAZVAVIDDILENNY,NAZVAVIDDILENNY_RV,NAZVAVIDDILENNY_TV';//where KODVIDDILENNY='+edtKodViddilenny.Text;
       frmViddilenny.qViddilenny.Params.Clear;
       frmViddilenny.qViddilenny.Params.Add;
       frmViddilenny.qViddilenny.Params[0].Name:='Ministry';
