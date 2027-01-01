@@ -1,6 +1,6 @@
 object frmViddilennyEdit: TfrmViddilennyEdit
-  Left = 843
-  Top = 435
+  Left = 650
+  Top = 106
   Width = 437
   Height = 305
   Caption = 'frmViddilennyEdit'
@@ -69,6 +69,7 @@ object frmViddilennyEdit: TfrmViddilennyEdit
     Top = 12
     Width = 121
     Height = 21
+    ImeName = 'Ukrainian'
     MaxLength = 5
     TabOrder = 0
     Text = 'edtKodViddilenny'
@@ -78,6 +79,7 @@ object frmViddilennyEdit: TfrmViddilennyEdit
     Top = 140
     Width = 301
     Height = 21
+    ImeName = 'Ukrainian'
     MaxLength = 75
     TabOrder = 11
     Text = 'edtNazvaViddilenny'
@@ -105,6 +107,7 @@ object frmViddilennyEdit: TfrmViddilennyEdit
     Top = 172
     Width = 281
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 12
     Text = 'edtNazvaViddilenny_RV'
   end
@@ -113,6 +116,7 @@ object frmViddilennyEdit: TfrmViddilennyEdit
     Top = 204
     Width = 281
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 13
     Text = 'edtNazvaViddilenny_TV'
   end
@@ -163,6 +167,7 @@ object frmViddilennyEdit: TfrmViddilennyEdit
     Top = 44
     Width = 253
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 2
     Text = 'cbMinistry'
@@ -173,6 +178,7 @@ object frmViddilennyEdit: TfrmViddilennyEdit
     Top = 76
     Width = 253
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 5
     Text = 'cbTeritory'
@@ -183,6 +189,7 @@ object frmViddilennyEdit: TfrmViddilennyEdit
     Top = 108
     Width = 253
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 8
     Text = 'cbRajon'

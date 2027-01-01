@@ -1,6 +1,6 @@
 object frmViddilenny: TfrmViddilenny
-  Left = 876
-  Top = 223
+  Left = 1078
+  Top = 107
   Width = 404
   Height = 269
   Caption = 'frmViddilenny'
@@ -21,16 +21,17 @@ object frmViddilenny: TfrmViddilenny
   PixelsPerInch = 96
   TextHeight = 13
   object Panel1: TPanel
-    Left = 321
+    Left = 317
     Top = 21
-    Width = 75
-    Height = 221
+    Width = 79
+    Height = 217
     Align = alRight
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 0
     object btnDodati: TButton
-      Left = 0
+      Left = 4
       Top = 4
       Width = 75
       Height = 25
@@ -84,6 +85,7 @@ object frmViddilenny: TfrmViddilenny
     Width = 289
     Height = 97
     DataSource = dsViddilenny
+    ImeName = 'Ukrainian'
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
     TabOrder = 1
     TitleFont.Charset = DEFAULT_CHARSET
@@ -94,7 +96,7 @@ object frmViddilenny: TfrmViddilenny
     Columns = <
       item
         Expanded = False
-        FieldName = 'KODVIDDILENNY'
+        FieldName = 'KOD'
         Title.Caption = #1050#1086#1076
         Visible = True
       end
@@ -126,6 +128,7 @@ object frmViddilenny: TfrmViddilenny
     AutoSize = True
     BevelOuter = bvNone
     Ctl3D = True
+    ParentBackground = True
     ParentCtl3D = False
     TabOrder = 2
     object cbTeritory: TComboBox
@@ -133,6 +136,7 @@ object frmViddilenny: TfrmViddilenny
       Top = 0
       Width = 81
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 1
       Text = 'cbTeritory'
@@ -143,6 +147,7 @@ object frmViddilenny: TfrmViddilenny
       Top = 0
       Width = 65
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 2
       Text = 'cbRajon'
@@ -161,6 +166,7 @@ object frmViddilenny: TfrmViddilenny
       Top = 0
       Width = 145
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 0
       Text = 'cbMinistry'
@@ -274,16 +280,12 @@ object frmViddilenny: TfrmViddilenny
   object qViddilenny: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 184
     Top = 36
   end
   object qTeritory: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 268
     Top = 44
   end
