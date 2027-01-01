@@ -116,7 +116,6 @@ type
     N18: TMenuItem;
     mnDovidnikiPidkontrolniObjekti_: TMenuItem;
     alMain: TActionList;
-    aProProgramu: TAction;
     aWindowClose: TWindowClose;
     aWindowCascade: TWindowCascade;
     aWindowTileHorizontal: TWindowTileHorizontal;
@@ -128,7 +127,6 @@ type
     dbAzz: TIBDatabase;
     trAzz: TIBTransaction;
     aNalashtuvannySistemy: TAction;
-    aVihod: TAction;
     aOrganizaciya: TAction;
     aMinistry: TAction;
     aTeritory: TAction;
@@ -266,10 +264,8 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure mnDovidnikiOdiniciVimiru_Click(Sender: TObject);
-    procedure aProProgramuExecute(Sender: TObject);
     procedure aShtrafiExecute(Sender: TObject);
     procedure aNalashtuvannySistemyExecute(Sender: TObject);
-    procedure aVihodExecute(Sender: TObject);
     procedure aOrganizaciyaExecute(Sender: TObject);
     procedure aMinistryExecute(Sender: TObject);
     procedure aTeritoryExecute(Sender: TObject);
@@ -324,6 +320,8 @@ type
     procedure mnDovidnikiRivniSESClick(Sender: TObject);
     procedure mnDovidnikiTeritoryTeritoryClick(Sender: TObject);
     procedure mnDovidnikiTeritoryRajoniClick(Sender: TObject);
+    procedure mnVihodClick(Sender: TObject);
+    procedure mnHelpAboutClick(Sender: TObject);
   private
     FIBSecurityService: TIBSecurityService;
 
@@ -339,8 +337,11 @@ type
 //    frmDictMinistry: TDictionaries;
   public
     Shlyh: string;
+    function GetMyVersion:string;
+
     function GetPathToNode(Node: TTreeNode; Separator: Char): string;
     procedure AppMessage(var Msg: TMsg; var Handled: Boolean);
+
     function PosN(Substring, Mainstring: string; n: Integer): Integer;
 
     property SecurityService : TIBSecurityService read FIBSecurityService write FIBSecurityService;
@@ -365,7 +366,7 @@ var
   frmDictRajoni: TDictionaries; //довіднин районів
   frmDictRivniSES: TDictionaries; //довідник рівнів СЕС
 
-function GetMyVersion:string;
+//function GetMyVersion:string;
 
 implementation
 
@@ -421,21 +422,6 @@ begin
        posn:=Pos(substring,mainstring)+posn(substring,Copy(mainstring,(Pos(substring,mainstring)+1),Length(mainstring)),n-1);
      end;
    end;
-end;
-
-procedure TfrmMain.AppMessage(var Msg: TMsg; var Handled: Boolean);
-var
-  i: SmallInt;
-begin
-  //Mouse wheel behaves strangely with dgbgrids - this proc sorts this out
-  if Msg.message=WM_MOUSEWHEEL then
-  begin
-    Msg.message:=WM_KEYDOWN;
-    Msg.lParam:=0;
-    i:=HiWord(Msg.wParam);
-    if i>0 then Msg.wParam:=VK_UP else Msg.wParam:=VK_DOWN;
-    Handled:=False;
-  end;
 end;
 
 function tfrmMain.IsFormOpen(const FormName : string): Boolean;
@@ -495,16 +481,6 @@ begin
   frmOdiniciVimiru.aUpdateExecute(sender);
   frmOdiniciVimiru.aChoice.Enabled:=false;
   frmOdiniciVimiru.DBGrid1.Align:=alClient;
-end;
-
-procedure TfrmMain.aProProgramuExecute(Sender: TObject);
-begin
-  if not IsFormOpen('frmProProgramu') then frmProProgramu:=TfrmProProgramu.Create(self);
-  frmMain.Enabled:=false;
-  frmProProgramu.Show;
-  frmProProgramu.Caption:='Про програму';
-  frmProProgramu.Position:=poMainFormCenter;
-  frmProProgramu.BorderStyle:=bsDialog;
 end;
 
 procedure TfrmMain.aShtrafiExecute(Sender: TObject);
@@ -588,11 +564,6 @@ begin
 }
   end;
   INIAZZ.Free;
-end;
-
-procedure TfrmMain.aVihodExecute(Sender: TObject);
-begin
-  frmMain.Close;
 end;
 
 procedure TfrmMain.aOrganizaciyaExecute(Sender: TObject);
@@ -1950,7 +1921,12 @@ begin
 end;
 
 {
-================================================================================
++==============================================================================+
+|                                                                              |
+|                           ПЕРЕРОБЛЕНА ЧАСТИНА КОДУ                           |
+|                     ПОЧИНАЮЧИ З ВЕРСІЇ 2.0.4 І ПІЗНІШИХ                      |
+|                                                                              |
++==============================================================================+
 }
 
 procedure TfrmMain.FormCreate(Sender: TObject);
@@ -2290,7 +2266,7 @@ begin
   end;
 end;
 
-function GetMyVersion: string;
+function TfrmMain.GetMyVersion: string;
 type
   TVerInfo=packed record
     Nevazhno: array[0..47] of byte; // не нужные нам первые 48 байт
@@ -2310,6 +2286,21 @@ begin
     end;
     s.Free;
   except;
+  end;
+end;
+
+procedure TfrmMain.AppMessage(var Msg: TMsg; var Handled: Boolean);
+var
+  i: SmallInt;
+begin
+  //Mouse wheel behaves strangely with dgbgrids - this proc sorts this out
+  if Msg.message=WM_MOUSEWHEEL then
+  begin
+    Msg.message:=WM_KEYDOWN;
+    Msg.lParam:=0;
+    i:=HiWord(Msg.wParam);
+    if i>0 then Msg.wParam:=VK_UP else Msg.wParam:=VK_DOWN;
+    Handled:=False;
   end;
 end;
 
@@ -2350,40 +2341,11 @@ begin
       Show;
     end;
   end;
-{
-  if frmDictRajoni=nil then
-  begin
-    frmDictRajoni:=TDict2DropDownFilter.Create(Application);
-    with frmDictRajoni do
-    begin
-      TableName:='RAJONI';
-      Caption:='Довідник районів';
-      btSelect.Enabled:=false;
-      UpdateDictDropDownAction(Application);
-      cbDropDwn.Text:=frmMain.Teritory_Ministry;
-      cbDropDwn2.Text:=frmMain.Teritory_Teritory;
-      UpdateAction(application);
-      Show;
-    end;
-  end;
-}
-{
-  if not frmMain.IsFormOpen('frmRajoni') then frmRajoni:=TfrmRajoni.Create(self);
-  frmRajoni.Show;
-  frmRajoni.FormStyle:=fsMDIChild;
-  frmRajoni.Caption:='Довідник районів';
-  frmRajoni.DBGrid1.Align:=alClient;
-  frmRajoni.aChoice.Enabled:=false;
-  frmRajoni.aTeritoryUpdateExecute(sender);
-  frmRajoni.aUpdateExecute(sender);
-  frmRajoni.qDistrict.Last;
-  frmRajoni.qDistrict.First;
-}
 end;
 
 procedure TfrmMain.mnDovidnikiRivniSESClick(Sender: TObject);
 begin
-  if frmDictTeritory=nil then
+  if frmDictRivniSES=nil then
   begin
     frmDictRivniSES:=TDictionaries.Create(Application, 'RIVEN_SES');
     with frmDictRivniSES do
@@ -2392,6 +2354,21 @@ begin
       Show;
     end;
   end;
+end;
+
+procedure TfrmMain.mnVihodClick(Sender: TObject);
+begin
+  frmMain.Close;
+end;
+
+procedure TfrmMain.mnHelpAboutClick(Sender: TObject);
+begin
+  if not IsFormOpen('frmProProgramu') then frmProProgramu:=TfrmProProgramu.Create(self);
+  frmMain.Enabled:=false;
+  frmProProgramu.Show;
+  frmProProgramu.Caption:='Про програму';
+  frmProProgramu.Position:=poMainFormCenter;
+  frmProProgramu.BorderStyle:=bsDialog;
 end;
 
 end.
