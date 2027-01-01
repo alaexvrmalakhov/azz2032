@@ -248,13 +248,13 @@ begin
   with frmPosadi do
   begin
     qTeritory.SQL.Clear;
-    qTeritory.SQL.Text:='insert into POSADI (KODPOSADI) values (gen_id(GET_DICTIONARIES_RECORD_ID,1))';
+    qTeritory.SQL.Text:='insert into POSADI (KOD) values (gen_id(GET_DICTIONARIES_RECORD_ID,1))';
     qTeritory.Open;
     qTeritory.SQL.Clear;
-    qTeritory.SQL.Text:='select * from POSADI order by KODPOSADI';
+    qTeritory.SQL.Text:='select * from POSADI order by KOD';
     qTeritory.Open;
     qTeritory.Last;
-    frmPosadiEdit.edtKodPosadi.Text:=IntToStr(qTeritory.FieldByName('KODPOSADI').Value);
+    frmPosadiEdit.edtKodPosadi.Text:=IntToStr(qTeritory.FieldByName('KOD').Value);
   end;
 end;
 
@@ -472,7 +472,7 @@ begin
     if MessageDlg('Видалення запису може відобразитись на інших даних!!!'+#13+'Ви дійсно бажаєте видалити запис?',mtWarning,[mbYes,mbNo],0)=mrYes then
     begin
       frmPosadi.qPosadi.SQL.Clear;
-      frmPosadi.qPosadi.SQL.Text:='delete from POSADI where KODPOSADI=:Kod';
+      frmPosadi.qPosadi.SQL.Text:='delete from POSADI where KOD=:Kod';
       frmPosadi.qPosadi.Params.Clear;
       frmPosadi.qPosadi.Params.Add;
       frmPosadi.qPosadi.Params[0].Name:='Kod';
@@ -555,7 +555,7 @@ begin
     end;
 
     frmPosadi.qPosadi.SQL.Clear;
-    frmPosadi.qPosadi.SQL.Text:='update POSADI set MINISTRY=:Ministry,TERITORY=:Teritory,RAJON=:Rajon,NAZVAPOSADI=:Nazva,NAZVAPOSADI_RV=:Nazva_RV,NAZVAPOSADI_TV=:Nazva_TV where KODPOSADI=:Kod';
+    frmPosadi.qPosadi.SQL.Text:='update POSADI set MINISTRY=:Ministry,TERITORY=:Teritory,RAJON=:Rajon,NAZVAPOSADI=:Nazva,NAZVAPOSADI_RV=:Nazva_RV,NAZVAPOSADI_TV=:Nazva_TV where KOD=:Kod';
     frmPosadi.qPosadi.Params.Clear;
     frmPosadi.qPosadi.Params.Add;
     frmPosadi.qPosadi.Params[0].Name:='Ministry';
@@ -656,7 +656,7 @@ begin
     end;
 
     frmPosadi.qPosadi.SQL.Clear;
-    frmPosadi.qPosadi.SQL.Text:='update POSADI set MINISTRY=:Ministry,TERITORY=:Teritory,RAJON=:Rajon,NAZVAPOSADI=:Nazva,NAZVAPOSADI_RV=:Nazva_RV,NAZVAPOSADI_TV=:Nazva_TV where KODPOSADI=:Kod';
+    frmPosadi.qPosadi.SQL.Text:='update POSADI set MINISTRY=:Ministry,TERITORY=:Teritory,RAJON=:Rajon,NAZVAPOSADI=:Nazva,NAZVAPOSADI_RV=:Nazva_RV,NAZVAPOSADI_TV=:Nazva_TV where KOD=:Kod';
     frmPosadi.qPosadi.Params.Clear;
     frmPosadi.qPosadi.Params.Add;
     frmPosadi.qPosadi.Params[0].Name:='Ministry';

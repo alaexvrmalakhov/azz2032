@@ -335,7 +335,7 @@ begin
   frmPosadiEdit.BorderStyle:=bsDialog;
   frmPosadiEdit.Position:=poMainFormCenter;
 
-  if not frmPosadi.qPosadi.FieldByName('KODPOSADI').IsNull then frmPosadiEdit.edtKodPosadi.Text:=IntToStr(frmPosadi.qPosadi.FieldByName('KODPOSADI').Value) else frmPosadiEdit.aKodUpdateExecute(sender);
+  if not frmPosadi.qPosadi.FieldByName('KOD').IsNull then frmPosadiEdit.edtKodPosadi.Text:=IntToStr(frmPosadi.qPosadi.FieldByName('KOD').Value) else frmPosadiEdit.aKodUpdateExecute(sender);
   frmPosadiEdit.edtKodPosadi.Enabled:=false;
   frmPosadiEdit.btnKodPosadi.Enabled:=false;
 
@@ -390,7 +390,7 @@ begin
   frmPosadiEdit.BorderStyle:=bsDialog;
   frmPosadiEdit.Position:=poMainFormCenter;
 
-  if not frmPosadi.qPosadi.FieldByName('KODPOSADI').IsNull then frmPosadiEdit.edtKodPosadi.Text:=IntToStr(frmPosadi.qPosadi.FieldByName('KODPOSADI').Value) else frmPosadiEdit.aKodUpdateExecute(sender);
+  if not frmPosadi.qPosadi.FieldByName('KOD').IsNull then frmPosadiEdit.edtKodPosadi.Text:=IntToStr(frmPosadi.qPosadi.FieldByName('KOD').Value) else frmPosadiEdit.aKodUpdateExecute(sender);
   frmPosadiEdit.edtKodPosadi.Enabled:=false;
   frmPosadiEdit.btnKodPosadi.Enabled:=false;
 
@@ -445,7 +445,7 @@ begin
   frmPosadiEdit.BorderStyle:=bsDialog;
   frmPosadiEdit.Position:=poMainFormCenter;
 
-  if not frmPosadi.qPosadi.FieldByName('KODPOSADI').IsNull then frmPosadiEdit.edtKodPosadi.Text:=IntToStr(frmPosadi.qPosadi.FieldByName('KODPOSADI').Value) else frmPosadiEdit.aKodUpdateExecute(sender);
+  if not frmPosadi.qPosadi.FieldByName('KOD').IsNull then frmPosadiEdit.edtKodPosadi.Text:=IntToStr(frmPosadi.qPosadi.FieldByName('KOD').Value) else frmPosadiEdit.aKodUpdateExecute(sender);
   frmPosadiEdit.edtKodPosadi.Enabled:=false;
   frmPosadiEdit.btnKodPosadi.Enabled:=false;
 
@@ -490,7 +490,7 @@ begin
   with frmPosadi do
   begin
     qPosadi.SQL.Clear;
-    qPosadi.SQL.Text:='select * from POSADI,RAJONI where RAJONI.RAJON=:Rajon and POSADI.RAJON=RAJONI.KOD order by KODPOSADI';
+    qPosadi.SQL.Text:='select * from POSADI,RAJONI where RAJONI.RAJON=:Rajon and POSADI.RAJON=RAJONI.KOD order by KOD';
     qPosadi.Params.Clear;
     qPosadi.Params.Add;
     qPosadi.Params[0].Name:='Rajon';

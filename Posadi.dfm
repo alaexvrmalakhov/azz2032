@@ -36,7 +36,7 @@ object frmPosadi: TfrmPosadi
     Columns = <
       item
         Expanded = False
-        FieldName = 'KODPOSADI'
+        FieldName = 'KOD'
         Title.Caption = #1050#1086#1076
         Visible = True
       end
