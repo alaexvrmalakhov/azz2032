@@ -205,8 +205,8 @@ begin
     SQL.Text:='';
     SQL.Text:=SQL.Text + 'select';
     SQL.Text:=SQL.Text + '  r.KOD AS KOD, r.MINISTRY as KOD_MINISTRY, r.TERITORY as KOD_TERITORY, r.RAJON as RAJON,';
-    SQL.Text:=SQL.Text + '  m.MINISTRY as MINISTRY_MINISTRY,';
-    SQL.Text:=SQL.Text + '  t.TERITORY as TERITORY_TERITORY';
+    SQL.Text:=SQL.Text + '  m.MINISTRY as MINISTRY,';
+    SQL.Text:=SQL.Text + '  t.TERITORY as TERITORY';
     SQL.Text:=SQL.Text + 'from ';
     SQL.Text:=SQL.Text + '  RAJONI r';
     SQL.Text:=SQL.Text + 'left join MINISTRY m on m.KOD = r.MINISTRY';
@@ -776,13 +776,11 @@ begin
       else
         if TableName = 'RAJONI' then
         begin
-{
           if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
           if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
           frmDictionariesEdit.TableName:=TableName;
           frmDictionariesEdit.ShowModal;
           exit;
-}
         end;
 end;
 
@@ -814,13 +812,11 @@ begin
       else
         if TableName = 'RAJONI' then
         begin
-{
           if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
           if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
           frmDictionariesEdit.TableName:=TableName;
           frmDictionariesEdit.ShowModal;
           exit;
-}
         end;
 end;
 
@@ -852,13 +848,11 @@ begin
       else
         if TableName = 'RAJONI' then
         begin
-{
           if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
-          if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
+          if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, false);
           frmDictionariesEdit.TableName:=TableName;
           frmDictionariesEdit.ShowModal;
           exit;
-}
         end;
 end;
 
