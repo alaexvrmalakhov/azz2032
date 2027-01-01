@@ -1,6 +1,6 @@
 object frmViddilennyEdit: TfrmViddilennyEdit
-  Left = 650
-  Top = 106
+  Left = 792
+  Top = 43
   Width = 437
   Height = 305
   Caption = 'frmViddilennyEdit'

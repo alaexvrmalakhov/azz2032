@@ -21,6 +21,13 @@ type
     cbName2: TComboBox;
     lbName3: TLabel;
     edName3: TEdit;
+    cbName3: TComboBox;
+    lbName4: TLabel;
+    edName4: TEdit;
+    lbName5: TLabel;
+    edName5: TEdit;
+    lbName6: TLabel;
+    edName6: TEdit;
     btSave: TButton;
     btCancel: TButton;
   protected
@@ -41,10 +48,12 @@ type
     procedure CreateTeritoryEditForm;
     procedure CreateRivniSESEditForm;
     procedure CreateRajoniEditForm;
+    procedure CreateViddilennyEditForm;
     procedure UpdateMinistryAction;
     procedure UpdateTeritoryAction;
     procedure UpdateRivenSESAction;
     procedure UpdateRajoniAction;
+    procedure UpdateViddilennyAction;
   public
     constructor Create(AOwner: TComponent; ATableName: string; AIsEditAction: boolean);
     Destructor Destroy; override;
@@ -93,7 +102,9 @@ begin
     else
       if Self.TableName = 'RIVEN_SES' then CreateRivniSESEditForm
       else
-        if Self.TableName = 'RAJONI' then CreateRajoniEditForm;
+        if Self.TableName = 'RAJONI' then CreateRajoniEditForm
+        else
+          if Self.TableName = 'VIDDILENNY' then CreateViddilennyEditForm;
 
   self.Position:=poScreenCenter;
 end;
@@ -434,6 +445,246 @@ begin
     end;
 end;
 
+procedure TDictionariesEdit.CreateViddilennyEditForm;
+var
+  q: TIBQuery;
+begin
+  Self.Caption:='Редагування району';
+
+  if lbName1 = nil then lbName1:=TLabel.Create(self);
+  lbName1.Parent:=self;
+  lbName1.Left:=4;
+  lbName1.Top:=12;
+  lbName1.Caption:='Міністерство';
+  lbName1.AutoSize:=true;
+
+  if cbName1 = nil then cbName1:=TComboBox.Create(self);
+  cbName1.Parent:=self;
+  cbName1.OnChange:=EditChanged;
+  cbName1.OnSelect:=SelectDropDownValue;
+  cbName1.Left:=lbName1.Left + lbName1.Width + 4;
+  cbName1.Top:=lbName1.Top;
+  cbName1.Width:=self.ClientWidth - cbName1.Left - 4;
+  cbName1.Height:=21;
+  cbName1.Text:='';
+  cbName1.ItemIndex:=-1;
+  cbName1.Items.Clear;
+
+  try
+    q:=TIBQuery.Create(self);
+    q.Database:=frmMain.dbAzz;
+    q.SQL.Text:='select MINISTRY from MINISTRY order by MINISTRY';
+    q.Open;
+    while not q.Eof do
+    begin
+      cbName1.Items.Add(q.FieldByName('MINISTRY').AsString);
+      q.Next;
+    end;
+  finally
+    q.Free;
+    q:=nil;
+  end;
+  cbName1.Text:=frmDictViddilenny.cbDropDwn1.Text;
+  cbName1.ItemIndex:=cbName1.Items.IndexOf(cbName1.Text);
+  cbName1.Style:=csDropDown;
+  if not Self.IsEditAction then
+  begin
+    cbName1.ItemIndex:=cbName1.Items.IndexOf(cbName1.Text);
+    cbName1.Style:=csDropDownList;
+  end;
+  RegisterValidation(cbName1);
+
+  if lbName2 = nil then lbName2:=TLabel.Create(self);
+  lbName2.Parent:=self;
+  lbName2.Left:=4;
+  lbName2.Top:=cbName1.Top + cbName1.Height + lbName1.Height + 8;
+  lbName2.Caption:='Територія';
+  lbName2.AutoSize:=true;
+
+  if cbName2 = nil then cbName2:=TComboBox.Create(self);
+  cbName2.Parent:=self;
+  cbName2.OnChange:=EditChanged;
+  cbName2.OnSelect:=SelectDropDownValue;
+  cbName2.Left:=lbName2.Left + lbName2.Width + 4;
+  cbName2.Top:=lbName2.Top;
+  cbName2.Width:=self.ClientWidth - cbName2.Left - 4;
+  cbName2.Height:=21;
+  cbName2.Text:='';
+  cbName2.ItemIndex:=-1;
+  cbName2.Items.Clear;
+
+  try
+    q:=TIBQuery.Create(self);
+    q.Database:=frmMain.dbAzz;
+    q.SQL.Text:='select TERITORY from TERITORY where MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY) order by MINISTRY';
+    q.ParamByName('MINISTRY').AsString:=cbName1.Text;
+    q.Open;
+    while not q.Eof do
+    begin
+      cbName2.Items.Add(q.FieldByName('TERITORY').AsString);
+      q.Next;
+    end;
+  finally
+    q.Free;
+    q:=nil;
+  end;
+  cbName2.Text:=frmDictViddilenny.cbDropDwn2.Text;
+  cbName2.ItemIndex:=cbName2.Items.IndexOf(cbName2.Text);
+  cbName2.Style:=csDropDown;
+  if not Self.IsEditAction then
+  begin
+    cbName2.ItemIndex:=cbName2.Items.IndexOf(cbName2.Text);
+    cbName2.Style:=csDropDownList;
+  end;
+  RegisterValidation(cbName2);
+
+  if lbName3 = nil then lbName3:=TLabel.Create(self);
+  lbName3.Parent:=self;
+  lbName3.Left:=4;
+  lbName3.Top:=cbName2.Top + cbName2.Height + lbName2.Height + 8;
+  lbName3.Caption:='Район';
+  lbName3.AutoSize:=true;
+
+  if cbName3 = nil then cbName3:=TComboBox.Create(self);
+  cbName3.Parent:=self;
+  cbName3.OnChange:=EditChanged;
+  cbName3.Left:=lbName3.Left + lbName3.Width + 4;
+  cbName3.Top:=lbName3.Top;
+  cbName3.Width:=self.ClientWidth - cbName3.Left - 4;
+  cbName3.Height:=21;
+  cbName3.Text:='';
+  cbName3.ItemIndex:=-1;
+  cbName3.Items.Clear;
+
+  try
+    q:=TIBQuery.Create(self);
+    q.Database:=frmMain.dbAzz;
+    q.SQL.Text:='';
+    q.SQL.Text:=q.SQL.Text + 'select ';
+    q.SQL.Text:=q.SQL.Text + '  RAJON';
+    q.SQL.Text:=q.SQL.Text + 'from';
+    q.SQL.Text:=q.SQL.Text + '  RAJONI';
+    q.SQL.Text:=q.SQL.Text + 'where';
+    q.SQL.Text:=q.SQL.Text + '  MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY)';
+    q.SQL.Text:=q.SQL.Text + '  and TERITORY = (select KOD from TERITORY where TERITORY = :TERITORY)';
+    q.SQL.Text:=q.SQL.Text + 'order by';
+    q.SQL.Text:=q.SQL.Text + '  MINISTRY';
+    q.ParamByName('MINISTRY').AsString:=cbName1.Text;
+    q.ParamByName('TERITORY').AsString:=cbName2.Text;
+    q.Open;
+    while not q.Eof do
+    begin
+      cbName3.Items.Add(q.FieldByName('RAJON').AsString);
+      q.Next;
+    end;
+  finally
+    q.Free;
+    q:=nil;
+  end;
+  cbName3.Text:=frmDictViddilenny.cbDropDwn3.Text;
+  cbName3.ItemIndex:=cbName3.Items.IndexOf(cbName3.Text);
+  cbName3.Style:=csDropDown;
+  if not Self.IsEditAction then
+  begin
+    cbName3.ItemIndex:=cbName3.Items.IndexOf(cbName3.Text);
+    cbName3.Style:=csDropDownList;
+  end;
+  RegisterValidation(cbName3);
+
+  if lbName4 = nil then lbName4:=TLabel.Create(self);
+  lbName4.Parent:=self;
+  lbName4.Left:=4;
+  lbName4.Top:=cbName3.Top + cbName3.Height + lbName3.Height + 8;
+  lbName4.Caption:='Назва відділення';
+  lbName4.AutoSize:=true;
+
+  if edName4 = nil then edName4:=TEdit.Create(self);
+  edName4.Parent:=self;
+  edName4.OnChange:=EditChanged;
+  edName4.Left:=lbName4.Left + lbName4.Width + 4;
+  edName4.Top:=lbName4.Top;
+  edName4.Width:=self.ClientWidth - edName4.Left - 4;
+  edName4.Height:=21;
+  edName4.Text:='';
+  edName4.ReadOnly:=not Self.IsEditAction;
+  RegisterValidation(edName4);
+
+  if lbName5 = nil then lbName5:=TLabel.Create(self);
+  lbName5.Parent:=self;
+  lbName5.Left:=4;
+  lbName5.Top:=edName4.Top + edName4.Height + lbName4.Height + 8;
+  lbName5.Caption:='у родовому відмінку';
+  lbName5.AutoSize:=true;
+
+  if edName5 = nil then edName5:=TEdit.Create(self);
+  edName5.Parent:=self;
+  edName5.OnChange:=EditChanged;
+  edName5.Left:=lbName5.Left + lbName5.Width + 4;
+  edName5.Top:=lbName5.Top;
+  edName5.Width:=self.ClientWidth - edName5.Left - 4;
+  edName5.Height:=21;
+  edName5.Text:='';
+  edName5.ReadOnly:=not Self.IsEditAction;
+  RegisterValidation(edName5);
+
+  if lbName6 = nil then lbName6:=TLabel.Create(self);
+  lbName6.Parent:=self;
+  lbName6.Left:=4;
+  lbName6.Top:=edName5.Top + edName5.Height + lbName5.Height + 8;
+  lbName6.Caption:='у орудному відмінку';
+  lbName6.AutoSize:=true;
+
+  if edName6 = nil then edName6:=TEdit.Create(self);
+  edName6.Parent:=self;
+  edName6.OnChange:=EditChanged;
+  edName6.Left:=lbName6.Left + lbName6.Width + 4;
+  edName6.Top:=lbName6.Top;
+  edName6.Width:=self.ClientWidth - edName6.Left - 4;
+  edName6.Height:=21;
+  edName6.Text:='';
+  edName6.ReadOnly:=not Self.IsEditAction;
+  RegisterValidation(edName6);
+
+  btSave.Top:=edName6.Top + edName6.Height + lbName6.Height + 8;
+  btSave.Left:=trunc((Self.ClientWidth - btSave.Width - btCancel.Width - 12)/2);
+
+  btCancel.Top:=btSave.Top;
+  btCancel.Left:=btSave.Left + btSave.Width + 8;
+
+  self.ClientHeight:=btSave.Top + btSave.Height + 12;
+  self.Position:=poScreenCenter;
+
+  if frmDictViddilenny.ActiveControl = frmDictViddilenny.btAdd then
+  begin
+    cbName1.Text:=frmMain.Teritory_Ministry;
+    cbName1.ItemIndex:=cbName1.Items.IndexOf(cbName1.Text);
+    cbName2.Text:=frmMain.Teritory_Teritory;
+    cbName2.ItemIndex:=cbName2.Items.IndexOf(cbName2.Text);
+    cbName3.Text:=frmMain.Teritory_District;
+    cbName3.ItemIndex:=cbName3.Items.IndexOf(cbName3.Text);
+    edName4.Text:='';
+    edName5.Text:='';
+    edName6.Text:='';
+  end
+  else
+    if (frmDictViddilenny.ActiveControl = frmDictViddilenny.btEdit) or
+       (frmDictViddilenny.ActiveControl = frmDictViddilenny.btDelete) or
+       (frmDictViddilenny.ActiveControl = frmDictViddilenny.btSelect)
+    then
+    begin
+      cbName1.Text:=frmDictViddilenny.qDict.FieldByName('MINISTRY').AsString;
+      cbName1.ItemIndex:=cbName1.Items.IndexOf(cbName1.Text);
+      cbName2.Text:=frmDictViddilenny.qDict.FieldByName('TERITORY').AsString;
+      cbName2.ItemIndex:=cbName2.Items.IndexOf(cbName2.Text);
+      cbName3.Text:=frmDictViddilenny.qDict.FieldByName('RAJON').AsString;
+      cbName3.ItemIndex:=cbName3.Items.IndexOf(cbName3.Text);
+
+      edName4.Text:=frmDictViddilenny.qDict.FieldByName('NAZVAVIDDILENNY').AsString;
+      edName5.Text:=frmDictViddilenny.qDict.FieldByName('NAZVAVIDDILENNY_RV').AsString;
+      edName6.Text:=frmDictViddilenny.qDict.FieldByName('NAZVAVIDDILENNY_TV').AsString;
+    end;
+end;
+
 procedure TDictionariesEdit.UpdateMinistryAction;
 var
   q: TIBQuery;
@@ -693,6 +944,88 @@ begin
   end;
 end;
 
+procedure TDictionariesEdit.UpdateViddilennyAction;
+var
+  q: TIBQuery;
+begin
+  try
+    if q = nil then q:=TIBQuery.Create(self);
+    q.Database:=frmMain.dbAzz;
+
+    if frmDictViddilenny.ActiveControl = frmDictViddilenny.btAdd then
+      with q do
+      begin
+        Close;
+        SQL.Text:='';
+        SQL.Text:=SQL.Text + 'insert into VIDDILENNY';
+        SQL.Text:=SQL.Text + '  (MINISTRY, TERITORY, RAJON, NAZVAVIDDILENNY, NAZVAVIDDILENNY_RV, NAZVAVIDDILENNY_TV)';
+        SQL.Text:=SQL.Text + 'values';
+        SQL.Text:=SQL.Text + '  ((select KOD from MINISTRY where MINISTRY = :MINISTRY), ';
+        SQL.Text:=SQL.Text + '             (select KOD from TERITORY where TERITORY = :TERITORY and MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY)), ';
+        SQL.Text:=SQL.Text + '                       (select KOD from RAJONI where TERITORY = (select KOD from TERITORY where TERITORY = :TERITORY) and (RAJON = :RAJON)), ';
+        SQL.Text:=SQL.Text + '                              :NAZVAVIDDILENNY,';
+        SQL.Text:=SQL.Text + '                                               :NAZVAVIDDILENNY_RV, ';
+        SQL.Text:=SQL.Text + '                                                                   :NAZVAVIDDILENNY_TV';
+        SQL.Text:=SQL.Text + '  )';
+        SQL.Text:=SQL.Text + '';
+        ParamByName('MINISTRY').AsString:=cbName1.Text;
+        ParamByName('TERITORY').AsString:=cbName2.Text;
+        ParamByName('RAJON').AsString:=cbName3.Text;
+        ParamByName('NAZVAVIDDILENNY').AsString:=trim(edName4.Text);
+        ParamByName('NAZVAVIDDILENNY_RV').AsString:=trim(edName5.Text);
+        ParamByName('NAZVAVIDDILENNY_TV').AsString:=trim(edName6.Text);
+        ExecSQL;
+      end
+    else
+      if frmDictViddilenny.ActiveControl = frmDictViddilenny.btEdit then
+        with q do
+        begin
+          Close;
+          SQL.Text:='';
+          SQL.Text:=SQL.Text + 'update';
+          SQL.Text:=SQL.Text + '  VIDDILENNY';
+          SQL.Text:=SQL.Text + 'set';
+          SQL.Text:=SQL.Text + '  MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY) ';
+          SQL.Text:=SQL.Text + '  , TERITORY = (select KOD from TERITORY where TERITORY = :TERITORY) ';
+          SQL.Text:=SQL.Text + '  , RAJON = (select KOD from RAJONI where RAJON = :RAJON) ';
+          SQL.Text:=SQL.Text + '  , NAZVAVIDDILENNY = :NAZVAVIDDILENNY ';
+          SQL.Text:=SQL.Text + '  , NAZVAVIDDILENNY_RV = :NAZVAVIDDILENNY_RV ';
+          SQL.Text:=SQL.Text + '  , NAZVAVIDDILENNY_TV = :NAZVAVIDDILENNY_TV';
+          SQL.Text:=SQL.Text + 'where';
+          SQL.Text:=SQL.Text + '  KOD = :KOD';
+          SQL.Text:=SQL.Text + '';
+          ParamByName('MINISTRY').AsString:=cbName1.Text;
+          ParamByName('TERITORY').AsString:=cbName2.Text;
+          ParamByName('RAJON').AsString:=cbName3.Text;
+          ParamByName('NAZVAVIDDILENNY').AsString:=trim(edName4.Text);
+          ParamByName('NAZVAVIDDILENNY_RV').AsString:=trim(edName5.Text);
+          ParamByName('NAZVAVIDDILENNY_TV').AsString:=trim(edName6.Text);
+          ParamByName('KOD').AsInteger:=frmDictViddilenny.qDict.FieldByName('KOD').AsInteger;
+          ExecSQL;
+        end
+      else
+        if frmDictViddilenny.ActiveControl = frmDictViddilenny.btDelete then
+          with q do
+          begin
+            Close;
+            SQL.Text:='';
+            SQL.Text:=SQL.Text + 'delete from ';
+            SQL.Text:=SQL.Text + '  VIDDILENNY';
+            SQL.Text:=SQL.Text + 'where ';
+            SQL.Text:=SQL.Text + '  KOD = :KOD';
+            SQL.Text:=SQL.Text + '';
+          ParamByName('KOD').AsInteger:=frmDictViddilenny.qDict.FieldByName('KOD').AsInteger;
+            ExecSQL;
+          end;
+  finally
+    frmMain.trAzz.Commit;
+    CancelAction(self);
+    frmDictViddilenny.UpdateAction(self);
+    q.Free;
+    q:=nil;
+  end;
+end;
+
 procedure TDictionariesEdit.FormCloseAction(Sender: TObject; var Action: TCloseAction);
 begin
   Action:=caFree;
@@ -710,7 +1043,9 @@ begin
     else
       if Self.TableName = 'RIVEN_SES' then UpdateRivenSESAction
       else
-        if Self.TableName = 'RAJONI' then UpdateRajoniAction;
+        if Self.TableName = 'RAJONI' then UpdateRajoniAction
+        else
+          if Self.TableName = 'VIDDILENNY' then UpdateViddilennyAction;
 end;
 
 procedure TDictionariesEdit.CancelAction(Sender: TObject);
@@ -749,6 +1084,21 @@ begin
             cbName2.ItemIndex:=cbName2.Items.IndexOf(frmDictRajoni.cbDropDwn2.Text);
             cbName2.Style:=csDropDownList;
           end;
+      end
+      else
+      begin
+        if TableName = 'VIDDILENNY' then
+        begin
+            if not IsEditAction then
+            begin
+              cbName1.ItemIndex:=cbName1.Items.IndexOf(frmDictViddilenny.cbDropDwn1.Text);
+              cbName1.Style:=csDropDownList;
+              cbName2.ItemIndex:=cbName2.Items.IndexOf(frmDictViddilenny.cbDropDwn2.Text);
+              cbName2.Style:=csDropDownList;
+              cbName3.ItemIndex:=cbName3.Items.IndexOf(frmDictViddilenny.cbDropDwn3.Text);
+              cbName3.Style:=csDropDownList;
+            end;
+        end;
       end;
     end;
 end;
@@ -795,6 +1145,66 @@ begin
     finally
       q.Free;
       q:=nil;
+    end;
+  end
+  else
+  begin
+    if TableName = 'VIDDILENNY' then
+    begin
+      if not IsEditAction then
+      begin
+        cbName1.ItemIndex:=cbName1.Items.IndexOf(frmDictViddilenny.cbDropDwn1.Text);
+        cbName1.Style:=csDropDownList;
+        cbName2.ItemIndex:=cbName2.Items.IndexOf(frmDictViddilenny.cbDropDwn2.Text);
+        cbName2.Style:=csDropDownList;
+        cbName3.ItemIndex:=cbName3.Items.IndexOf(frmDictViddilenny.cbDropDwn3.Text);
+        cbName3.Style:=csDropDownList;
+        exit;
+      end;
+
+      try
+        q:=TIBQuery.Create(self);
+        q.Database:=frmMain.dbAzz;
+
+        if Sender = cbName1 then
+        begin
+          cbName2.Items.Clear;
+          cbName2.Text:='';
+          cbName2.ItemIndex:=-1;
+          q.SQL.Text:='select TERITORY from TERITORY where MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY) order by TERITORY';
+          q.ParamByName('MINISTRY').AsString:=cbName1.Text;
+          q.Open;
+          q.First;
+          while not q.Eof do
+          begin
+            cbName2.Items.Add(q.FieldByName('TERITORY').AsString);
+            q.Next;
+          end;
+          cbName3.Items.Clear;
+          cbName3.Text:='';
+          cbName3.ItemIndex:=-1;
+        end
+        else
+          if Sender = cbName2 then
+          begin
+            cbName3.Items.Clear;
+            cbName3.Text:='';
+            cbName3.ItemIndex:=-1;
+            q.SQL.Text:='select RAJON from RAJONI where TERITORY = (select KOD from TERITORY where TERITORY = :Teritory) and MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY) order by RAJON';
+            q.ParamByName('MINISTRY').AsString:=cbName1.Text;
+            q.ParamByName('TERITORY').AsString:=cbName2.Text;
+            q.Open;
+            q.First;
+            while not q.Eof do
+            begin
+              cbName3.Items.Add(q.FieldByName('RAJON').AsString);
+              q.Next;
+            end;
+          end;
+      finally
+        q.Free;
+        q:=nil;
+      end;
     end;
   end;
 end;

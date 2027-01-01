@@ -226,9 +226,10 @@ begin
     SQL.Clear;
     SQL.Text:='';
     SQL.Text:=SQL.Text + 'select';
-    SQL.Text:=SQL.Text + '  t.KOD, t.MINISTRY, t.TERITORY';
+    SQL.Text:=SQL.Text + '  t.KOD, t.MINISTRY as KOD_MINISTRY, t.TERITORY, m.MINISTRY as MINISTRY';
     SQL.Text:=SQL.Text + 'from';
     SQL.Text:=SQL.Text + '  TERITORY t';
+    SQL.Text:=SQL.Text + 'left join MINISTRY m on m.KOD = t.MINISTRY';
     SQL.Text:=SQL.Text + 'where';
     SQL.Text:=SQL.Text + '  t.MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY)';
     SQL.Text:=SQL.Text + 'order by';
@@ -257,9 +258,13 @@ begin
     SQL.Clear;
     SQL.Text:='';
     SQL.Text:=SQL.Text + 'select';
-    SQL.Text:=SQL.Text + '  r.KOD, r.MINISTRY, r.TERITORY, r.RAJON as RAJON';
+    SQL.Text:=SQL.Text + '  r.KOD, r.MINISTRY as KOD_MINISTRY, r.TERITORY as KOR_TERITORY, r.RAJON as RAJON, ';
+    SQL.Text:=SQL.Text + '  m.MINISTRY as MINISTRY, ';
+    SQL.Text:=SQL.Text + '  t.TERITORY as TERITORY';
     SQL.Text:=SQL.Text + 'from ';
     SQL.Text:=SQL.Text + '  RAJONI r';
+    SQL.Text:=SQL.Text + 'left join MINISTRY m on m.KOD = r.MINISTRY';
+    SQL.Text:=SQL.Text + 'left join TERITORY t on t.KOD = r.TERITORY';
     SQL.Text:=SQL.Text + 'where';
     SQL.Text:=SQL.Text + '  r.MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY)';
     SQL.Text:=SQL.Text + '  and r.TERITORY = (select KOD from TERITORY where TERITORY = :TERITORY)';
@@ -291,9 +296,13 @@ begin
     SQL.Text:='';
     SQL.Text:=SQL.Text + 'select';
     SQL.Text:=SQL.Text + '  v.KOD as KOD, v.MINISTRY as KOD_MINISTRY, v.TERITORY as KOD_TERITORY, v.RAJON as KOD_RAJON,';
-    SQL.Text:=SQL.Text + '  v.NAZVAVIDDILENNY as NAZVAVIDDILENNY, v.NAZVAVIDDILENNY_RV as NAZVAVIDDILENNY_RV, v.NAZVAVIDDILENNY_TV as NAZVAVIDDILENNY_TV';
+    SQL.Text:=SQL.Text + '  v.NAZVAVIDDILENNY as NAZVAVIDDILENNY, v.NAZVAVIDDILENNY_RV as NAZVAVIDDILENNY_RV, v.NAZVAVIDDILENNY_TV as NAZVAVIDDILENNY_TV, ';
+    SQL.Text:=SQL.Text + '  m.MINISTRY as MINISTRY, t.TERITORY, r.RAJON';
     SQL.Text:=SQL.Text + 'from';
     SQL.Text:=SQL.Text + '  VIDDILENNY v';
+    SQL.Text:=SQL.Text + 'left join MINISTRY m on m.KOD = v.MINISTRY';
+    SQL.Text:=SQL.Text + 'left join TERITORY t on t.KOD = v.TERITORY';
+    SQL.Text:=SQL.Text + 'left join RAJONI r on r.KOD = v.RAJON';
     SQL.Text:=SQL.Text + 'where';
     SQL.Text:=SQL.Text + '  v.MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY)';
     SQL.Text:=SQL.Text + '  and v.TERITORY = (select KOD from TERITORY where TERITORY = :TERITORY)';
@@ -1005,7 +1014,16 @@ begin
           frmDictionariesEdit.TableName:=TableName;
           frmDictionariesEdit.ShowModal;
           exit;
-        end;
+        end
+        else
+          if TableName = 'VIDDILENNY' then
+          begin
+            if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+            if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
+            frmDictionariesEdit.TableName:=TableName;
+            frmDictionariesEdit.ShowModal;
+            exit;
+          end;
 end;
 
 procedure TDictionaries.EditAction(Sender: TObject);
@@ -1041,7 +1059,16 @@ begin
           frmDictionariesEdit.TableName:=TableName;
           frmDictionariesEdit.ShowModal;
           exit;
-        end;
+        end
+        else
+          if TableName = 'VIDDILENNY' then
+          begin
+            if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+            if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
+            frmDictionariesEdit.TableName:=TableName;
+            frmDictionariesEdit.ShowModal;
+            exit;
+          end;
 end;
 
 procedure TDictionaries.DeleteAction(Sender: TObject);
@@ -1077,7 +1104,16 @@ begin
           frmDictionariesEdit.TableName:=TableName;
           frmDictionariesEdit.ShowModal;
           exit;
-        end;
+        end
+        else
+          if TableName = 'VIDDILENNY' then
+          begin
+            if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
+            if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, false);
+            frmDictionariesEdit.TableName:=TableName;
+            frmDictionariesEdit.ShowModal;
+            exit;
+          end;
 end;
 
 procedure TDictionaries.UpdateAction(Sender: TObject);
