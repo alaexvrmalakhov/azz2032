@@ -2446,16 +2446,6 @@ begin
       Show;
     end;
   end;
-{
-  if not IsFormOpen('frmPosadi') then frmPosadi:=TfrmPosadi.Create(self);
-  frmPosadi.Show;
-  frmPosadi.Caption:='Довідник посад';
-  frmPosadi.FormStyle:=fsMDIChild;
-  frmPosadi.DBGrid1.Align:=alClient;
-  frmPosadi.aChoice.Enabled:=false;
-  frmPosadi.aTeritoryUpdateExecute(sender);
-  frmPosadi.aUpdateExecute(sender);
-}
 end;
 
 end.

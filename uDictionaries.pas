@@ -406,29 +406,6 @@ begin
     ParamByName('TERITORY').AsString := cbDropDwn2.Text;
     ParamByName('RAJON').AsString := cbDropDwn3.Text;
     Open;
-{
-    SQL.Clear;
-    SQL.Text:='';
-    SQL.Text:=SQL.Text + 'select';
-    SQL.Text:=SQL.Text + '  v.KOD as KOD, v.MINISTRY as KOD_MINISTRY, v.TERITORY as KOD_TERITORY, v.RAJON as KOD_RAJON,';
-    SQL.Text:=SQL.Text + '  v.NAZVAVIDDILENNY as NAZVAVIDDILENNY, v.NAZVAVIDDILENNY_RV as NAZVAVIDDILENNY_RV, v.NAZVAVIDDILENNY_TV as NAZVAVIDDILENNY_TV, ';
-    SQL.Text:=SQL.Text + '  m.MINISTRY as MINISTRY, t.TERITORY, r.RAJON';
-    SQL.Text:=SQL.Text + 'from';
-    SQL.Text:=SQL.Text + '  VIDDILENNY v';
-    SQL.Text:=SQL.Text + 'left join MINISTRY m on m.KOD = v.MINISTRY';
-    SQL.Text:=SQL.Text + 'left join TERITORY t on t.KOD = v.TERITORY';
-    SQL.Text:=SQL.Text + 'left join RAJONI r on r.KOD = v.RAJON';
-    SQL.Text:=SQL.Text + 'where';
-    SQL.Text:=SQL.Text + '  v.MINISTRY = (select KOD from MINISTRY where MINISTRY = :MINISTRY)';
-    SQL.Text:=SQL.Text + '  and v.TERITORY = (select KOD from TERITORY where TERITORY = :TERITORY)';
-    SQL.Text:=SQL.Text + '  and v.RAJON = (select KOD from RAJONI where RAJON = :RAJON)';
-    SQL.Text:=SQL.Text + 'order by';
-    SQL.Text:=SQL.Text + '  v.NAZVAVIDDILENNY';
-    ParamByName('MINISTRY').AsString := cbDropDwn1.Text;
-    ParamByName('TERITORY').AsString := cbDropDwn2.Text;
-    ParamByName('RAJON').AsString := cbDropDwn3.Text;
-    Open;
-}
   end;
 end;
 
@@ -1388,7 +1365,7 @@ begin
             if TableName = 'POSADI' then
             begin
               if frmDictionariesEdit <> nil then frmDictionariesEdit:=nil;
-              if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, true);
+              if frmDictionariesEdit = nil then frmDictionariesEdit:=TDictionariesEdit.Create(self, Self.TableName, false);
               frmDictionariesEdit.TableName:=TableName;
               frmDictionariesEdit.ShowModal;
               exit;

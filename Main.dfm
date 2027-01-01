@@ -408,6 +408,7 @@ object frmMain: TfrmMain
           end
           object mnDovidnikiOrganizaciyPosadi_: TMenuItem
             Action = aPosadi
+            Enabled = False
           end
           object mnDovidnikiOrganizaciySpivrobitniki_: TMenuItem
             Action = aSpivrobitniki
