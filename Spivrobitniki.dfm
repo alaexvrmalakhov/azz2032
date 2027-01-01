@@ -1,6 +1,6 @@
 object frmSpivrobitniki: TfrmSpivrobitniki
-  Left = 862
-  Top = 199
+  Left = 1083
+  Top = 104
   Width = 404
   Height = 254
   Caption = 'frmSpivrobitniki'
@@ -25,6 +25,7 @@ object frmSpivrobitniki: TfrmSpivrobitniki
     Width = 225
     Height = 93
     DataSource = dsSpivrobitniki
+    ImeName = 'Ukrainian'
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
     TabOrder = 0
     TitleFont.Charset = DEFAULT_CHARSET
@@ -74,10 +75,11 @@ object frmSpivrobitniki: TfrmSpivrobitniki
     Left = 321
     Top = 21
     Width = 75
-    Height = 206
+    Height = 202
     Align = alRight
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 1
     object btnDodati: TButton
       Left = 0
@@ -137,12 +139,14 @@ object frmSpivrobitniki: TfrmSpivrobitniki
     Align = alTop
     AutoSize = True
     BevelOuter = bvNone
+    ParentBackground = True
     TabOrder = 2
     object cbMinistry: TComboBox
       Left = 4
       Top = 0
       Width = 81
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 0
       Text = 'cbMinistry'
@@ -153,6 +157,7 @@ object frmSpivrobitniki: TfrmSpivrobitniki
       Top = 0
       Width = 77
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 1
       Text = 'cbTeritory'
@@ -163,6 +168,7 @@ object frmSpivrobitniki: TfrmSpivrobitniki
       Top = 0
       Width = 69
       Height = 21
+      ImeName = 'Ukrainian'
       ItemHeight = 13
       TabOrder = 2
       Text = 'cbRajon'
@@ -297,16 +303,12 @@ object frmSpivrobitniki: TfrmSpivrobitniki
   object qSpivrobitniki: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 104
     Top = 32
   end
   object qTeritory: TIBQuery
     Database = frmMain.dbAzz
     Transaction = frmMain.trAzz
-    BufferChunks = 1000
-    CachedUpdates = False
     Left = 268
     Top = 44
   end

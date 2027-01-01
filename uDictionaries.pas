@@ -43,6 +43,7 @@ type
     procedure CreateRajoniForm;
     procedure CreateViddilennyForm;
     procedure CreatePosadiForm;
+    procedure CreateSpivrobitnikyForm;
     procedure CreateRivniSESForm;
     procedure UpdateMinistryAction;
     procedure UpdateTeritoryAction;
@@ -230,6 +231,56 @@ begin
   cbDropDwn3.Text:=frmMain.Teritory_District;
   cbDropDwn3.ItemIndex:=cbDropDwn3.Items.IndexOf(cbDropDwn3.Text);
   Self.UpdateAction(self);
+end;
+
+procedure TDictionaries.CreateSpivrobitnikyForm;
+begin
+  Self.Caption:='Довідник співробітників';
+
+{
+  if cbDropDwn1 = nil then cbDropDwn1:=TComboBox.Create(self);
+  if cbDropDwn2 = nil then cbDropDwn2:=TComboBox.Create(self);
+  if cbDropDwn3 = nil then cbDropDwn3:=TComboBox.Create(self);
+  if btUpdtDropDwn = nil then btUpdtDropDwn:=TButton.Create(self);
+
+  cbDropDwn1.OnChange:=UpdateDictPosadyMinistryChange;
+  cbDropDwn2.OnChange:=UpdateDictPosadyTeritoryChange;
+  cbDropDwn3.OnChange:=UpdateAction;
+  btUpdtDropDwn.OnClick:=UpdateDictDropDownAction;
+
+  with cbDropDwn1 do
+  begin
+    Parent:=self;
+    Style:=csDropDown;
+    text:='dd1';
+  end;
+  with cbDropDwn2 do
+  begin
+    Parent:=self;
+    Style:=csDropDown;
+    text:='dd2';
+  end;
+  with cbDropDwn3 do
+  begin
+    Parent:=self;
+    Style:=csDropDown;
+    text:='dd3';
+  end;
+  with btUpdtDropDwn do
+  begin
+    Parent:=self;
+    Caption:='...';
+  end;
+
+  Self.UpdateDictDropDownAction(self);
+  cbDropDwn1.Text:=frmMain.Teritory_Ministry;
+  cbDropDwn1.ItemIndex:=cbDropDwn1.Items.IndexOf(cbDropDwn1.Text);
+  cbDropDwn2.Text:=frmMain.Teritory_Teritory;
+  cbDropDwn2.ItemIndex:=cbDropDwn2.Items.IndexOf(cbDropDwn2.Text);
+  cbDropDwn3.Text:=frmMain.Teritory_District;
+  cbDropDwn3.ItemIndex:=cbDropDwn3.Items.IndexOf(cbDropDwn3.Text);
+  Self.UpdateAction(self);
+}
 end;
 
 procedure TDictionaries.CreateRivniSESForm;
@@ -631,7 +682,9 @@ begin
         else
           if Self.TableName = 'VIDDILENNY' then CreateViddilennyForm
           else
-            if Self.TableName = 'POSADI' then CreatePosadiForm;
+            if Self.TableName = 'POSADI' then CreatePosadiForm
+            else
+              if Self.TableName = 'SPIVROBITNIKI' then CreateSpivrobitnikyForm;
   Self.FormResize(self);
 
   FormStyle:=fsMDIChild;

@@ -1,6 +1,6 @@
 object frmSpivrobitnikiEdit: TfrmSpivrobitnikiEdit
-  Left = 817
-  Top = 371
+  Left = 698
+  Top = 65
   Width = 463
   Height = 369
   Caption = 'frmSpivrobitnikiEdit'
@@ -82,6 +82,7 @@ object frmSpivrobitnikiEdit: TfrmSpivrobitnikiEdit
     Top = 12
     Width = 121
     Height = 21
+    ImeName = 'Ukrainian'
     MaxLength = 5
     TabOrder = 0
     Text = 'edtKodSpivrobitnika'
@@ -91,6 +92,7 @@ object frmSpivrobitnikiEdit: TfrmSpivrobitnikiEdit
     Top = 204
     Width = 297
     Height = 21
+    ImeName = 'Ukrainian'
     MaxLength = 75
     TabOrder = 17
     Text = 'edtPrizvische'
@@ -126,6 +128,7 @@ object frmSpivrobitnikiEdit: TfrmSpivrobitnikiEdit
     Top = 236
     Width = 273
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 18
     Text = 'edtPrizvische_RV'
   end
@@ -134,6 +137,7 @@ object frmSpivrobitnikiEdit: TfrmSpivrobitnikiEdit
     Top = 268
     Width = 273
     Height = 21
+    ImeName = 'Ukrainian'
     TabOrder = 19
     Text = 'edtPrizvische_TV'
   end
@@ -166,6 +170,7 @@ object frmSpivrobitnikiEdit: TfrmSpivrobitnikiEdit
     Top = 44
     Width = 273
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 2
     Text = 'cbMinistry'
@@ -184,6 +189,7 @@ object frmSpivrobitnikiEdit: TfrmSpivrobitnikiEdit
     Top = 76
     Width = 273
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 5
     Text = 'cbTeritory'
@@ -202,6 +208,7 @@ object frmSpivrobitnikiEdit: TfrmSpivrobitnikiEdit
     Top = 108
     Width = 273
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 8
     Text = 'cbRajon'
@@ -212,6 +219,7 @@ object frmSpivrobitnikiEdit: TfrmSpivrobitnikiEdit
     Top = 140
     Width = 273
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 14
     Text = 'cbViddilenny'
@@ -229,6 +237,7 @@ object frmSpivrobitnikiEdit: TfrmSpivrobitnikiEdit
     Top = 172
     Width = 273
     Height = 21
+    ImeName = 'Ukrainian'
     ItemHeight = 13
     TabOrder = 11
     Text = 'cbPosada'

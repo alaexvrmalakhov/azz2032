@@ -120,8 +120,8 @@ object frmMain: TfrmMain
         end
         object mnDovidnikiOrganizaciySpivrobitniki: TMenuItem
           Caption = #1057#1087#1110#1074#1088#1086#1073#1110#1090#1085#1080#1082#1080
-          Enabled = False
           Hint = #1044#1086#1074#1110#1076#1085#1080#1082' '#1089#1087#1110#1074#1088#1086#1073#1110#1090#1085#1080#1082#1110#1074
+          OnClick = mnDovidnikiOrganizaciySpivrobitnikiClick
         end
       end
       object mnDovidnikiRivniSES: TMenuItem

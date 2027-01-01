@@ -328,6 +328,7 @@ type
     procedure mnHelpAboutClick(Sender: TObject);
     procedure mnDovidnikiOrganizaciyViddilennyClick(Sender: TObject);
     procedure mnDovidnikiOrganizaciyPosadiClick(Sender: TObject);
+    procedure mnDovidnikiOrganizaciySpivrobitnikiClick(Sender: TObject);
   private
     FIBSecurityService: TIBSecurityService;
 
@@ -373,6 +374,7 @@ var
   frmDictRivniSES: TDictionaries; //довідник рівнів СЕС
   frmDictViddilenny: TDictionaries; //довідник відділень
   frmDictPosady: TDictionaries; //довідник посад
+  frmDictSpivrobitniky: TDictionaries; //довідник співробітників
 
 //function GetMyVersion:string;
 
@@ -2437,7 +2439,7 @@ end;
 
 procedure TfrmMain.mnDovidnikiOrganizaciyPosadiClick(Sender: TObject);
 begin
-  if frmDictViddilenny=nil then
+  if frmDictPosady=nil then
   begin
     frmDictPosady:=TDictionaries.Create(Application, 'POSADI');
     with frmDictPosady do
@@ -2446,6 +2448,31 @@ begin
       Show;
     end;
   end;
+end;
+
+procedure TfrmMain.mnDovidnikiOrganizaciySpivrobitnikiClick(
+  Sender: TObject);
+begin
+  if frmDictSpivrobitniky=nil then
+  begin
+    frmDictSpivrobitniky:=TDictionaries.Create(Application, 'SPIVROBITNIKI');
+    with frmDictSpivrobitniky do
+    begin
+      btSelect.Enabled:=false;
+      Show;
+    end;
+  end;
+{
+  if not frmMain.IsFormOpen('frmSpivrobitniki') then frmSpivrobitniki:=TfrmSpivrobitniki.Create(self);
+  frmSpivrobitniki.Show;
+  frmSpivrobitniki.Caption:='Довідник співробітників';
+  frmSpivrobitniki.FormStyle:=fsMDIChild;
+  frmSpivrobitniki.DBGrid1.Align:=alClient;
+  frmSpivrobitniki.aChoice.Enabled:=false;
+  frmSpivrobitniki.aTeritoryUpdateExecute(sender);
+  frmSpivrobitniki.qSpivrobitniki.Last;
+  frmSpivrobitniki.qSpivrobitniki.First;
+}
 end;
 
 end.
